@@ -54,6 +54,8 @@
     cam.rotation.order = 'YXZ';
     R.camera = cam;
     sc.add(cam);
+    /* luz de relleno desde la cámara: el dinosaurio nunca queda a contraluz */
+    var camFill = new T.DirectionalLight('#fff6e8', 0.42); camFill.position.set(0.3, 0.6, 1); cam.add(camFill); cam.add(camFill.target); camFill.target.position.set(0, 0, -5);
 
     hemi = new T.HemisphereLight('#fff3dd', '#6b5a3a', 0.85);
     sc.add(hemi);
@@ -219,6 +221,21 @@
     }
     R.look.yaw = 0;
   };
+  /* Traer un punto al frente de la cámara: con giroscopio se gira el mundo, sin él se gira la vista */
+  R.bringToFront = function (p) {
+    var dx = p.x - R.camera.position.x, dz = p.z - R.camera.position.z, target = Math.atan2(-dx, -dz);
+    if (R.gyro.on && R.gyro.last) {
+      var d = target - R.yaw(); while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+      R.gyro.alphaOffset += d;
+    } else R.lookTowards(p, -0.12);
+  };
+  /* Ángulo horizontal de un punto respecto a hacia dónde mira la cámara (+ = izquierda) */
+  R.relYaw = function (p) {
+    var dx = p.x - R.camera.position.x, dz = p.z - R.camera.position.z;
+    var d = Math.atan2(-dx, -dz) - R.yaw(); while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
+    return d;
+  };
+  R.hfov = function () { return 2 * Math.atan(Math.tan(R.camera.fov * Math.PI / 360) * R.camera.aspect); };
   R.yaw = function () {
     var f = new T.Vector3(0, 0, -1).applyQuaternion(R.camera.quaternion);
     return Math.atan2(-f.x, -f.z);
@@ -277,7 +294,9 @@
     var cam = R.camera;
     if (R.gyro.on && R.gyro.last) {
       gyroQuat(targetQ, R.gyro.last, R.gyro.alphaOffset);
-      cam.quaternion.slerp(targetQ, 0.35);
+      /* suavizado independiente de los FPS: menos temblor sin retraso */
+      var ang = cam.quaternion.angleTo(targetQ);
+      cam.quaternion.slerp(targetQ, ang > 0.35 ? 0.6 : 1 - Math.pow(1e-10, dt));
     } else {
       if (R.look.ty !== null) {
         var dy = R.look.ty - R.look.yaw;

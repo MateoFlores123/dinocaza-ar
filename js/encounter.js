@@ -2,7 +2,7 @@
    DinoCaza AR · encounter.js
    Encuentro en AR: búsqueda → aparición → pelea en tiempo real
    (atacar con timing, esquivar el aviso rojo, ataque especial) →
-   captura con la Dinoesfera (lanzar tocando o deslizando) → premios.
+   captura con la red del explorador (lanzar tocando o deslizando) → premios.
    También: validar zona con QR y modo foto AR.
    ===================================================================== */
 (function () {
@@ -51,6 +51,8 @@
       '<button class="icon-btn" data-h="center" aria-label="Centrar vista">' + icon('target') + '</button></div></div>' +
       '<div class="passthru" id="fxl" style="position:absolute;inset:0"></div>' +
       '<div class="guide-arrow" id="guide" hidden>' + icon('arrow') + '</div>' +
+      '<div class="radar" id="radar" aria-hidden="true"><i class="rd-fov" id="rdfov"></i><i class="rd-me"></i><i class="rd-dot" id="rddot"></i></div>' +
+      '<button class="bring-btn" data-h="bring" id="bringbtn" hidden>' + icon('target') + '<span>Traer al frente</span></button>' +
       '<div class="hint" id="hint" hidden></div>' +
       '<div class="hud-bottom" id="hb"></div>';
   }
@@ -132,7 +134,7 @@
     var s = S();
     var sp = roll.sp;
     var actor = new DC.Models.Actor(sp, { variant: roll.variant });
-    var spread = DC.AR.gyro.on ? 1.05 : 0.6;
+    var spread = DC.AR.gyro.on ? 0.32 : 0.45; /* aparece casi al frente: más fácil de encontrar */
     var th = (Math.random() * 2 - 1) * spread;
     var d = sp.id === 'brachiosaurus' ? 7.2 : sp.model.kind === 'ptero' ? 4.4 : 4.9;
     var x = Math.sin(th) * d, z = -Math.cos(th) * d;
@@ -199,7 +201,7 @@
       '<button class="bigbtn glass" data-h="leave">' + icon('run') + '<span>Huir</span></button>' +
       '<button class="bigbtn green" data-h="fight"' + (healthy ? '' : ' disabled') + '>' + icon('claw') + '<span>Pelear</span></button>' +
       '<button class="bigbtn sun" data-h="tocapture"' + (nb > 0 ? '' : ' disabled') + '>' + icon('sphere') + '<span>Capturar</span></button></div>' +
-      '<p class="hud-note">' + (healthy ? 'Pelear lo cansa y sube la probabilidad de captura · ' + nb + ' esferas' : 'Tu equipo necesita descansar: cúralo en Equipo o vuelve en tu próxima visita.') + '</p>';
+      '<p class="hud-note">' + (healthy ? 'Pelear lo cansa y sube la probabilidad de captura · ' + nb + ' redes' : 'Tu equipo necesita descansar: cúralo en Equipo o vuelve en tu próxima visita.') + '</p>';
   }
 
   /* =====================================================================
@@ -458,7 +460,7 @@
     st.levelUps = st.levelUps.concat(DC.Store.addXp(xp));
     var dl = DC.Store.addDinoXp(m.inst, xp * 0.9);
     var bp = DC.Store.addPoints(DC.POINTS.boss);
-    st.rewards.push(['Experiencia', '+' + xp + ' XP'], ['Dino-monedas', '+' + coins], ['Ultra Dinoesfera', '+1'], ['Dino-puntos', bp ? '+' + bp : 'Límite de hoy alcanzado']);
+    st.rewards.push(['Experiencia', '+' + xp + ' XP'], ['Dino-monedas', '+' + coins], ['Red dorada', '+1'], ['Dino-puntos', bp ? '+' + bp : 'Límite de hoy alcanzado']);
     if (dl) st.rewards.push([m.sp.name + ' subió de nivel', 'Nv. ' + m.inst.lvl]);
     if (s.visit) { s.visit.replicas = s.visit.replicas || {}; s.visit.replicas[e.boss.id] = 1; }
     s.bosses = s.bosses || {}; s.bosses[e.boss.id] = (s.bosses[e.boss.id] || 0) + 1;
@@ -518,14 +520,14 @@
     var picker = ['dino', 'super', 'ultra'].map(function (t) {
       var k = ballCount(t), B = DC.BALLS[t];
       return '<button class="ballpick' + (st.ball === t ? ' on' : '') + '" data-h="pickball" data-t="' + t + '"' + (k > 0 ? '' : ' disabled') + ' aria-pressed="' + (st.ball === t) + '">' +
-        '<i class="ball-ico ' + t + '"></i><span>' + B.name.replace('esfera', '') + '</span><b class="num">' + k + '</b></button>';
+        '<i class="ball-ico ' + t + '"></i><span>' + B.short + '</span><b class="num">' + k + '</b></button>';
     }).join('');
     $('#hb').innerHTML =
       '<div class="cap-panel">' +
-      '<p class="hud-note">' + (n > 0 ? 'Lanza cuando el anillo esté pequeño · toca o desliza hacia arriba' : 'Te quedaste sin esferas') + '</p>' +
+      '<p class="hud-note">' + (n > 0 ? 'Lanza la red cuando el anillo esté pequeño · toca o desliza hacia arriba' : 'Te quedaste sin redes') + '</p>' +
       '<div class="chance-meter ' + color + '"><span>Probabilidad</span><div class="cm-track"><i style="width:' + c + '%"></i></div><b class="num">' + c + '%</b></div>' +
       '<div class="ball-row">' + picker + '</div>' +
-      '<button class="throw-ball ' + st.ball + '" id="ball" aria-label="Lanzar ' + DC.BALLS[st.ball].name + '"' + (n > 0 ? '' : ' disabled') + '><span class="shine"></span><span class="count num">' + n + '</span></button>' +
+      '<button class="throw-net ' + st.ball + '" id="ball" aria-label="Lanzar ' + DC.BALLS[st.ball].name + '"' + (n > 0 ? '' : ' disabled') + '><span class="tn-net"></span><span class="tn-label">Lanzar red</span><span class="count num">' + n + '</span></button>' +
       '<div class="hud-pills">' +
       (s.items.fern > 0 ? '<button class="pillbtn fern" data-h="fern" aria-pressed="' + !!st.useFern + '">' + icon('leaf') + 'Helecho (' + s.items.fern + ')</button>' : '') +
       (canBuy ? '<button class="pillbtn" data-h="buyball">' + icon('coin') + 'Comprar 1 · 60</button>' : '') +
@@ -551,7 +553,9 @@
   }
   function captureRingScale() { var period = 1.3 / DC.DIFF.ringSpeed; var f = (st.cring % period) / period; return 1 - 0.75 * f; }
 
-  function throwSphere(o) {
+  function throwSphere(o) { return throwNet(o); }
+  /* Lanzar la red: vuela girando, se abre, cae sobre el dinosaurio y lo envuelve */
+  function throwNet(o) {
     var s = S(), e = st.enemy, type = st.ball || 'dino';
     if (st.phase !== 'capture' || ballCount(type) <= 0 || st.throwing) return;
     st.throwing = true;
@@ -567,83 +571,96 @@
     if (useFern) { s.items.fern--; st.useFern = false; }
     var p = Math.min(0.97, chance(useFern, type) * qm);
     $('#hb').innerHTML = ''; hint(''); var rc = $('#ringC'); if (rc) rc.remove();
-    var sphere = DC.Models.makeSphere(type), ud = sphere.userData, B = ud.ball;
+    var A = e.actor, ap = A.root.position, rs = A.root.scale.x;
+    var ax = Math.max(0.7, A.radius * rs * 1.15), H = Math.max(0.8, A.height * rs * 1.08);
+    if (A.hold === 'kneel' || A.hold === 'faint') H *= 0.7;
+    var net = DC.Net.make(type);
+    net.dome.x = ap.x; net.dome.z = ap.z; net.dome.ax = ax; net.dome.az = ax; net.dome.h = H;
     var cam = DC.AR.camera;
-    var from = cam.localToWorld(new T.Vector3(0, -0.42, -0.65));
-    var to = e.actor.chestWorld();
+    var from = cam.localToWorld(new T.Vector3(0, -0.45, -0.75));
+    var over = new T.Vector3(ap.x, H * 1.25 + 0.35, ap.z);
     var dodge = !e.exhausted && e.unique && Math.random() < 0.15;
-    sphere.position.copy(from);
-    DC.AR.scene.add(sphere);
+    net.center.copy(from); net.radius = 0.12; net.tilt = 1.2;
+    DC.AR.scene.add(net.root);
     DC.Audio.play('whoosh');
     var side = o.swipe ? Math.max(-1, Math.min(1, (o.dx || 0) / 120)) : 0;
-    var trailT = 0;
-    DC.tween(0.62, function (u) {
-      sphere.position.lerpVectors(from, to, u);
-      sphere.position.y += Math.sin(Math.PI * u) * 0.9;
-      sphere.position.x += Math.sin(Math.PI * u) * side * 0.6;
-      sphere.rotation.x -= 0.45; sphere.rotation.z += 0.15 * side;
-      if (u - trailT > 0.06) { trailT = u; DC.FX.burst(sphere.position, { color: B.glow, count: 3, speed: 0.3, size: 0.1, gravity: 0, life: 0.4 }); }
-    }, 'linear').then(function () {
+    var unsubNet = DC.AR.onFrame(function (dt) { net.update(dt); });
+    function done() { unsubNet(); }
+    return DC.tween(0.7, function (u) {
+      net.center.lerpVectors(from, over, u);
+      net.center.y += Math.sin(Math.PI * u) * 1.1;
+      net.center.x += Math.sin(Math.PI * u) * side * 0.7;
+      net.radius = 0.12 + (ax * 1.15 - 0.12) * Math.min(1, u * 1.25);
+      net.tilt = 1.2 * (1 - u);
+      net.spin += 0.32;
+      net.cup = 0.35 - u * 0.2;
+    }, 'out').then(function () {
       if (dodge) {
-        e.actor.play('dodge', { dir: 1 });
+        A.play('dodge', { dir: 1 });
         banner('¡Lo esquivó!', 900);
-        return DC.tween(0.5, function (u) { sphere.position.y = Math.max(0.11, to.y - u * u * to.y); sphere.position.z -= 0.04; }, 'linear').then(function () {
-          DC.AR.scene.remove(sphere); st.throwing = false; afterFail(false);
-        });
+        net.dome.h = 0.03; net.dome.x += 1.2;
+        return DC.tween(0.45, function (u) { net.k = u; }, 'in').then(function () {
+          return DC.tween(0.5, function (u) { net.mat.opacity = 1 - u; net.mat.transparent = true; });
+        }).then(function () { done(); net.dispose(); st.throwing = false; afterFail(false); });
       }
-      floatText(to.clone().add(new T.Vector3(0, 0.5, 0)), qual + (o.swipe ? '<small>con impulso</small>' : ''), qual === 'Excelente' ? 'crit' : '');
-      /* la esfera mira al dinosaurio y abre la tapa */
-      sphere.rotation.set(0, Math.atan2(to.x - from.x, to.z - from.z) + Math.PI, 0);
-      DC.tween(0.18, function (u) { ud.lid.rotation.x = -1.25 * u; }, 'out');
-      DC.FX.burst(to, { color: B.glow, count: 30, speed: 2.6, size: 0.16 });
-      flashWhite();
-      DC.Audio.play('beam');
-      DC.FX.beam(sphere.position.clone(), e.actor.chestWorld(), B.glow);
-      var start = e.actor.root.position.clone();
-      e.actor.play('shrink').then(function () { e.actor.root.visible = false; e.actor.root.position.copy(start); });
-      DC.tween(0.55, function (u) { e.actor.root.position.lerpVectors(start, new T.Vector3(sphere.position.x, 0, sphere.position.z), u * 0.85); }, 'in');
-      var groundY = 0.11;
-      return DC.wait(0.55).then(function () {
-        DC.Audio.play('click');
-        DC.FX.burst(sphere.position, { tex: 'star', color: '#ffffff', count: 10, speed: 1.4, size: 0.08 });
-        return DC.tween(0.12, function (u) { ud.lid.rotation.x = -1.25 * (1 - u); }, 'in');
-      }).then(function () {
-        return DC.tween(0.5, function (u) {
-          var b = Math.abs(Math.cos(u * Math.PI * 1.5)) * (1 - u);
-          sphere.position.y = groundY + (to.y - groundY) * (1 - u) * (1 - u) + b * 0.25;
-        }, 'linear');
-      }).then(function () {
-        sphere.rotation.set(0, Math.atan2(-sphere.position.x, -sphere.position.z) + Math.PI, 0);
+      floatText(A.chestWorld().add(new T.Vector3(0, 0.6, 0)), qual + (o.swipe ? '<small>con impulso</small>' : ''), qual === 'Excelente' ? 'crit' : '');
+      DC.Audio.play('hit');
+      /* cae y envuelve */
+      return DC.tween(0.38, function (u) { net.k = u; }, 'in').then(function () {
+        DC.FX.burst(new T.Vector3(ap.x, 0.1, ap.z), { color: '#d9c7a2', count: 26, speed: 2.4, up: true, size: 0.22, gravity: -2 });
+        DC.FX.ring(new T.Vector3(ap.x, 0.05, ap.z), { color: net.P.glow, from: ax * 0.6, to: ax * 1.6, life: 0.5 });
+        DC.AR.shake(0.05);
+        A.play('hit');
         var each = Math.pow(p, 1 / 3), i = 0;
-        function shake() {
-          ud.btnMat.emissive.set('#ff3b30');
-          return DC.tween(0.55, function (u) { sphere.rotation.z = Math.sin(u * Math.PI * 3) * 0.45 * (1 - u); ud.btnMat.emissiveIntensity = 0.6 + Math.abs(Math.sin(u * Math.PI * 3)) * 1.6; }, 'linear').then(function () {
-            ud.btnMat.emissive.set(B.glow);
-            DC.Audio.play('click');
-            var ok = Math.random() < each;
-            if (!ok) return false;
+        function struggle() {
+          DC.Audio.play('click');
+          A.play('hit');
+          return DC.tween(0.6, function (u) { net.wobble = Math.sin(u * Math.PI) * (0.12 + i * 0.03); }, 'linear').then(function () {
+            net.wobble = 0;
+            if (Math.random() >= each) return false;
             i++;
-            DC.FX.burst(sphere.position, { color: B.glow, count: 6, speed: 1, size: 0.08 });
-            return i >= 3 ? true : DC.wait(0.25).then(shake);
+            DC.FX.burst(net.top(), { tex: 'star', color: net.P.glow, count: 6, speed: 1, size: 0.1 });
+            floatText(net.top().add(new T.Vector3(0, 0.3, 0)), i === 1 ? 'Sujeto…' : i === 2 ? '¡Casi!' : '¡Atrapado!', i === 3 ? 'crit' : '');
+            return i >= 3 ? true : DC.wait(0.2).then(struggle);
           });
         }
-        return DC.wait(0.3).then(shake);
+        return DC.wait(0.35).then(struggle);
       }).then(function (ok) {
-        st.throwing = false;
-        if (ok) captured(sphere);
-        else {
-          DC.tween(0.15, function (u) { ud.lid.rotation.x = -1.4 * u; }, 'out');
-          DC.FX.burst(sphere.position, { color: B.glow, count: 34, speed: 3.2, size: 0.18 });
-          DC.Audio.play('fail');
-          setTimeout(function () { DC.AR.scene.remove(sphere); }, 250);
-          e.actor.root.visible = true;
-          e.actor.play('grow').then(function () {
-            if (e.exhausted) return e.actor.play('kneel');
-            return e.actor.play('roar', { onPeak: function () { roarFx(e.actor); } });
+        if (ok) {
+          /* la red se cierra en un fardo atado */
+          var start = { ax: net.dome.ax, h: net.dome.h };
+          A.play('shrink').then(function () { A.root.visible = false; });
+          net.knot.visible = true;
+          DC.Audio.play('beam');
+          return DC.tween(0.55, function (u) {
+            var k = 1 - u * 0.78;
+            net.dome.ax = net.dome.az = start.ax * k; net.dome.h = Math.max(0.42, start.h * (1 - u * 0.62));
+            net.mat.emissiveIntensity = net.P.em + u * 0.8;
+          }, 'in').then(function () {
+            done(); st.throwing = false;
+            var pos = net.top();
+            /* el fardo vuela a la mochila del explorador */
+            var from2 = net.root.position.clone(), back = cam.localToWorld(new T.Vector3(0, -0.6, -0.4));
+            var c0 = new T.Vector3(net.dome.x, 0, net.dome.z);
+            DC.tween(0.6, function (u) {
+              var t = new T.Vector3().lerpVectors(c0, back, u); t.y += Math.sin(u * Math.PI) * 0.8;
+              net.root.position.set(t.x - c0.x, t.y, t.z - c0.z); net.root.scale.setScalar(1 - u * 0.7);
+            }, 'in').then(function () { net.dispose(); });
+            captured(pos);
           });
-          banner('¡Se escapó de la esfera!', 1000);
-          setTimeout(function () { afterFail(true); }, 700);
         }
+        /* se libera: rompe la red y la lanza lejos */
+        DC.Audio.play('fail');
+        A.root.visible = true;
+        A.play('roar', { onPeak: function () { roarFx(A); } });
+        DC.FX.burst(net.top(), { color: net.P.rope, count: 40, speed: 3.4, size: 0.12, gravity: -4 });
+        banner('¡Rompió la red!', 1000);
+        var c1 = net.dome.x, c2 = net.dome.z;
+        DC.tween(0.6, function (u) { net.wobble = 0.25 * (1 - u); net.dome.h *= 1.02; net.root.position.set((Math.random() - 0.5) * 0.05, u * 2.4, u * 1.2); net.root.rotation.z = u * 1.2; net.mat.transparent = true; net.mat.opacity = 1 - u; })
+          .then(function () { done(); net.dispose(); });
+        st.throwing = false;
+        if (e.exhausted) setTimeout(function () { if (st && st.enemy) st.enemy.actor.play('kneel'); }, 900);
+        setTimeout(function () { afterFail(true); }, 900);
       });
     });
   }
@@ -656,18 +673,16 @@
       flee().then(function () { finish('escaped'); });
     } else if (ballsLeft() <= 0 && !(S().coins >= 60 && S().visit.bought < DC.SPHERE_BUY_LIMIT)) {
       toCapture();
-      hint('Sin Dinoesferas: compra más en Premios o vuelve en tu próxima visita');
+      hint('Sin redes: compra más en Premios o vuelve en tu próxima visita');
     } else toCapture();
   }
-  function captured(sphere) {
+  function captured(at) {
     var s = S(), e = st.enemy, d = DC.DIFF, R = DC.RARITY[e.sp.rarity];
     st.phase = 'done';
     DC.Audio.play('capture');
     DC.Audio.vibe([40, 60, 120]);
-    var ud = sphere.userData;
-    ud.btnMat.emissive.set('#3dff7a'); ud.btnMat.emissiveIntensity = 2.4;
-    DC.FX.burst(sphere.position.clone().add(new T.Vector3(0, 0.2, 0)), { tex: 'star', color: e.look ? e.look.aura : '#ffd45a', count: 44, speed: 3, size: 0.2 });
-    DC.FX.ring(sphere.position, { color: '#ffffff', to: 2.2 });
+    DC.FX.burst(at.clone().add(new T.Vector3(0, 0.2, 0)), { tex: 'star', color: e.look ? e.look.aura : '#ffd45a', count: 44, speed: 3, size: 0.2 });
+    DC.FX.ring(new T.Vector3(at.x, 0.05, at.z), { color: '#ffffff', to: 2.2 });
     banner('¡Capturado!<small>' + U().esc(enemyName(e)) + (e.look && !e.unique ? ' · ' + U().esc(e.look.name) : '') + '</small>', 1600);
     var inst = DC.Store.makeInst(e.sp.id, e.lvl, e.variant);
     DC.Store.addToTeam(inst);
@@ -697,10 +712,7 @@
     DC.Store.checkCollections().forEach(function (c) { st.rewards.push(['¡Colección completa!', c.label]); st.prizes.push(c); });
     st.captured = inst;
     DC.Store.save(); U().renderTop();
-    setTimeout(function () {
-      DC.AR.scene.remove(sphere);
-      finish('captured');
-    }, 1700);
+    setTimeout(function () { finish('captured'); }, 1700);
   }
   function flee() {
     var e = st.enemy, a = e.actor;
@@ -800,6 +812,21 @@
     if (e && g && e.actor.root.visible && st.phase !== 'result') {
       var target = e.actor.chestWorld();
       var ang = DC.AR.offscreen(target);
+      /* radar: punto del dinosaurio relativo a donde miras */
+      var rd = $('#rddot'), rf = $('#rdfov');
+      if (rd) {
+        var rel = DC.AR.relYaw(target), rr = 19;
+        rd.style.transform = 'translate(' + (-Math.sin(rel) * rr) + 'px,' + (-Math.cos(rel) * rr) + 'px)';
+        rd.classList.toggle('in', ang === null);
+        if (rf && !rf.dataset.set) { var hf = DC.AR.hfov() * 90 / Math.PI; rf.style.background = 'conic-gradient(from ' + (-hf) + 'deg, rgba(255,255,255,0.45) 0deg ' + (hf * 2) + 'deg, transparent ' + (hf * 2) + 'deg)'; rf.dataset.set = 1; }
+      }
+      var bb = $('#bringbtn');
+      if (ang === null) { st.offT = 0; if (bb) bb.hidden = true; }
+      else {
+        st.offT = (st.offT || 0) + dt;
+        if (bb) bb.hidden = st.offT < 1.2 || st.phase === 'done';
+        if (st.offT > 5 && !st.throwing && st.phase !== 'done') { DC.AR.bringToFront(target); st.offT = 0; U().toast('Te lo traje al frente', 'target'); }
+      }
       if (ang === null) {
         g.hidden = true;
         if (st.phase === 'appear' && performance.now() - st.appearAt > 900) onAppear();
@@ -882,12 +909,10 @@
         DC.Store.save();
         break;
       case 'center':
-        if (DC.AR.gyro.on) DC.AR.recenter();
-        if (st && st.enemy) {
-          if (DC.AR.gyro.on) { /* recentrar mueve el mundo: llevamos a los actores al frente */ }
-          else DC.AR.lookTowards(st.me ? new T.Vector3().addVectors(st.enemy.pos, st.me.pos).multiplyScalar(0.5) : st.enemy.pos, -0.15);
-        } else DC.AR.look.ty = 0, DC.AR.look.tp = -0.12;
+        if (st && st.enemy) DC.AR.bringToFront(st.me ? new T.Vector3().addVectors(st.enemy.pos, st.me.pos).multiplyScalar(0.5) : st.enemy.actor.chestWorld());
+        else { if (DC.AR.gyro.on) DC.AR.recenter(); DC.AR.look.ty = 0; DC.AR.look.tp = -0.12; }
         break;
+      case 'bring': if (st && st.enemy) { DC.AR.bringToFront(st.enemy.actor.chestWorld()); st.offT = 0; b.hidden = true; DC.Audio.play('tap'); } break;
       case 'fight': clearRings(); startFight(); break;
       case 'swap':
         var inst = S().team.find(function (x) { return x.uid === b.dataset.uid; });

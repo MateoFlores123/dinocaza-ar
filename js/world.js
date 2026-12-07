@@ -597,8 +597,6 @@
     for (var i = 0; i <= 120; i++) { var t = i / 120, y = 4 + t * 11.5, r = (1 - t) * 5.6 + 0.6; pts.push(new T.Vector3(Math.cos(t * 6.28 * 3.5) * r, y, Math.sin(t * 6.28 * 3.5) * r)); }
     var gar = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 240, 0.13, 6), std('#ffd23f', { m: 0.5, r: 0.3, em: '#c98a00', ei: 0.4 }));
     g.add(gar);
-    orb = add(new T.Mesh(new T.SphereGeometry(0.95, 32, 20), new T.MeshStandardMaterial({ color: '#ffb23d', emissive: '#f08a12', emissiveIntensity: 0.9, roughness: 0.2 })), 0, 17.6, 0);
-    add(new T.Mesh(new T.TorusGeometry(0.97, 0.1, 10, 40), std('#2a1a0f', { r: 0.4 })), 0, 17.6, 0).rotation.x = Math.PI / 2;
     for (var gi = 0; gi < 12; gi++) { var ga = gi / 12 * Math.PI * 2 + 0.3; gift(Math.cos(ga) * (6.5 + (gi % 2)), Math.sin(ga) * (6.5 + (gi % 2)), 0.8 + (gi % 3) * 0.3, ['#d62839', '#2a9d5c', '#3a7bd5', '#8a63ff', '#ff7fb0'][gi % 5], ga); }
   }
 

@@ -817,3 +817,42 @@ h1 { font-size: 1.6rem; }
 .mpin.me { pointer-events: none; background: var(--ink); color: #fff; }
 .mpin.me i { background: var(--sun); }
 .mpin.me::after { background: var(--ink); }
+
+/* =====================================================================
+   v7 · Red de captura (reemplaza a las esferas)
+   ===================================================================== */
+.ball-ico { --r: #c99a5e; --rd: #7a4e22; --bg: #fff4e0; border-radius: 50%;
+  background: repeating-linear-gradient(45deg, transparent 0 2.6px, var(--r) 2.6px 4.2px), repeating-linear-gradient(-45deg, transparent 0 2.6px, var(--r) 2.6px 4.2px), var(--bg);
+  box-shadow: inset 0 0 0 2px var(--rd), 0 1px 2px rgba(0, 0, 0, 0.2); }
+.ball-ico::after { display: none; }
+.ball-ico.super { --r: #4aa3ff; --rd: #1d5fae; --bg: #eaf5ff; }
+.ball-ico.ultra { --r: #e8b400; --rd: #a87700; --bg: #fff8d6; }
+.ball-ico.big { background-size: auto; }
+.throw-net { --r: #c99a5e; --rd: #6b4426; --bg: #fff4e0; --gl: rgba(255, 200, 120, 0.55);
+  position: relative; width: 104px; height: 104px; border-radius: 50%; border: 0; padding: 0; touch-action: none; margin: 4px auto 22px; display: block;
+  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.95), transparent 45%), var(--bg);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--rd), 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 40px var(--gl); animation: net-idle 2.6s ease-in-out infinite; }
+.throw-net.super { --r: #4aa3ff; --rd: #1d5fae; --bg: #eaf5ff; --gl: rgba(111, 199, 255, 0.6); }
+.throw-net.ultra { --r: #e8b400; --rd: #a87700; --bg: #fff8d6; --gl: rgba(255, 216, 90, 0.7); }
+.throw-net .tn-net { position: absolute; inset: 12px; border-radius: 50%;
+  background: repeating-linear-gradient(45deg, transparent 0 7px, var(--r) 7px 10px), repeating-linear-gradient(-45deg, transparent 0 7px, var(--r) 7px 10px);
+  -webkit-mask: radial-gradient(circle, #000 62%, transparent 63%); mask: radial-gradient(circle, #000 62%, transparent 63%); animation: spin 9s linear infinite; }
+.throw-net .tn-net::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--rd); }
+.throw-net .tn-label { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); white-space: nowrap; padding: 3px 10px; border-radius: 99px; background: #fff; color: var(--ink); font: 900 0.74rem var(--font-body); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); }
+.throw-net .count { position: absolute; right: -4px; top: -4px; z-index: 2; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--ink); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 0.85rem; }
+.throw-net:active { transform: scale(0.94); }
+.throw-net[disabled] { filter: grayscale(1) brightness(0.7); animation: none; }
+@keyframes net-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.onb-print { width: 150px; height: 150px; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.3)); animation: net-idle 3s ease-in-out infinite; }
+/* Radar y "traer al frente": para no perder nunca al dinosaurio */
+.radar { position: absolute; right: 14px; top: calc(env(safe-area-inset-top, 0px) + 116px); width: 54px; height: 54px; border-radius: 50%; background: rgba(22, 48, 42, 0.55); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6); backdrop-filter: blur(6px); pointer-events: none; }
+.radar .rd-fov { position: absolute; inset: 3px; border-radius: 50%; }
+.radar .rd-me { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #fff; }
+.radar .rd-dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #ff5a4e; box-shadow: 0 0 0 2px #fff, 0 0 10px #ff5a4e; animation: rdp 1s ease-in-out infinite; }
+.radar .rd-dot.in { background: var(--green); box-shadow: 0 0 0 2px #fff, 0 0 10px var(--green); animation: none; }
+@keyframes rdp { 50% { transform: scale(1.25); } }
+.bring-btn { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font: 900 0.95rem var(--font-body); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); animation: bringp 1.4s ease-in-out infinite; z-index: 3; }
+.bring-btn .icon { width: 22px; height: 22px; color: var(--coral); }
+@keyframes bringp { 50% { transform: translateX(-50%) scale(1.06); } }
+.guide-arrow { width: 64px; height: 64px; }
+.field.pin { text-align: center; font-size: 1.6rem; letter-spacing: 0.4em; }

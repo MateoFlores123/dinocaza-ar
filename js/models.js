@@ -1231,7 +1231,7 @@
   DC.GLB = GLB;
 
   /* =============================================================
-     Dinoesfera de ámbar
+     (sin uso: reemplazada por la red de captura)
      ============================================================= */
   function makeSphere(type) {
     var B = (DC.BALLS && DC.BALLS[type]) || DC.BALLS.dino;

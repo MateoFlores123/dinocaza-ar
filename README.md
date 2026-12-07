@@ -66,8 +66,8 @@ La acción `.github/workflows/fetch-models.yml` vuelve a descargar los modelos d
 ### Premios reales (código + QR validable en caja)
 Canchita gratis (ruta de 5 zonas o 350 monedas), juego gratis (3.ª visita o 700 monedas), helado (cada único), peluche (10.ª visita o 2500 monedas), sticker, foto impresa, 20 % en la entrada y entrada gratis (álbum completo).
 
-### Esferas
-Dinoesfera (x1), **Superesfera** (x1.6) y **Ultraesfera** (x2.4). Al acertar, la tapa se abre, el rayo atrapa al dinosaurio, se cierra y la esfera se sacude con el botón parpadeando.
+### Redes de captura
+Red (x1), **Red reforzada** (x1.6) y **Red dorada** (x2.4). El explorador lanza la red: vuela girando, cae y envuelve al dinosaurio, que forcejea 3 veces; si aguanta, se cierra en un fardo atado. Al acertar, la tapa se abre, el rayo atrapa al dinosaurio, se cierra y la esfera se sacude con el botón parpadeando.
 
 ### Mapa 3D
 El inicio es una isla 3D con los 5 hábitats (valle, bosque, laguna, cumbre y volcán) y dinosaurios paseando. Se gira con el dedo y se toca un hábitat o su marcador para explorarlo.
@@ -76,7 +76,7 @@ La dificultad es **la misma para todos** (equilibrada para niños y adultos).
 
 ## 3. Mecánicas para que la gente vuelva
 
-1. **Intentos limitados:** 10 Dinoesferas por visita (+1 por cada visita anterior, hasta +5). Con monedas se compran máx. 6 más por visita.
+1. **Intentos limitados:** 6 redes por visita (+1 por cada visita anterior, hasta +5). Con monedas se compran máx. 6 más por visita.
 2. **Pasaporte Jurásico:** un sello por cada día distinto de visita. Premios en las visitas 2, 3, 5, 8 y 10 (huevo, bebida gratis, 20 % en la próxima entrada, peluche).
 3. **Especies que se desbloquean con visitas:** Brachiosaurus desde la 2.ª visita, **T. rex desde la 3.ª**.
 4. **Calendario:** Spinosaurus solo de viernes a domingo, Quetzalcoatlus solo fines de semana, Carnotaurus martes/jueves/sábado, Dimorphodon desde las 2 p. m. Para completar el álbum hay que volver en otros días.
@@ -84,7 +84,7 @@ La dificultad es **la misma para todos** (equilibrada para niños y adultos).
 6. **Equipo que se cansa:** la vida no se recupera del todo en el día; se cura por completo al volver.
 7. **Misiones diarias** (3 por visita), ruta del tesoro de 5 zonas con código de premio y álbum completo = entrada gratis.
 
-> **Modo presentación** (Ajustes): simula la próxima visita (+1 día), da esferas y monedas, y abre el **Panel Dino Park** con las métricas del Lean Canvas (North Star: % de rutas completadas).
+> **Modo presentación** (Ajustes): simula la próxima visita (+1 día), da redes y monedas, y abre el **Panel Dino Park** con las métricas del Lean Canvas (North Star: % de rutas completadas).
 
 ## 4. Estructura
 
@@ -127,7 +127,7 @@ El progreso se guarda en el navegador de cada visitante. Para producción, el si
 
 - **Crear usuario**: nombre, edad y **avatar personalizable** (gorro navideño, safari, lana o gorra; colores de polera, pantalón, piel y cabello) con vista previa 3D. Al terminar entras directo al parque caminando.
 - **El paseo es la pantalla principal.** El mapa 3D del menú es solo para mirar: los dinosaurios **solo aparecen dentro de los 5 hábitats**, así que hay que caminar hasta ellos (una flecha dorada guía al siguiente hábitat; "Ir caminando" desde el mapa lleva al avatar solo).
-- **Ambiente navideño**: nieve, gran árbol de Navidad con la Dinoesfera en la punta, regalos, faroles de bastón de caramelo con coronas y árboles con luces. También nieva en los encuentros.
+- **Ambiente navideño**: nieve, gran árbol de Navidad con estrella en la punta, regalos, faroles de bastón de caramelo con coronas y árboles con luces. También nieva en los encuentros.
 - **Especiales navideños** (Santa Rex, Tricera Reno, Raptor Duende, Stego Nevado, Parasauro Villancico, Ptera Estrella): llevan gorros, astas o estrella, son muy raros (7 % por encuentro en su hábitat, **máximo 1 por visita**) y más difíciles de capturar. Con los 6: +1500 Dino-puntos y un peluche.
 - **Dino-puntos y dificultad**: se ganan capturando, venciendo jefes y completando rutas, con **límite de 400 por día**. Los premios grandes (helado 700, juego 1100, foto 1600, peluche 3200) requieren varias visitas. Menos esferas por visita (6) y compra limitada (4).
 
@@ -140,3 +140,10 @@ El progreso se guarda en el navegador de cada visitante. Para producción, el si
 - **Dinosaurios con comportamiento**: pastan, caminan levantando polvo, se dan vuelta y rugen cuando te acercas. Las réplicas del parque se ven como estatuas de piedra sobre pedestal. El Brachiosaurus usa un modelo animado (Apatosaurus de Quaternius).
 - El **mapa del menú** es la misma escena vista desde arriba (arrastrar para mover, rueda o pellizco para acercar).
 - Los **encuentros** se ambientan según el hábitat (nieve y árboles navideños en el glaciar, dunas y cactus en el desierto, lava en la guarida…).
+
+
+## Versión 7 · Red de captura y AR que no se pierde
+
+- **Adiós esferas: el explorador captura con una red.** Vuela girando, se abre, cae y envuelve al dinosaurio como una cúpula con pesas; el dinosaurio forcejea 3 veces ("Sujeto… ¡Casi! ¡Atrapado!") y la red se cierra en un fardo que va a la mochila. Si falla, el dinosaurio rompe la red. Hay red normal, reforzada (azul) y dorada.
+- **AR más fácil de seguir:** el dinosaurio aparece casi al frente, un **radar** muestra hacia dónde está, el botón **"Traer al frente"** gira el mundo para ponerlo delante, y si lo pierdes más de 5 s se trae solo. El giroscopio tiene suavizado independiente de los FPS y una luz de relleno desde la cámara evita contraluces.
+- **Modo presentación protegido con PIN** (personal del parque) para que nadie se sume puntos, redes o premios.

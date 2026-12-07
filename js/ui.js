@@ -148,7 +148,7 @@
       '<div class="map-top"><span class="tag">Visita ' + (v ? v.n : 1) + '</span><span class="tag route"><span class="route-steps">' + steps + '</span>' + done + '/' + DC.ZONES.length + ' hoy</span></div></div>' +
       '<p class="note">' + icon('pin') + '<span>El mapa es para mirar. Para atrapar dinosaurios, <b>camina hasta el hábitat</b> con tu avatar.</span></p>' +
       xmasStrip() +
-      '<div class="section-title"><h2>Misiones de hoy</h2><span class="muted">Las 3: +3 esferas</span></div>' +
+      '<div class="section-title"><h2>Misiones de hoy</h2><span class="muted">Las 3: +3 redes</span></div>' +
       '<div class="list-plain">' + missions + '</div>' + eggs + '</div>';
   }
 
@@ -399,6 +399,7 @@
     return '<div class="toggle-row"><div><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>' +
       '<button class="switch" role="switch" aria-checked="' + !!on + '" aria-label="' + esc(label) + '" data-act="setting" data-key="' + key + '"></button></div>';
   }
+  var devOK = false, DEV_PIN = '1225';
   function settings() {
     var s = S();
     var ages = [['nino', 'Niño'], ['joven', 'Joven'], ['adulto', 'Adulto']].map(function (a) { return '<button data-act="age" data-a="' + a[0] + '" aria-pressed="' + (s.age === a[0]) + '">' + a[1] + '</button>'; }).join('');
@@ -414,13 +415,14 @@
       '</div>' +
       '<button class="btn ghost small" data-act="editavatar">' + icon('team') + 'Editar mi avatar</button>' +
       '<button class="btn ghost small" data-act="train">' + icon('target') + 'Entrenar réplicas del parque (cámara)</button>' +
-      '<div class="card stack" style="gap:10px"><div><div class="eyebrow">Modo presentación</div><p class="muted">Para mostrar el proyecto sin esperar días reales.</p></div>' +
-      '<button class="btn ghost small" data-act="dev-visit">Simular próxima visita (+1 día)</button>' +
-      '<button class="btn ghost small" data-act="dev-spheres">+10 esferas de cada tipo y +2000 monedas</button>' +
+      '<div class="card stack" style="gap:10px"><div><div class="eyebrow">Modo presentación · personal</div><p class="muted">' + (devOK ? 'Herramientas para la demo. Se bloquean al cerrar la app.' : 'Solo para el personal del parque y la demo: protegido con PIN para evitar trampas.') + '</p></div>' +
+      (devOK ? '' : '<button class="btn ghost small" data-act="dev-unlock">' + icon('lock') + 'Desbloquear con PIN</button>') +
+      (!devOK ? '' : '<button class="btn ghost small" data-act="dev-visit">Simular próxima visita (+1 día)</button>' +
+      '<button class="btn ghost small" data-act="dev-spheres">+10 redes de cada tipo y +2000 monedas</button>' +
       '<button class="btn ghost small" data-act="dev-unique">Hacer aparecer un dinosaurio único</button>' +
       '<button class="btn ghost small" data-act="dev-xmas">Hacer aparecer un especial navideño</button>' +
       '<button class="btn ghost small" data-act="dev-points">+500 Dino-puntos</button>' +
-      '<button class="btn ghost small" data-act="panel">' + icon('chart') + 'Panel Dino Park</button>' +
+      '<button class="btn ghost small" data-act="panel">' + icon('chart') + 'Panel Dino Park</button>') +
       '<button class="btn danger small" data-act="reset">Borrar progreso</button></div>' +
       '<p class="credit">' + esc(DC.MODEL_CREDIT || '') + '</p>' +
       '</div>', {
@@ -522,14 +524,14 @@
     var r = DC.Store.claimMission(id);
     if (!r) return;
     DC.Audio.play('coin');
-    toast('+' + r.coins + ' monedas · +' + r.xp + ' XP' + (r.bonus ? ' · ¡Las 3 misiones! +3 Dinoesferas y 1 Superesfera' : ''), 'coin');
+    toast('+' + r.coins + ' monedas · +' + r.xp + ' XP' + (r.bonus ? ' · ¡Las 3 misiones! +3 redes y 1 red reforzada' : ''), 'coin');
     if (r.levelUps.length) levelUp(r.levelUps[r.levelUps.length - 1]);
     render();
   }
   function levelUp(lvl) {
     DC.Audio.play('levelup');
     return modal('<div class="levelup"><div class="lv-badge num">' + lvl + '</div><div class="eyebrow">¡Subiste de nivel!</div><h1>' + DC.titleFor(lvl) + '</h1>' +
-      '<ul class="reward-list"><li><span>Dinoesferas</span><b class="num">+2</b></li><li><span>Superesfera</span><b class="num">+1</b></li><li><span>Dino-monedas</span><b class="num">+50</b></li></ul>' +
+      '<ul class="reward-list"><li><span>Redes</span><b class="num">+2</b></li><li><span>Red reforzada</span><b class="num">+1</b></li><li><span>Dino-monedas</span><b class="num">+50</b></li></ul>' +
       '<button class="btn block sun" data-act="close">¡Genial!</button></div>', { center: true });
   }
   function confirmBox(text, okLabel, fn) {
@@ -621,13 +623,21 @@
       case 'closemenu': DC.Audio.play('back'); closeMenu(); break;
       case 'walkto': DC.Audio.play('tap'); var wz = +b.dataset.zone; closeModals(); closeMenu(); DC.Walk.walkTo(wz); toast('Caminando a ' + esc(DC.ZONES[wz - 1].short) + '…', 'pin'); break;
       case 'editavatar': closeModals(); avatarEditor(); break;
-      case 'dev-xmas':
+      case 'dev-unlock':
+        closeModals();
+        var pm = modal('<div class="stack center-text"><div class="eyebrow">Personal del parque</div><h2>PIN de presentación</h2><input id="pin-in" class="field pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••"><p class="small muted" id="pin-msg"></p><button class="btn block sun" id="pin-ok">Desbloquear</button></div>', { center: true });
+        var pin = pm.querySelector('#pin-in'); setTimeout(function () { pin.focus(); }, 100);
+        var tryPin = function () { if (pin.value === DEV_PIN) { devOK = true; pm.close(); toast('Modo presentación desbloqueado', 'check'); settings(); } else { pm.querySelector('#pin-msg').textContent = 'PIN incorrecto'; pin.value = ''; DC.Audio.play('fail'); } };
+        pm.querySelector('#pin-ok').addEventListener('click', tryPin);
+        pin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') tryPin(); });
+        break;
+      case 'dev-xmas': if (!devOK) { toast('Requiere el PIN del personal', 'lock'); break; }
         var xl = DC.XMAS.filter(function (x) { return !s.xmas[x.id]; });
         if (!xl.length) { toast('Ya tienes los 6 especiales navideños', 'star'); break; }
         var xx = xl[Math.floor(Math.random() * xl.length)];
         DC.forceXmas = xx.id; closeModals(); DC.Encounter.start(xx.zone);
         break;
-      case 'dev-points': s.points += 500; s.pointsTotal += 500; DC.Store.save(); toast('+500 Dino-puntos', 'star'); render(); break;
+      case 'dev-points': if (!devOK) { toast('Requiere el PIN del personal', 'lock'); break; } s.points += 500; s.pointsTotal += 500; DC.Store.save(); toast('+500 Dino-puntos', 'star'); render(); break;
       case 'train': DC.Vision.trainer(); break;
       case 'avatar':
         s.avatar = s.avatar || {}; s.avatar[b.dataset.k] = b.dataset.c; DC.Store.save();
@@ -643,16 +653,16 @@
         s.age = b.dataset.a; DC.Store.save();
         b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         break;
-      case 'dev-visit': s.devOffsetDays = (s.devOffsetDays || 0) + 1; closeModals(); DC.Main.visitCheck(true); break;
-      case 'dev-spheres': s.spheres += 10; s.items.super = (s.items.super || 0) + 10; s.items.ultra = (s.items.ultra || 0) + 10; s.coins += 2000; DC.Store.save(); toast('+10 esferas de cada tipo · +2000 monedas', 'sphere'); render(); break;
-      case 'dev-unique':
+      case 'dev-visit': if (!devOK) { toast('Requiere el PIN del personal', 'lock'); break; } s.devOffsetDays = (s.devOffsetDays || 0) + 1; closeModals(); DC.Main.visitCheck(true); break;
+      case 'dev-spheres': if (!devOK) { toast('Requiere el PIN del personal', 'lock'); break; } s.spheres += 10; s.items.super = (s.items.super || 0) + 10; s.items.ultra = (s.items.ultra || 0) + 10; s.coins += 2000; DC.Store.save(); toast('+10 redes de cada tipo · +2000 monedas', 'sphere'); render(); break;
+      case 'dev-unique': if (!devOK) { toast('Requiere el PIN del personal', 'lock'); break; }
         var left = DC.UNIQUES.filter(function (u) { return !s.uniques[u.id]; });
         if (!left.length) { toast('Ya atrapaste los 8 únicos', 'star'); break; }
         var u = left[Math.floor(Math.random() * left.length)];
         DC.forceUnique = u.id;
         closeModals(); DC.Encounter.start(u.zone);
         break;
-      case 'panel': closeModals(); panel(); break;
+      case 'panel': if (!devOK) { toast('Requiere el PIN del personal', 'lock'); break; } closeModals(); panel(); break;
       case 'reset': confirmBox('¿Borrar todo el progreso de este dispositivo?', 'Borrar', function () { DC.Store.reset(); location.reload(); }); break;
       case 'photo': closeModals(); DC.Encounter.photo(b.dataset.sp, b.dataset.uid); break;
     }
@@ -676,7 +686,7 @@
       var h = '';
       if (st.step === 0) {
         h = '<div class="onb-hero"><div class="snowfall" aria-hidden="true">' + '<i></i>'.repeat(18) + '</div>' +
-          '<div class="onb-orb" aria-hidden="true"><i class="ball-ico dino huge"></i><span class="santa-hat"></span></div>' +
+          '<div class="onb-orb" aria-hidden="true"><svg class="onb-print" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#ffffff" opacity=".14"/><path fill="#ffd166" d="M60 104c-17 0-30-10-30-24 0-10 7-17 13-21l-6-30c-1-6 7-8 9-2l9 26c2-1 3-1 5-1s3 0 5 1l9-26c2-6 10-4 9 2l-6 30c6 4 13 11 13 21 0 14-13 24-30 24z"/><path fill="#ffd166" d="M56 52 54 16c0-6 12-6 12 0l-2 36z"/></svg></div>' +
           '<div class="eyebrow light">Dino Park · Arequipa · Navidad Jurásica</div><div class="logo-word">Dino<em>Caza</em><span>AR</span></div>' +
           '<p>Crea tu explorador, camina por el parque y atrapa dinosaurios. Junta Dino-puntos y gana <b>helados, canchita, juegos y peluches</b> de verdad.</p></div>' +
           '<div class="onb-foot"><button class="btn block sun big" data-o="next">Crear mi explorador</button></div>';

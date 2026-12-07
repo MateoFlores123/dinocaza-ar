@@ -339,7 +339,7 @@
     var need = DC.xpToNext(s.level);
     if (pf) pf.innerHTML = '<span class="w-av" style="--sh:' + ((s.avatar && s.avatar.shirt) || '#2fb36b') + '">' + DC.UI.esc((s.name || 'E')[0].toUpperCase()) + '<b class="num">' + s.level + '</b></span><span class="w-name"><b>' + DC.UI.esc(s.name || 'Explorador') + '</b><i><u style="width:' + DC.UI.pct(s.xp, need) + '%"></u></i></span>';
     el.innerHTML = '<span class="w-pill" title="Dino-puntos"><i class="pt-ico">★</i><b class="num">' + s.points + '</b></span>' +
-      '<span class="w-pill" title="Esferas"><i class="ball-ico dino"></i><b class="num">' + ((s.spheres || 0) + (s.items.super || 0) + (s.items.ultra || 0)) + '</b></span>';
+      '<span class="w-pill" title="Redes"><i class="ball-ico dino"></i><b class="num">' + ((s.spheres || 0) + (s.items.super || 0) + (s.items.ultra || 0)) + '</b></span>';
   }
   W.hudRes = hudRes;
   /* Próximo hábitat sin visitar hoy (o el más cercano) */

@@ -297,11 +297,11 @@ DC.SPHERE_BUY_LIMIT = 4; /* compras con monedas por visita */
    Pasaporte Jurásico: recompensas por número de visitas (días distintos)
    --------------------------------------------------------------------- */
 DC.PASSPORT = [
-  { visit: 1, title: 'Primera huella', reward: '6 Dinoesferas y tu primer compañero', items: {}, prize: null },
-  { visit: 2, title: 'Rastro fresco', reward: 'Canchita gratis + huevo misterioso + 5 Dinoesferas. Aparece el Brachiosaurus.', items: { egg: 1, spheres: 5 }, prize: 'canchita' },
-  { visit: 3, title: 'Sello del Rey', reward: 'Juego gratis + 2 Superesferas. Se despierta el T. rex.', items: { coins: 150, super: 2 }, prize: 'juego' },
+  { visit: 1, title: 'Primera huella', reward: '6 redes y tu primer compañero', items: {}, prize: null },
+  { visit: 2, title: 'Rastro fresco', reward: 'Canchita gratis + huevo misterioso + 5 redes. Aparece el Brachiosaurus.', items: { egg: 1, spheres: 5 }, prize: 'canchita' },
+  { visit: 3, title: 'Sello del Rey', reward: 'Juego gratis + 2 redes reforzadas. Se despierta el T. rex.', items: { coins: 150, super: 2 }, prize: 'juego' },
   { visit: 5, title: 'Explorador fiel', reward: '20 % de descuento en tu próxima entrada + huevo', items: { coins: 250, egg: 1 }, prize: 'entrada20' },
-  { visit: 8, title: 'Huella dorada', reward: '2 Ultraesferas + 3 Helechos dorados', items: { fern: 3, ultra: 2, coins: 300 }, prize: null },
+  { visit: 8, title: 'Huella dorada', reward: '2 redes doradas + 3 Helechos dorados', items: { fern: 3, ultra: 2, coins: 300 }, prize: null },
   { visit: 10, title: 'Paleontólogo honorario', reward: 'Peluche oficial de Dino Park + certificado', items: { coins: 500 }, prize: 'peluche' }
 ];
 
@@ -309,9 +309,9 @@ DC.PASSPORT = [
    Tienda (Dino-monedas)
    --------------------------------------------------------------------- */
 DC.SHOP = [
-  { id: 'sphere', name: 'Dinoesfera', desc: 'Un intento más de captura. Máx. 4 por visita.', price: 60, kind: 'item' },
-  { id: 'super', name: 'Superesfera', desc: 'Captura x1.6. Hecha de zafiro y plata.', price: 140, kind: 'item' },
-  { id: 'ultra', name: 'Ultraesfera', desc: 'Captura x2.4. Ideal para únicos y legendarios.', price: 300, kind: 'item' },
+  { id: 'sphere', name: 'Red', desc: 'Un intento más de captura. Máx. 4 por visita.', price: 60, kind: 'item' },
+  { id: 'super', name: 'Red reforzada', desc: 'Captura x1.6. Cuerda azul más resistente.', price: 140, kind: 'item' },
+  { id: 'ultra', name: 'Red dorada', desc: 'Captura x2.4. Ideal para únicos y legendarios.', price: 300, kind: 'item' },
   { id: 'leaf', name: 'Hoja medicinal', desc: 'Cura el 60 % de la vida de un compañero.', price: 40, kind: 'item' },
   { id: 'fern', name: 'Helecho dorado', desc: 'El próximo lanzamiento tiene x1.5 de captura.', price: 90, kind: 'item' }
 ];
@@ -331,11 +331,11 @@ DC.PRIZES = {
 };
 DC.PRIZE_SHOP = ['canchita', 'sticker', 'juego', 'foto', 'peluche'];
 
-/* Tipos de esfera */
+/* Tipos de red de captura */
 DC.BALLS = {
-  dino: { id: 'dino', name: 'Dinoesfera', mult: 1, top: '#ffb23d', mid: '#f08a12', bottom: '#3b2618', band: '#2a1a0f', glow: '#ffcf6a' },
-  super: { id: 'super', name: 'Superesfera', mult: 1.6, top: '#6fc7ff', mid: '#1f6fd6', bottom: '#d9e2ec', band: '#1b2b44', glow: '#9fe0ff' },
-  ultra: { id: 'ultra', name: 'Ultraesfera', mult: 2.4, top: '#ffd85a', mid: '#e0a300', bottom: '#1a1a1f', band: '#ffd85a', glow: '#fff0a8' }
+  dino: { id: 'dino', name: 'Red', short: 'Red', mult: 1, glow: '#ffe2a0' },
+  super: { id: 'super', name: 'Red reforzada', short: 'Reforzada', mult: 1.6, glow: '#9fe0ff' },
+  ultra: { id: 'ultra', name: 'Red dorada', short: 'Dorada', mult: 2.4, glow: '#fff0a8' }
 };
 
 /* Variantes de color (cualquier especie). chance = probabilidad por encuentro */
