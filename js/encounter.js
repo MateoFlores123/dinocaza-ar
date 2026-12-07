@@ -142,6 +142,7 @@
     actor.faceTo(0, 0);
     actor.root.rotation.y += (th > 0 ? 1 : -1) * 0.55; /* de tres cuartos: se ve mejor la silueta */
     DC.AR.add(actor);
+    actor.lookTarget = DC.AR.camera.position; /* te mira a ti */
     var stats = DC.Store.stats({ sp: sp.id, lvl: roll.lvl, variant: roll.variant });
     var lk = DC.look(roll.variant);
     var boss = st.opts.boss || null;
@@ -228,6 +229,7 @@
     st.me = { actor: a, inst: inst, sp: sp, st: stt, max: stt.maxHp, energy: st.me ? st.me.energy : 0, pos: new T.Vector3(px, 0, pz), cd: 0.6, counter: 1 };
     e.actor.faceTo(px, pz);
     e.actor.root.rotation.y += side * 0.35;
+    a.lookTarget = e.actor.root.position; e.actor.lookTarget = a.root.position; /* se miran entre ellos */
     st.phase = 'battle';
     st.tele = null;
     st.enemyTimer = 1.6 + Math.random();
@@ -294,6 +296,14 @@
     DC.Audio.play('hit', qual === 'crit' || special);
     DC.Audio.vibe(qual === 'crit' ? 40 : 20);
     DC.AR.shake(special ? 0.08 : qual === 'crit' ? 0.04 : 0.015);
+    /* impacto con peso: congelado breve + retroceso + onda en el suelo */
+    DC.AR.hitstop(special ? 0.16 : qual === 'crit' ? 0.11 : 0.05);
+    if (st.me) {
+      var kb = new T.Vector3().subVectors(e.pos, st.me.pos).setY(0).normalize().multiplyScalar(special ? 0.5 : qual === 'crit' ? 0.35 : 0.15);
+      var base = e.pos.clone();
+      DC.tween(0.4, function (u) { var k = Math.sin(Math.min(1, u * 2.2) * Math.PI / 2) * (1 - u); e.actor.root.position.set(base.x + kb.x * k, 0, base.z + kb.z * k); }, 'linear').then(function () { if (st && st.enemy === e && st.phase === 'battle') e.actor.root.position.copy(e.pos); });
+    }
+    DC.FX.ring(new T.Vector3(e.pos.x, 0.04, e.pos.z), { color: qual === 'crit' || special ? '#ffd45a' : '#ffffff', from: 0.3, to: 1.6 + (special ? 1 : 0), life: 0.45 });
     var label = special ? '¡ESPECIAL!' : qual === 'crit' ? '¡CRÍTICO!' : qual === 'weak' ? 'roce' : '';
     if (tm > 1) label += (label ? '<br>' : '') + 'súper eficaz';
     else if (tm < 1) label += (label ? '<br>' : '') + 'poco eficaz';
@@ -384,6 +394,7 @@
       var before = tele.dur - tele.dodgeAt;
       if (before <= d.dodgeWin) {
         floatText(chest, '¡Esquiva perfecta!', 'heal');
+        DC.AR.slowmo(0.35, 0.55);
         m.energy = Math.min(100, m.energy + 25); m.counter = 1.3;
         DC.Store.bump('perfect'); S().totals.perfect++;
         DC.Audio.play('pop');
@@ -397,6 +408,7 @@
     m.inst.hp = Math.max(0, m.inst.hp - dmg);
     m.actor.hit('#ff3020');
     m.actor.play('hit');
+    DC.AR.hitstop(0.08);
     DC.FX.burst(chest, { color: '#ff9a7a', count: 16, speed: 2.6, size: 0.13 });
     floatText(chest, '-' + dmg, 'me');
     DC.Audio.play('hit', true);
@@ -418,6 +430,7 @@
   /* ---------------- Ganar / perder ---------------- */
   function win() {
     var s = S(), e = st.enemy, m = st.me, d = DC.DIFF, R = DC.RARITY[e.sp.rarity];
+    DC.AR.slowmo(0.3, 0.9);
     if (e.boss) return winBoss();
     st.phase = 'exhausted';
     e.hp = 0; e.exhausted = true;
@@ -621,6 +634,7 @@
             i++;
             DC.FX.burst(net.top(), { tex: 'star', color: net.P.glow, count: 6, speed: 1, size: 0.1 });
             floatText(net.top().add(new T.Vector3(0, 0.3, 0)), i === 1 ? 'Sujeto…' : i === 2 ? '¡Casi!' : '¡Atrapado!', i === 3 ? 'crit' : '');
+            if (i === 3) { DC.AR.slowmo(0.4, 0.7); DC.AR.shake(0.04); }
             return i >= 3 ? true : DC.wait(0.2).then(struggle);
           });
         }
@@ -766,9 +780,10 @@
   function endToMap(openFicha) {
     var res = st;
     var toWalk = !!DC.Walk;
+    if (toWalk) DC.Walk.lastOutcome = res && res.outcome;
     cleanup();
     hideStage();
-    if (toWalk) DC.Walk.resume(); else U().render();
+    if (toWalk) { DC.Walk.resume(); U().wipe('in'); } else U().render();
     res.toasts.forEach(function (t, i) { setTimeout(function () { U().toast(t, 'star'); }, 300 + i * 500); });
     setTimeout(function () { U().checkMedals(); }, 200);
     var chain = Promise.resolve();

@@ -88,6 +88,12 @@
       '<h1 class="tb-title">' + TITLES[tab] + '</h1><button class="icon-btn soft" data-act="settings" aria-label="Ajustes">' + icon('gear') + '</button></div>';
     if (DC.Walk && DC.Walk.hudRes) DC.Walk.hudRes();
   }
+  /* Transición circular entre el paseo y los encuentros */
+  function wipe(mode) {
+    var w = document.createElement('div'); w.className = 'wipe' + (mode === 'in' ? ' in' : '');
+    $('#app').appendChild(w);
+    setTimeout(function () { w.remove(); }, mode === 'in' ? 700 : 1400);
+  }
   function openMenu(t) {
     if (DC.Walk) { DC.Walk.pause(); DC.Walk.menu = true; }
     $('#screens').hidden = false;
@@ -743,7 +749,7 @@
     render: render, renderTop: renderTop, go: go, toast: toast, modal: modal, closeModals: closeModals,
     ficha: ficha, levelUp: levelUp, onboarding: onboarding, checkMedals: checkMedals, icon: icon, esc: esc,
     typeChip: typeChip, stars: stars, img: img, fillPortraits: fillPortraits, zoneSheet: zoneSheet, hpClass: hpClass, pct: pct,
-    prizeModal: prizeModal, prizeArt: prizeArt, openMenu: openMenu, closeMenu: closeMenu, avatarEditor: avatarEditor,
+    prizeModal: prizeModal, prizeArt: prizeArt, wipe: wipe, openMenu: openMenu, closeMenu: closeMenu, avatarEditor: avatarEditor,
     tab: function () { return tab; }
   };
 })();

@@ -279,6 +279,9 @@
   };
 
   R.shake = function (a) { shakeAmt = Math.max(shakeAmt, a); };
+  R.timeScale = 1; R.stopT = 0;
+  R.hitstop = function (sec) { R.stopT = Math.max(R.stopT, sec || 0.07); };
+  R.slowmo = function (k, sec) { R.timeScale = k; clearTimeout(R._slowT); R._slowT = setTimeout(function () { R.timeScale = 1; }, (sec || 0.6) * 1000); };
   R.onFrame = function (cb) { R.frameCbs.push(cb); return function () { R.frameCbs = R.frameCbs.filter(function (x) { return x !== cb; }); }; };
   R.add = function (actor) { R.actors.push(actor); R.scene.add(actor.root); };
   R.remove = function (actor) { R.actors = R.actors.filter(function (a) { return a !== actor; }); actor.dispose(); };
@@ -291,6 +294,9 @@
     var dt = Math.min(0.1, clock.getDelta());
     if (!R.active) return;
     animateSnowAR(dt);
+    /* hit-stop y cámara lenta: el tiempo del juego (gdt) se frena en los impactos */
+    var gdt = dt * R.timeScale;
+    if (R.stopT > 0) { R.stopT -= dt; gdt = dt * 0.05; }
     var cam = R.camera;
     if (R.gyro.on && R.gyro.last) {
       gyroQuat(targetQ, R.gyro.last, R.gyro.alphaOffset);
@@ -315,15 +321,15 @@
 
     for (var i = tweens.length - 1; i >= 0; i--) {
       var tw = tweens[i];
-      tw.t += dt;
+      tw.t += gdt;
       var u = Math.min(1, tw.t / tw.dur);
       tw.fn(easeF(tw.ease, u));
       if (u >= 1) { tweens.splice(i, 1); tw.res(); }
     }
-    R.actors.forEach(function (a) { a.update(dt); });
-    DC.FX.update(dt);
+    R.actors.forEach(function (a) { a.update(gdt); });
+    DC.FX.update(gdt);
     if (env && env.visible) animateEnv(dt);
-    R.frameCbs.forEach(function (cb) { cb(dt); });
+    R.frameCbs.forEach(function (cb) { cb(gdt); });
     R.renderer.render(R.scene, cam);
   }
 

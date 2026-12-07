@@ -182,7 +182,35 @@
     u.eyes.forEach(function (e) { e.scale.y = bs; });
     if (u.scarf) u.scarf.rotation.x = 0.2 + k * 0.5 + Math.sin(t * 6) * 0.1 * k;
     u.pack.rotation.x = Math.sin(p * 2) * 0.04 * k;
+    /* Gestos encima del ciclo: celebrar, saludar, señalar, lanzar */
+    var G = A.gesture;
+    if (G) {
+      G.t += dt;
+      var gu = Math.min(1, G.t / G.dur), env = Math.min(1, gu / 0.15, (1 - gu) / 0.2);
+      env = env * env * (3 - 2 * env);
+      var R0 = u.arms[1], L0 = u.arms[0];
+      if (G.name === 'cheer') {
+        var hop = Math.abs(Math.sin(gu * Math.PI * 2));
+        u.root.position.y += hop * 0.45 * env;
+        [R0, L0].forEach(function (a) { a.sh.rotation.x += (-2.7 - a.sh.rotation.x) * env; a.sh.rotation.z += (a.side * 0.35 + Math.sin(G.t * 14) * 0.12) * env; a.el.rotation.x *= 1 - env; });
+        u.head.rotation.x += -0.25 * env;
+        u.legs.forEach(function (L) { L.knee.rotation.x += hop * 0.6 * env; });
+      } else if (G.name === 'wave') {
+        R0.sh.rotation.z += (-2.5 - R0.sh.rotation.z) * env; R0.sh.rotation.x *= 1 - env;
+        R0.el.rotation.x = R0.el.rotation.x * (1 - env) + (-0.3 + Math.sin(G.t * 12) * 0.5) * env;
+        u.head.rotation.z += 0.12 * env; u.head.rotation.y *= 1 - env;
+      } else if (G.name === 'point') {
+        R0.sh.rotation.x += (-1.55 - R0.sh.rotation.x) * env; R0.el.rotation.x *= 1 - env;
+        u.chest.rotation.x += 0.12 * env; u.head.rotation.x += -0.1 * env;
+      } else if (G.name === 'throw') {
+        var wind = gu < 0.45 ? gu / 0.45 : 1 - (gu - 0.45) / 0.55 * 1.6;
+        R0.sh.rotation.x += (-2.6 * Math.max(-0.4, wind) - R0.sh.rotation.x) * env;
+        u.chest.rotation.y += (gu < 0.45 ? 0.5 * wind : -0.4) * env;
+      }
+      if (G.t >= G.dur) A.gesture = null;
+    }
   }
+  function gesture(g, name, dur) { if (g && g.userData && g.userData.anim) g.userData.anim.gesture = { name: name, t: 0, dur: dur || 1.2 }; }
 
-  DC.Avatar = { build: build, animate: animate };
+  DC.Avatar = { build: build, animate: animate, gesture: gesture };
 })();

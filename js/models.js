@@ -900,7 +900,20 @@
     var br = Math.sin(t * 2.1);
     P.y = br * 0.008;
     P.neck = Math.sin(t * 1.25) * 0.05;
-    P.headYaw = Math.sin(t * 0.55) * 0.22 + this.lookYaw;
+    /* Mirar a un objetivo (cámara, avatar o rival) con suavizado */
+    if (this.lookTarget) {
+      var lp = this.root.worldToLocal(_lv.copy(this.lookTarget));
+      var want = Math.max(-1.0, Math.min(1.0, Math.atan2(lp.x, lp.z)));
+      var wantP = Math.max(-0.45, Math.min(0.35, Math.atan2(lp.y - this.height * 0.8, Math.hypot(lp.x, lp.z))));
+      if (this.hold || (this.action && /faint|kneel|shrink|spawn/.test(this.action.name))) { want = 0; wantP = 0; }
+      this.lookYaw += (want - this.lookYaw) * Math.min(1, dt * 3.5);
+      this.lookPitch = (this.lookPitch || 0) + (wantP - (this.lookPitch || 0)) * Math.min(1, dt * 3.5);
+    } else { this.lookYaw *= 1 - Math.min(1, dt * 2); this.lookPitch = (this.lookPitch || 0) * (1 - Math.min(1, dt * 2)); }
+    /* velocidad de giro (para que la cola acompañe con retraso) */
+    var ry = this.root.rotation.y, dRy = ry - (this._ry === undefined ? ry : this._ry);
+    while (dRy > Math.PI) dRy -= Math.PI * 2; while (dRy < -Math.PI) dRy += Math.PI * 2;
+    this._ry = ry; this.turnVel = (this.turnVel || 0) * 0.85 + (dt > 0 ? dRy / dt : 0) * 0.15;
+    P.headYaw = Math.sin(t * 0.55) * (this.lookTarget ? 0.08 : 0.22) + this.lookYaw;
     P.jaw = 0.05 + Math.max(0, Math.sin(t * 0.9)) * 0.05;
     if (this.flying) { P.y = Math.sin(t * 2.6) * 0.06; P.pitch = Math.sin(t * 1.3) * 0.05; }
     if (this.swimming) { P.y = Math.sin(t * 1.4) * 0.05; P.rotZ = Math.sin(t * 1.1) * 0.04; }
@@ -1225,7 +1238,45 @@
     this.inner.position.set(P.x + shake, Math.max(-0.3, P.y), P.z);
     this.inner.rotation.set(P.rotX, P.rotY, this.hold || (A && (A.name === 'faint' || A.name === 'kneel')) ? 0 : P.rotZ * 0.5 + flyFaint);
     this.inner.scale.setScalar(P.scale);
+    /* caminar: la animación se ajusta a la velocidad real (sin patinar) */
+    if (this.curName === 'walk' && this.curAct && !A) this.curAct.timeScale = Math.max(0.5, Math.min(2.2, this.walkRate || 1));
     this.mixer.update(dt);
+    this.glbAlive(dt);
+  };
+  /* Capa procedural encima del clip: cabeza y cuello miran, cola con inercia, respiración */
+  var _lv = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _q3 = new T.Quaternion(), _ax = new T.Vector3();
+  function addWorldRot(bone, axis, ang) {
+    if (!bone || !bone.parent || Math.abs(ang) < 1e-4) return;
+    bone.parent.getWorldQuaternion(_q1);
+    bone.getWorldQuaternion(_q2);
+    _q3.setFromAxisAngle(axis, ang);
+    _q2.premultiply(_q3);
+    bone.quaternion.copy(_q1.invert().multiply(_q2));
+    bone.updateMatrixWorld(true);
+  }
+  Actor.prototype.glbAlive = function (dt) {
+    if (!this.bones) {
+      var b = {}; this.body.traverse(function (o) { if (o.isBone) b[o.name] = o; });
+      this.bones = { neck: b.Neck, head: b.Head, torso: b.Torso || b.Body, tail: ['Tail1', 'Tail2', 'Tail3', 'Tail4', 'Tail5'].map(function (k) { return b[k]; }).filter(Boolean) };
+    }
+    var B = this.bones, t = this.t, A = this.action;
+    var busy = A && /attack|strike|special|roar|faint|kneel|shrink|spawn/.test(A.name);
+    var down = this.hold === 'faint' || this.hold === 'kneel';
+    this.root.updateMatrixWorld(true);
+    var up = _ax.set(0, 1, 0).applyQuaternion(this.root.getWorldQuaternion(_q1)).clone();
+    var right = new T.Vector3(1, 0, 0).applyQuaternion(_q1);
+    var w = busy || down ? 0.25 : 1;
+    var yaw = (this.lookYaw || 0) * w, pitch = (this.lookPitch || 0) * w;
+    addWorldRot(B.neck, up, yaw * 0.45); addWorldRot(B.head, up, yaw * 0.55);
+    addWorldRot(B.neck, right, -pitch * 0.4); addWorldRot(B.head, right, -pitch * 0.5);
+    /* respiración */
+    if (!down) addWorldRot(B.torso, right, Math.sin(t * 2.2) * 0.025);
+    /* cola: vaivén suave + inercia al girar */
+    var tv = Math.max(-3, Math.min(3, this.turnVel || 0));
+    B.tail.forEach(function (bn, i) {
+      var k = (i + 1) / B.tail.length;
+      addWorldRot(bn, up, (Math.sin(t * 1.7 - i * 0.55) * 0.05 * (down ? 0.2 : 1) - tv * 0.06) * (0.4 + k));
+    });
   };
 
   DC.GLB = GLB;

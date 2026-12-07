@@ -198,12 +198,20 @@
     dn.actor.dispose(); dn.mark.geometry.dispose(); dn.mark.material.dispose();
     dinos = dinos.filter(function (x) { return x !== dn; });
   }
+  /* Quieto: los herbívoros bajan la cabeza a pastar */
+  function toIdle(dn, time) {
+    dn.mode = 'idle'; dn.timer = time;
+    var A = dn.actor, p = A.root.position, ry = A.root.rotation.y;
+    dn.graze = dn.roll.sp.type === 'herb' && rnd() < 0.6;
+    dn.grazePt = new T.Vector3(p.x + Math.sin(ry) * 2.5, -1.5, p.z + Math.cos(ry) * 2.5);
+  }
   function turnTo(a, target, dt, rate) {
     var d = target - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
     return a + d * Math.min(1, dt * rate);
   }
   function updateDino(dn, dt, t) {
     var A = dn.actor, p = A.root.position, far = Math.hypot(p.x - av.x, p.z - av.z);
+    A.lookTarget = far < 16 ? avatar.position : (dn.mode === 'idle' && dn.graze ? dn.grazePt : null); /* te sigue con la mirada o pasta */
     dn.timer -= dt; dn.alertCd -= dt;
     /* Se fija en ti y ruge cuando te acercas */
     if (far < 10 && dn.alertCd <= 0 && dn.mode !== 'alert' && !A.action) { dn.mode = 'alert'; dn.timer = 2.4; dn.alertCd = 25; dn.roared = false; }
@@ -211,7 +219,7 @@
       A.walk = 0;
       A.root.rotation.y = turnTo(A.root.rotation.y, Math.atan2(av.x - p.x, av.z - p.z), dt, 4);
       if (!dn.roared && dn.timer < 1.9) { dn.roared = true; A.play('roar'); if (far < 14) { DC.Audio.play('roar'); } }
-      if (dn.timer <= 0) { dn.mode = 'idle'; dn.timer = 2 + rnd() * 3; }
+      if (dn.timer <= 0) toIdle(dn, 2 + rnd() * 3);
     } else if (dn.mode === 'idle') {
       A.walk = 0;
       if (dn.timer <= 0) { pickTarget(dn); dn.mode = 'walk'; dn.timer = 12; }
@@ -222,10 +230,11 @@
       var facing = Math.cos(A.root.rotation.y - want);
       var sp = 1.7 * Math.max(0, facing);
       A.walk = facing > 0.3 ? 1 : 0.4;
+      A.walkRate = sp / 1.7;
       p.x += Math.sin(A.root.rotation.y) * sp * dt; p.z += Math.cos(A.root.rotation.y) * sp * dt;
       dn.dust -= dt;
       if (dn.dust <= 0) { dn.dust = 0.45; DC.FX.burst(new T.Vector3(p.x, 0.15, p.z), { color: '#d9c7a2', count: 3, speed: 0.6, up: true, size: 0.35, gravity: -0.5, life: 0.7 }); }
-      if (dd < 0.8 || dn.timer <= 0) { dn.mode = 'idle'; dn.timer = 2 + rnd() * 4; }
+      if (dd < 0.8 || dn.timer <= 0) toIdle(dn, 2 + rnd() * 4);
     }
     dn.mark.position.set(p.x, 0.08, p.z); dn.sh.position.set(p.x, 0.06, p.z); dn.hit.position.set(p.x, 1.3, p.z);
     dn.mark.rotation.z += dt * 0.8;
@@ -363,6 +372,7 @@
       var bn = $('#zbanner');
       if (bn) { bn.innerHTML = '<small>Hábitat ' + z.id + ' de ' + DC.ZONES.length + '</small>' + DC.UI.esc(z.name); bn.classList.remove('show'); void bn.offsetWidth; bn.classList.add('show'); }
       DC.Audio.play('appear');
+      DC.Avatar.gesture(avatar.userData.body, 'cheer', 0.9);
       if (s.visit && s.visit.zones.indexOf(zn.id) < 0) {
         var res = DC.Store.markZone(zn.id);
         if (res.route) setTimeout(function () { DC.UI.toast('¡Recorriste todos los hábitats! Canchita gratis en Premios', 'gift'); hudRes(); }, 1800);
@@ -423,10 +433,23 @@
 
   /* ---------------- Interacciones ---------------- */
   function engageDino(dn) {
-    var roll = dn.roll, zone = dn.zone;
-    removeDino(dn); nearKey = '';
-    W.pause();
-    DC.Encounter.start(zone, { roll: roll, returnTo: 'walk' });
+    if (W.engaging) return;
+    W.engaging = true;
+    var roll = dn.roll, zone = dn.zone, p = dn.actor.root.position;
+    /* el explorador lo señala, aparece un "!" y la pantalla se cierra en círculo */
+    av.tx = null; av.dir = Math.atan2(p.x - av.x, p.z - av.z);
+    DC.Avatar.gesture(avatar.userData.body, 'point', 0.9);
+    dn.actor.play('roar');
+    DC.Audio.play('warn'); DC.Audio.vibe(40);
+    var host = $('#walk'), ex = document.createElement('div'); ex.className = 'spot-bang'; ex.textContent = '!'; host.appendChild(ex);
+    tmp.set(av.x, 2.8, av.z).project(cam);
+    ex.style.left = ((tmp.x + 1) / 2 * host.clientWidth) + 'px'; ex.style.top = ((1 - tmp.y) / 2 * host.clientHeight) + 'px';
+    setTimeout(function () { DC.UI.wipe && DC.UI.wipe(); }, 450);
+    setTimeout(function () {
+      ex.remove(); removeDino(dn); nearKey = ''; W.engaging = false;
+      W.pause();
+      DC.Encounter.start(zone, { roll: roll, returnTo: 'walk' });
+    }, 900);
   }
   function onHud(e) {
     var b = e.target.closest('[data-w]'); if (!b) return;
@@ -538,6 +561,8 @@
       if (running && Math.random() < dt * 8) DC.FX.burst(new T.Vector3(av.x, 0.1, av.z), { color: '#e8dcc4', count: 2, speed: 0.6, up: true, size: 0.3, gravity: -0.5, life: 0.5 });
     }
     av.speed += (vel / WALK - av.speed) * Math.min(1, dt * 10);
+    W.idleT = av.speed < 0.05 ? (W.idleT || 0) + dt : 0;
+    if (W.idleT > 9) { W.idleT = -6; DC.Avatar.gesture(avatar.userData.body, 'wave', 2.2); }
     avatar.position.set(av.x, 0, av.z); avatar.rotation.y = av.dir;
     DC.Avatar.animate(avatar.userData.body, av.speed, dt, t);
     var pu = avatar.userData.pulse; pu.scale.setScalar(1 + (t * 0.8 % 1) * 4); pu.material.opacity = 0.6 * (1 - (t * 0.8 % 1));
@@ -620,6 +645,16 @@
     W.menu = false;
     $('#walk').hidden = false; W.paused = false; W.open = true; nearKey = ''; hudRes(); resize();
     if (!raf) loop();
+    /* volver de una captura o victoria: el avatar celebra con confeti */
+    var out = W.lastOutcome; W.lastOutcome = null;
+    if (out === 'captured' || out === 'boss' || out === 'won') {
+      setTimeout(function () {
+        if (!avatar) return;
+        DC.Avatar.gesture(avatar.userData.body, 'cheer', 1.6);
+        ['#ff5a4e', '#ffd23f', '#39b6ff', '#2fb36b', '#ff7fb0'].forEach(function (c, i) { DC.FX.burst(new T.Vector3(av.x, 2.4, av.z), { color: c, count: 10, speed: 4 + i * 0.3, up: true, size: 0.18, gravity: -6, life: 1.4 }); });
+        DC.Audio.play('levelup');
+      }, 250);
+    }
   };
 
   DC.Walk = W;
