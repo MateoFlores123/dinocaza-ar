@@ -1,0 +1,10298 @@
+{
+"ArmChair_01": {
+"name": "Arm Chair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"gothic",
+"vintage",
+"chair",
+"furniture",
+"victorian",
+"couch",
+"wood",
+"varnished",
+"classic"
+],
+"polycount": 5626
+},
+"BarberShopChair_01": {
+"name": "Barber Shop Chair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"chair",
+"vintage",
+"wood",
+"leather",
+"fancy",
+"upholstery",
+"barber",
+"salon"
+],
+"polycount": 4280
+},
+"Barrel_01": {
+"name": "Barrel_01",
+"categories": [
+"industrial",
+"containers"
+],
+"tags": [
+"barrel",
+"oil",
+"explosive",
+"radioactive",
+"metal",
+"red barrel",
+"oil barrel",
+"drums",
+"fuel barrel",
+"explosive barrel",
+"industrial"
+],
+"polycount": 2682
+},
+"Barrel_02": {
+"name": "Barrel 02",
+"categories": [
+"industrial",
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"barrel",
+"water",
+"plastic",
+"garage",
+"warehouse",
+"industrial",
+"storage",
+"drums",
+"cylindrical"
+],
+"polycount": 2688
+},
+"Camera_01": {
+"name": "Camera 01",
+"categories": [
+"props",
+"electronics"
+],
+"tags": [
+"vintage",
+"camera",
+"antique",
+"ornate",
+"photography",
+"photography",
+"retro",
+"lens",
+"classic",
+"classic",
+"analog"
+],
+"polycount": 26987
+},
+"CashRegister_01": {
+"name": "Cash Register 01",
+"categories": [
+"appliances",
+"props"
+],
+"tags": [
+"commercial",
+"store",
+"vintage",
+"cash",
+"transaction",
+"register",
+"money",
+"sales",
+"convenience store",
+"cashier",
+"retail",
+"business"
+],
+"polycount": 9927
+},
+"Chandelier_01": {
+"name": "Chandelier 01",
+"categories": [
+"lighting",
+"decorative"
+],
+"tags": [
+"lighting",
+"ceiling",
+"hanging",
+"fixture",
+"chandelier",
+"ornate",
+"vintage"
+],
+"polycount": 26860
+},
+"Chandelier_02": {
+"name": "Chandelier 02",
+"categories": [
+"lighting"
+],
+"tags": [
+"lighting",
+"ceiling",
+"decorative",
+"chandelier",
+"elegant",
+"hanging",
+"ornate",
+"vintage"
+],
+"polycount": 21514
+},
+"Chandelier_03": {
+"name": "Chandelier 03",
+"categories": [
+"lighting",
+"decorative"
+],
+"tags": [
+"lighting",
+"ceiling",
+"hanging",
+"fixture",
+"chandelier",
+"ornate",
+"decor",
+"elegant"
+],
+"polycount": 29301
+},
+"CheeseBox_01": {
+"name": "CheeseBox_01",
+"categories": [
+"props",
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"box",
+"wood",
+"storage",
+"crate",
+"wooden",
+"vintage",
+"farmhouse",
+"aged",
+"distressed",
+"weathered",
+"carpentry"
+],
+"polycount": 884
+},
+"ClassicConsole_01": {
+"name": "Classic Console 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"wood",
+"vintage",
+"table",
+"gothic",
+"victorian",
+"decorative"
+],
+"polycount": 7566
+},
+"ClassicNightstand_01": {
+"name": "Classic Nightstand 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"wood",
+"vintage",
+"table",
+"gothic",
+"victorian",
+"decorative"
+],
+"polycount": 2002
+},
+"CoffeeCart_01": {
+"name": "Coffee Cart 01",
+"categories": [
+"appliances",
+"props",
+"furniture",
+"office"
+],
+"tags": [
+"table",
+"metal",
+"shelf",
+"plastic",
+"cart",
+"coffee",
+"portable",
+"wheels",
+"tea",
+"coffee maker",
+"mobile",
+"catering"
+],
+"polycount": 27659
+},
+"CoffeeTable_01": {
+"name": "Coffee Table 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"wood",
+"vintage",
+"table",
+"painted",
+"old",
+"worn",
+"decorative"
+],
+"polycount": 10404
+},
+"Drill_01": {
+"name": "Drill 01",
+"categories": [
+"props",
+"tools",
+"electronics",
+"collection: the_shed"
+],
+"tags": [
+"metal",
+"plastic",
+"tool",
+"drill",
+"prop"
+],
+"polycount": 2926
+},
+"GothicBed_01": {
+"name": "Gothic Bed 01",
+"categories": [
+"furniture",
+"bed"
+],
+"tags": [
+"vintage",
+"gothic",
+"furniture",
+"bed",
+"wood",
+"decorative"
+],
+"polycount": 18741
+},
+"GothicCabinet_01": {
+"name": "Gothic Cabinet 01",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"vintage",
+"wood",
+"gothic",
+"furniture",
+"table",
+"shelf",
+"decorative"
+],
+"polycount": 12170
+},
+"GothicCommode_01": {
+"name": "Gothic Commode 01",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"vintage",
+"wood",
+"table",
+"gothic",
+"shelf",
+"furniture",
+"decorative"
+],
+"polycount": 3897
+},
+"GreenChair_01": {
+"name": "Green Chair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"wood",
+"gothic",
+"furniture",
+"chair",
+"fabric",
+"decorative"
+],
+"polycount": 4213
+},
+"Lantern_01": {
+"name": "Lantern 01",
+"categories": [
+"props",
+"lighting"
+],
+"tags": [
+"prop",
+"metal",
+"glass",
+"lantern",
+"antique",
+"vintage",
+"hurricane",
+"lamp",
+"bronze",
+"oldfashioned",
+"brass",
+"copper"
+],
+"polycount": 33902
+},
+"Megaphone_01": {
+"name": "Megaphone 01",
+"categories": [
+"props",
+"electronics",
+"tools"
+],
+"tags": [
+"plastic",
+"megaphone",
+"device",
+"audio",
+"amplifier",
+"loudspeaker",
+"announcement"
+],
+"polycount": 15814
+},
+"Ottoman_01": {
+"name": "Ottoman 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"furniture",
+"leather",
+"chair",
+"fabric",
+"ottoman",
+"upholstery",
+"interior design",
+"living room",
+"lounge"
+],
+"polycount": 4240
+},
+"Rockingchair_01": {
+"name": "Rockingchair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"chair",
+"vintage",
+"prop",
+"wood",
+"furniture",
+"rocking chair",
+"rocking",
+"decorative",
+"curved legs",
+"traditional",
+"solid wood",
+"armrest"
+],
+"polycount": 11866
+},
+"SchoolChair_01": {
+"name": "School Chair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"prop",
+"furniture",
+"metal",
+"plastic",
+"chair",
+"school"
+],
+"polycount": 5072
+},
+"SchoolDesk_01": {
+"name": "School Desk 01",
+"categories": [
+"furniture"
+],
+"tags": [
+"table",
+"school",
+"desk",
+"wood",
+"metal",
+"classroom",
+"student",
+"single-seat",
+"school furniture",
+"storage-shelf",
+"metal legs",
+"student seating"
+],
+"polycount": 4162
+},
+"Shelf_01": {
+"name": "Shelf 01",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"wood",
+"shelf",
+"furniture",
+"storage",
+"home",
+"organization",
+"display",
+"wooden",
+"bookcase",
+"shelves",
+"bookshelf",
+"dirty"
+],
+"polycount": 182
+},
+"Sofa_01": {
+"name": "Sofa 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"wood",
+"prop",
+"furniture",
+"vintage",
+"gothic",
+"chair",
+"couch",
+"victorian",
+"decorative"
+],
+"polycount": 4101
+},
+"Television_01": {
+"name": "Television 01",
+"categories": [
+"props",
+"electronics",
+"collection: the_shed"
+],
+"tags": [
+"vintage",
+"prop",
+"furniture",
+"metal",
+"wood",
+"tv",
+"television",
+"video",
+"audio"
+],
+"polycount": 1918
+},
+"Ukulele_01": {
+"name": "Ukulele 01",
+"categories": [
+"props",
+"instrument"
+],
+"tags": [
+"instrument",
+"wood",
+"prop",
+"guitar",
+"ukulele",
+"music"
+],
+"polycount": 8912
+},
+"WetFloorSign_01": {
+"name": "Wet Floor Sign 01",
+"categories": [
+"props",
+"industrial",
+"office"
+],
+"tags": [
+"prop",
+"plastic",
+"sign",
+"safety",
+"caution",
+"warning",
+"yellow",
+"hazard",
+"slippery",
+"slippery when wet",
+"utility"
+],
+"polycount": 228
+},
+"WoodenChair_01": {
+"name": "Wooden Chair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"wood",
+"prop",
+"vintage",
+"furniture",
+"chair",
+"gothic",
+"victorian",
+"decorative"
+],
+"polycount": 19992
+},
+"WoodenTable_01": {
+"name": "Wooden Table 01",
+"categories": [
+"furniture"
+],
+"tags": [
+"vintage",
+"wood",
+"prop",
+"table",
+"school",
+"desk",
+"old",
+"worn"
+],
+"polycount": 952
+},
+"WoodenTable_02": {
+"name": "Wooden Table 02",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"vintage",
+"wood",
+"prop",
+"table",
+"furniture",
+"old",
+"worn",
+"small"
+],
+"polycount": 1514
+},
+"WoodenTable_03": {
+"name": "Wooden Table 03",
+"categories": [
+"furniture",
+"collection: the_shed"
+],
+"tags": [
+"vintage",
+"wood",
+"prop",
+"table",
+"furniture",
+"metal",
+"shelf"
+],
+"polycount": 2298
+},
+"adjustable_wrench": {
+"name": "Adjustable Wrench",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"industrial",
+"tools"
+],
+"tags": [
+"vintage",
+"worn",
+"antique",
+"aged",
+"shed",
+"garage",
+"hand tool",
+"rustic",
+"pipe wrench",
+"monkey wrench"
+],
+"polycount": 5390
+},
+"alarm_clock_01": {
+"name": "Alarm Clock 01",
+"categories": [
+"props",
+"decorative",
+"rigged"
+],
+"tags": [
+"clock",
+"time",
+"alarm",
+"bedside",
+"old",
+"90s",
+"watch",
+"blue",
+"aqua"
+],
+"polycount": 13006
+},
+"all_purpose_cleaner": {
+"name": "All Purpose Cleaner",
+"categories": [
+"props",
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"cleaning",
+"home",
+"garage",
+"chemicals",
+"household",
+"janitorial",
+"cleaning supplies",
+"sanitation",
+"bottle",
+"cleaner",
+"multipurpose"
+],
+"polycount": 4624
+},
+"american_football": {
+"name": "American Football",
+"categories": [
+"props"
+],
+"tags": [
+"game",
+"sports",
+"sport",
+"toy",
+"ball",
+"soccer",
+"football",
+"american"
+],
+"polycount": 4480
+},
+"ammo_box": {
+"name": "Ammo Box",
+"categories": [
+"industrial",
+"tools",
+"collection: project_lighthouse"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"metal",
+"rusted",
+"army",
+"military",
+"box",
+"cartridge",
+"storage",
+"machinegun",
+"crate"
+],
+"polycount": 4382
+},
+"anthurium_botany_01": {
+"name": "Anthurium Botany 01",
+"categories": [
+"plants",
+"nature",
+"collection: the_shed",
+"collection: smugglers_cove"
+],
+"tags": [
+"nature",
+"bush",
+"leaf",
+"shrub",
+"leaves",
+"forest",
+"plant",
+"green",
+"jungle",
+"outdoor",
+"botany"
+],
+"polycount": 4134
+},
+"antique_ceramic_vase_01": {
+"name": "Antique Ceramic Vase 01",
+"categories": [
+"decorative",
+"containers",
+"vases"
+],
+"tags": [
+"vintage",
+"antique",
+"pot",
+"fancy",
+"pattern",
+"vase"
+],
+"polycount": 9408
+},
+"antique_estoc": {
+"name": "Antique Estoc",
+"categories": [
+"props"
+],
+"tags": [
+"antique",
+"vintage",
+"old",
+"sword",
+"historic",
+"traditional",
+"ornamental",
+"weapon"
+],
+"polycount": 8246
+},
+"antique_katana_01": {
+"name": "Antique Katana 01",
+"categories": [
+"props"
+],
+"tags": [
+"antique",
+"ninja",
+"katana",
+"sword",
+"sharp",
+"blade",
+"japanese",
+"weapon"
+],
+"polycount": 6670
+},
+"bananas": {
+"name": "Bananas",
+"categories": [
+"food",
+"collection: project_lighthouse",
+"nature"
+],
+"tags": [
+"banana bunch",
+"yellow",
+"single banana",
+"ripe",
+"fruit"
+],
+"polycount": 46868
+},
+"bar_chair_round_01": {
+"name": "Bar Chair Round 01",
+"categories": [
+"seating",
+"furniture"
+],
+"tags": [
+"bar",
+"pub",
+"stool",
+"tall",
+"wooden",
+"classical",
+"old",
+"vintage",
+"cigar"
+],
+"polycount": 14373
+},
+"bark_debris_01": {
+"name": "Bark Debris 01",
+"categories": [
+"nature",
+"ground cover",
+"plants",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"desert",
+"dry",
+"dead tree",
+"stick"
+],
+"polycount": 362632
+},
+"barrel_03": {
+"name": "Barrel 03",
+"categories": [
+"industrial",
+"containers"
+],
+"tags": [
+"industrial",
+"barrel",
+"oil",
+"fuel",
+"truck",
+"painted",
+"blue"
+],
+"polycount": 1473
+},
+"barrel_stove": {
+"name": "Barrel Stove",
+"categories": [
+"industrial",
+"containers",
+"collection: hidden_alley"
+],
+"tags": [
+"urban",
+"city",
+"night",
+"fire",
+"heating",
+"outdoor",
+"barrel"
+],
+"polycount": 11404
+},
+"baseball_01": {
+"name": "Baseball 01",
+"categories": [
+"props"
+],
+"tags": [
+"ball",
+"baseball",
+"toy",
+"kids",
+"child",
+"sport",
+"stitches",
+"round"
+],
+"polycount": 2712
+},
+"baseball_bat": {
+"name": "Baseball Bat",
+"categories": [
+"props",
+"collection: hidden_alley"
+],
+"tags": [
+"game",
+"sports",
+"baseball",
+"toy",
+"activities",
+"bat",
+"outdoor sports",
+"competition",
+"outdoor games"
+],
+"polycount": 2672
+},
+"bench_vice_01": {
+"name": "Bench Vice 01",
+"categories": [
+"tools",
+"industrial",
+"rigged",
+"collection: the_shed"
+],
+"tags": [
+"workshop",
+"garage",
+"used",
+"metal",
+"old",
+"shed",
+"woodwork"
+],
+"polycount": 2864
+},
+"binder_notebook": {
+"name": "Binder Notebook",
+"categories": [
+"collection: project_lighthouse",
+"books",
+"props"
+],
+"tags": [
+"old",
+"leather",
+"vintage",
+"worn",
+"paper",
+"pencil",
+"pen",
+"journal"
+],
+"polycount": 18077
+},
+"binoculars": {
+"name": "Binoculars",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"leather",
+"strap",
+"vintage",
+"antique",
+"optical"
+],
+"polycount": 19248
+},
+"bleach_bottle": {
+"name": "Bleach Bottle",
+"categories": [
+"props",
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"cleaning",
+"garage",
+"plastic",
+"storage",
+"clutter",
+"workshop",
+"household",
+"janitorial",
+"sanitation",
+"plastic containers",
+"supplies"
+],
+"polycount": 4052
+},
+"bolt_action_rifle_7_62": {
+"name": "Bolt Action Rifle 7.62",
+"categories": [
+"collection: project_lighthouse",
+"weapons",
+"firearms"
+],
+"tags": [
+"vintage",
+"worn",
+"old",
+"weathered",
+"aged",
+"gun",
+"scope",
+"bullet"
+],
+"polycount": 19985
+},
+"bolt_cutters_01": {
+"name": "Bolt Cutters 01",
+"categories": [
+"tools",
+"industrial",
+"props",
+"rigged",
+"collection: the_shed"
+],
+"tags": [
+"metal",
+"worn",
+"used",
+"large",
+"workshop",
+"shed",
+"garage"
+],
+"polycount": 6719
+},
+"book_encyclopedia_set_01": {
+"name": "Book Encyclopedia Set 01",
+"categories": [
+"props",
+"decorative",
+"books"
+],
+"tags": [
+"bookshelf",
+"books",
+"library",
+"reading",
+"encyclopedia",
+"set"
+],
+"polycount": 67306
+},
+"boombox": {
+"name": "Boombox",
+"categories": [
+"appliances",
+"electronics",
+"collection: hidden_alley"
+],
+"tags": [
+"loudspeaker",
+"radio",
+"cd player",
+"stereo",
+"80's",
+"sound system",
+"portable"
+],
+"polycount": 10168
+},
+"boulder_01": {
+"name": "Boulder 01",
+"categories": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"tags": [
+"rocks",
+"boulder",
+"lichen",
+"landscape",
+"rock",
+"geology",
+"formation",
+"weathered",
+"rock face",
+"cliff"
+],
+"polycount": 123976
+},
+"brass_blowtorch": {
+"name": "Brass Blowtorch",
+"categories": [
+"props",
+"tools"
+],
+"tags": [
+"blowtorch",
+"industrial",
+"workshop",
+"garage",
+"weld",
+"welding",
+"automotive",
+"repair shop"
+],
+"polycount": 11750
+},
+"brass_candleholders": {
+"name": "Brass Candleholders",
+"categories": [
+"decorative",
+"lighting"
+],
+"tags": [
+"vintage",
+"antique",
+"ornate",
+"fancy",
+"brass",
+"pattern",
+"candleholders",
+"elegant",
+"classic",
+"ornamental"
+],
+"polycount": 41936
+},
+"brass_diya_lantern": {
+"name": "Brass Diya Lantern",
+"categories": [
+"decorative",
+"lighting"
+],
+"tags": [
+"lighting",
+"brass",
+"metal",
+"lamp",
+"candle",
+"light",
+"cultural",
+"hanging"
+],
+"polycount": 12742
+},
+"brass_goblets": {
+"name": "Brass Goblets",
+"categories": [
+"props",
+"dishes",
+"decorative",
+"containers"
+],
+"tags": [
+"vintage",
+"old",
+"antique",
+"fancy",
+"brass",
+"cup",
+"chalice",
+"goblet",
+"engraved",
+"ornate",
+"container"
+],
+"polycount": 9600
+},
+"brass_pan_01": {
+"name": "Brass Pan 01",
+"categories": [
+"props",
+"containers",
+"decorative",
+"dishes"
+],
+"tags": [
+"brass",
+"pan",
+"copper",
+"old",
+"metal",
+"prop",
+"container",
+"cooking",
+"pot",
+"cookware",
+"decorative",
+"fancy"
+],
+"polycount": 4340
+},
+"brass_pot_01": {
+"name": "Brass Pot 01",
+"categories": [
+"props",
+"containers",
+"decorative"
+],
+"tags": [
+"brass",
+"metal",
+"prop",
+"pot",
+"cooking",
+"container",
+"pattern",
+"decorative",
+"copper",
+"old",
+"fancy",
+"cookware"
+],
+"polycount": 3760
+},
+"brass_pot_02": {
+"name": "Brass Pot 02",
+"categories": [
+"props",
+"dishes",
+"containers",
+"decorative"
+],
+"tags": [
+"brass",
+"metal",
+"prop",
+"cooking",
+"container",
+"pot",
+"cookware",
+"pan",
+"gold",
+"copper"
+],
+"polycount": 3344
+},
+"brass_vase_01": {
+"name": "Brass Vase 01",
+"categories": [
+"decorative",
+"vases"
+],
+"tags": [
+"brass",
+"antique",
+"metal",
+"ancient",
+"artifact",
+"vase",
+"old",
+"clean"
+],
+"polycount": 21440
+},
+"brass_vase_02": {
+"name": "Brass Vase 02",
+"categories": [
+"decorative",
+"vases"
+],
+"tags": [
+"brass",
+"antique",
+"metal",
+"ancient",
+"old",
+"gold",
+"container",
+"vase",
+"clean",
+"ornate",
+"decorative",
+"pattern"
+],
+"polycount": 6890
+},
+"brass_vase_03": {
+"name": "Brass Vase 03",
+"categories": [
+"containers",
+"props",
+"decorative",
+"vases"
+],
+"tags": [
+"metal",
+"prop",
+"brass",
+"decorative",
+"ornate",
+"vase",
+"gold",
+"pitcher",
+"copper",
+"container",
+"pattern",
+"old"
+],
+"polycount": 2616
+},
+"brass_vase_04": {
+"name": "Brass Vase 04",
+"categories": [
+"containers",
+"props",
+"vases",
+"dishes"
+],
+"tags": [
+"vintage",
+"fancy",
+"metal",
+"brass",
+"copper",
+"old",
+"vase",
+"pitcher",
+"ornate",
+"pattern"
+],
+"polycount": 2760
+},
+"bronze_ray_statue": {
+"name": "Bronze Ray Statue",
+"categories": [
+"decorative",
+"collection: project_lighthouse"
+],
+"tags": [
+"sculpture",
+"ornate",
+"artwork",
+"art",
+"statue",
+"ornamental",
+"manta ray",
+"stingray",
+"underwater"
+],
+"polycount": 1844
+},
+"bronze_shark_statue": {
+"name": "Bronze Shark Statue",
+"categories": [
+"decorative",
+"collection: project_lighthouse"
+],
+"tags": [
+"sculpture",
+"ornate",
+"artwork",
+"art",
+"statue",
+"ornamental",
+"underwater",
+"shark",
+"fish"
+],
+"polycount": 7334
+},
+"bronze_whale_statue": {
+"name": "Bronze Whale Statue",
+"categories": [
+"decorative",
+"collection: project_lighthouse"
+],
+"tags": [
+"sculpture",
+"ornate",
+"artwork",
+"art",
+"statue",
+"ornamental",
+"underwater",
+"whale",
+"fish"
+],
+"polycount": 3816
+},
+"bull_head": {
+"name": "Bull Head",
+"categories": [
+"decorative"
+],
+"tags": [
+"antique",
+"vintage",
+"old",
+"ornate",
+"statue",
+"sculpture",
+"animal",
+"art",
+"wildlife"
+],
+"polycount": 17148
+},
+"bunsen_burner": {
+"name": "Bunsen Burner",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"industrial",
+"tools"
+],
+"tags": [
+"chemistry",
+"lab",
+"equipment",
+"gas",
+"science",
+"testing",
+"laboratory"
+],
+"polycount": 8434
+},
+"caged_hanging_light": {
+"name": "Caged Hanging Light",
+"categories": [
+"collection: project_lighthouse",
+"lighting",
+"industrial"
+],
+"tags": [
+"industrial",
+"warehouse",
+"ceiling-mounted",
+"fluorescent",
+"chain",
+"utility",
+"infrastructure",
+"electrical",
+"bunker"
+],
+"polycount": 22893
+},
+"calathea_orbifolia_01": {
+"name": "Calathea Orbifolia 01",
+"categories": [
+"plants",
+"nature",
+"ground cover",
+"collection: smugglers_cove"
+],
+"tags": [
+"nature",
+"bush",
+"leaf",
+"shrub",
+"green",
+"leaves",
+"forest",
+"plant",
+"jungle",
+"outdoor",
+"botany",
+"decorative"
+],
+"polycount": 16688
+},
+"can_rusted": {
+"name": "Can Rusted",
+"categories": [
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"rubbish",
+"dirty",
+"outdoor",
+"clutter",
+"garage",
+"used",
+"old"
+],
+"polycount": 3520
+},
+"cannon_01": {
+"name": "Cannon 01",
+"categories": [
+"props",
+"rigged",
+"collection: smugglers_cove"
+],
+"tags": [
+"cannon",
+"gun",
+"gunpowder",
+"pirates",
+"cove",
+"barrel",
+"old",
+"wooden",
+"prop",
+"cast iron",
+"cast",
+"iron"
+],
+"polycount": 41444
+},
+"cardboard_box_01": {
+"name": "Cardboard Box 01",
+"categories": [
+"industrial",
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"warehouse",
+"shed",
+"storage",
+"box",
+"paper",
+"worn",
+"old",
+"broken",
+"damaged",
+"garage"
+],
+"polycount": 16952
+},
+"carrot_cake": {
+"name": "Carrot Cake",
+"categories": [
+"food",
+"props"
+],
+"tags": [
+"baked goods",
+"cake",
+"carrot",
+"food",
+"bakery",
+"dish",
+"cooking",
+"dessert"
+],
+"polycount": 13790
+},
+"carved_wooden_elephant": {
+"name": "Carved Wooden Elephant",
+"categories": [
+"props",
+"decorative"
+],
+"tags": [
+"wood",
+"wooden",
+"woodwork",
+"statue",
+"carved",
+"animal"
+],
+"polycount": 2752
+},
+"carved_wooden_plate": {
+"name": "Carved Wooden Plate",
+"categories": [
+"props",
+"decorative",
+"dishes"
+],
+"tags": [
+"vintage",
+"wood",
+"antique",
+"carved",
+"hand made",
+"crafted",
+"fruitbowl",
+"plate"
+],
+"polycount": 2112
+},
+"cassette_player": {
+"name": "Cassette Player",
+"categories": [
+"props",
+"electronics"
+],
+"tags": [
+"walkman",
+"vintage",
+"device",
+"audio",
+"retro",
+"music",
+"gadget",
+"nostalgia",
+"portable",
+"cassette tape",
+"analog",
+"old school"
+],
+"polycount": 4830
+},
+"ceiling_fan": {
+"name": "Ceiling Fan",
+"categories": [
+"appliances",
+"electronics"
+],
+"tags": [
+"utility",
+"ceiling",
+"air circulation",
+"ventilation",
+"fixture",
+"cooling",
+"fan",
+"interior"
+],
+"polycount": 16356
+},
+"celandine_01": {
+"name": "Celandine 01",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"flowers"
+],
+"tags": [
+"field",
+"nature",
+"green",
+"shrub",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"meadow",
+"floral",
+"flower"
+],
+"polycount": 1746764
+},
+"cement_bag": {
+"name": "Cement Bag",
+"categories": [
+"props",
+"collection: project_lighthouse"
+],
+"tags": [
+"industrial",
+"warehouse",
+"factory",
+"building",
+"construction",
+"cement",
+"cement bag",
+"building material",
+"building supply",
+"construction supply"
+],
+"polycount": 844
+},
+"ceramic_pot": {
+"name": "Ceramic Pot",
+"categories": [
+"containers",
+"props",
+"decorative",
+"dishes",
+"collection: project_lighthouse"
+],
+"tags": [
+"earthenware",
+"glazed",
+"aged",
+"weathered",
+"ceramic"
+],
+"polycount": 3592
+},
+"ceramic_vase_01": {
+"name": "Ceramic Vase 01",
+"categories": [
+"vases",
+"containers",
+"decorative"
+],
+"tags": [
+"pot",
+"clean",
+"tall",
+"modern",
+"fancy",
+"decor"
+],
+"polycount": 2548
+},
+"ceramic_vase_02": {
+"name": "Ceramic Vase 02",
+"categories": [
+"decorative",
+"containers",
+"vases"
+],
+"tags": [
+"fancy",
+"modern",
+"vase",
+"decor",
+"clay",
+"pot",
+"painted"
+],
+"polycount": 2756
+},
+"ceramic_vase_03": {
+"name": "Ceramic Vase 03",
+"categories": [
+"containers",
+"decorative",
+"vases"
+],
+"tags": [
+"clay",
+"pot",
+"exterior",
+"decor",
+"painted",
+"vase",
+"tall",
+"modern",
+"fancy"
+],
+"polycount": 2784
+},
+"ceramic_vase_04": {
+"name": "Ceramic Vase 04",
+"categories": [
+"containers",
+"decorative",
+"vases"
+],
+"tags": [
+"fancy",
+"modern",
+"vase",
+"decor",
+"painted",
+"jug",
+"clay",
+"pot"
+],
+"polycount": 2224
+},
+"cheiridopsis_succulent": {
+"name": "Cheiridopsis Succulent",
+"categories": [
+"collection: namaqualand",
+"nature",
+"plants",
+"ground cover"
+],
+"tags": [
+"karoo",
+"desert",
+"south africa",
+"succulent",
+"quartz",
+"tiny",
+"aloe",
+"cactus",
+"flower"
+],
+"polycount": 198888
+},
+"chemistry_set": {
+"name": "Chemistry Set",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"props",
+"tools"
+],
+"tags": [
+"laboratory",
+"science",
+"chemistry",
+"glassware",
+"equipment",
+"testing",
+"lab",
+"retort stand",
+"test tubes",
+"burette clamp",
+"graduated cylinder",
+"beaker"
+],
+"polycount": 41958
+},
+"chess_set": {
+"name": "Chess Set",
+"categories": [
+"decorative",
+"props"
+],
+"tags": [
+"boardgame",
+"game",
+"old",
+"decor",
+"home",
+"vintage",
+"antique",
+"tabletop",
+"display piece",
+"ornamental",
+"elegant"
+],
+"polycount": 76920
+},
+"chinese_armchair": {
+"name": "Chinese Armchair",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"antique",
+"ornate",
+"chinese",
+"asian",
+"varnished",
+"elegant",
+"wooden",
+"traditional"
+],
+"polycount": 2675
+},
+"chinese_cabinet": {
+"name": "Chinese Cabinet",
+"categories": [
+"shelves",
+"furniture"
+],
+"tags": [
+"old",
+"wooden",
+"vintage",
+"antique",
+"ornate",
+"traditional",
+"asian",
+"elegant",
+"ornamental"
+],
+"polycount": 15668
+},
+"chinese_chandelier": {
+"name": "Chinese Chandelier",
+"categories": [
+"lighting",
+"decorative"
+],
+"tags": [
+"vintage",
+"antique",
+"old",
+"wooden",
+"ornate",
+"traditional",
+"asian"
+],
+"polycount": 7828
+},
+"chinese_commode": {
+"name": "Chinese Commode",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"vintage",
+"antique",
+"wooden",
+"ornate",
+"asian",
+"traditional",
+"cabinet"
+],
+"polycount": 6775
+},
+"chinese_console_table": {
+"name": "Chinese Console Table",
+"categories": [
+"table",
+"furniture"
+],
+"tags": [
+"vintage",
+"antique",
+"wooden",
+"ornate",
+"traditional",
+"asian"
+],
+"polycount": 13648
+},
+"chinese_screen_panels": {
+"name": "Chinese Screen Panels",
+"categories": [
+"furniture"
+],
+"tags": [
+"vintage",
+"antique",
+"old",
+"wooden",
+"ornate",
+"asian",
+"divider",
+"wall"
+],
+"polycount": 784
+},
+"chinese_sofa": {
+"name": "Chinese Sofa",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"antique",
+"wooden",
+"ornate",
+"traditional",
+"fancy"
+],
+"polycount": 704
+},
+"chinese_stool": {
+"name": "Chinese Stool",
+"categories": [
+"seating",
+"furniture"
+],
+"tags": [
+"vintage",
+"antique",
+"wooden",
+"ornate",
+"traditional",
+"asian"
+],
+"polycount": 1090
+},
+"chinese_tea_table": {
+"name": "Chinese Tea Table",
+"categories": [
+"table",
+"furniture"
+],
+"tags": [
+"vintage",
+"antique",
+"old",
+"wooden",
+"ornate",
+"traditional"
+],
+"polycount": 2508
+},
+"cigarette_case": {
+"name": "Cigarette Case",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"cigarette pack",
+"cigarette holder",
+"metal tin",
+"smoking",
+"accessories"
+],
+"polycount": 16912
+},
+"cigarette_pack": {
+"name": "Cigarette Pack",
+"categories": [
+"containers",
+"props",
+"collection: project_lighthouse"
+],
+"tags": [
+"smoking",
+"tabacco",
+"cigarette pack",
+"flip-top box"
+],
+"polycount": 7582
+},
+"circuit_board": {
+"name": "Circuit Board",
+"categories": [
+"collection: project_lighthouse",
+"electronics"
+],
+"tags": [
+"computer",
+"components",
+"chip",
+"motherboard",
+"pc hardware",
+"connectors",
+"wiring",
+"power supply",
+"circuit",
+"power",
+"electrical"
+],
+"polycount": 14430
+},
+"classic_laptop": {
+"name": "Classic Laptop",
+"categories": [
+"collection: project_lighthouse",
+"office",
+"electronics"
+],
+"tags": [
+"old",
+"vintage",
+"beige",
+"notebook",
+"lcd",
+"trackball"
+],
+"polycount": 14450
+},
+"cleaner_tin_01": {
+"name": "Cleaner Tin 01",
+"categories": [
+"containers",
+"tools",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"workshop",
+"metal",
+"lubricant",
+"oil",
+"construction",
+"garage"
+],
+"polycount": 3560
+},
+"clipboard": {
+"name": "Clipboard",
+"categories": [
+"collection: project_lighthouse",
+"office",
+"props"
+],
+"tags": [
+"writing",
+"desk",
+"stationery",
+"metal",
+"scratched"
+],
+"polycount": 6176
+},
+"coast_land_rocks_02": {
+"name": "Coast Land Rocks 02",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"rocks",
+"coastal",
+"landscape",
+"formation",
+"seaside",
+"shore",
+"geology",
+"pebbles",
+"weathered",
+"stones",
+"rock",
+"sand"
+],
+"polycount": 2420895
+},
+"coast_land_rocks_03": {
+"name": "Coast Land Rocks 03",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"rocks",
+"formation",
+"coastal",
+"landscape",
+"seaside",
+"shore",
+"geology",
+"pebbles",
+"weathered",
+"beach",
+"stones",
+"rock"
+],
+"polycount": 2056223
+},
+"coast_land_rocks_04": {
+"name": "Coast Land Rocks 04",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"landscape",
+"rocks",
+"shore",
+"coastal",
+"geology",
+"shoreline",
+"rock",
+"stones",
+"pebbles",
+"weathered",
+"beach",
+"sand"
+],
+"polycount": 2037497
+},
+"coast_line_01": {
+"name": "Coast Line 01",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"coast",
+"shoreline",
+"coastline",
+"seaside",
+"shore",
+"coastal",
+"geology",
+"rock",
+"rocks",
+"stones",
+"formation",
+"weathered"
+],
+"polycount": 1011543
+},
+"coast_line_02": {
+"name": "Coast Line 02",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"landscape",
+"rocks",
+"coastal",
+"rock",
+"shoreline",
+"shore",
+"geology",
+"stones",
+"formation",
+"weathered",
+"pebbles",
+"beach"
+],
+"polycount": 1419259
+},
+"coast_rocks_01": {
+"name": "Coast Rocks 01",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"rocks",
+"seaside",
+"shore",
+"coastal",
+"stones",
+"rock",
+"landscape",
+"geology",
+"shoreline",
+"pebbles",
+"formation",
+"weathered"
+],
+"polycount": 1274876
+},
+"coast_rocks_02": {
+"name": "Coast Rocks 02",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"seaside",
+"rocks",
+"formation",
+"landscape",
+"shore",
+"geology",
+"coastal",
+"shoreline",
+"stones",
+"rock",
+"weathered"
+],
+"polycount": 2363290
+},
+"coast_rocks_03": {
+"name": "Coast Rocks 03",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove"
+],
+"tags": [
+"rocks",
+"seaside",
+"stones",
+"formation",
+"landscape",
+"shore",
+"rock",
+"shoreline",
+"coastal",
+"pebbles",
+"weathered",
+"beach"
+],
+"polycount": 1525242
+},
+"coast_rocks_05": {
+"name": "Coast Rocks 05",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"tags": [
+"rocks",
+"coastal",
+"maritime",
+"ocean",
+"stone",
+"reef",
+"formation",
+"landscape",
+"seaside",
+"shore",
+"geology",
+"pebbles"
+],
+"polycount": 1446981
+},
+"coastal_cliff_01": {
+"name": "Coastal Cliff 01",
+"categories": [
+"nature",
+"collection: smugglers_cove"
+],
+"tags": [
+"cliff",
+"ocean",
+"rocks",
+"maritime",
+"cove",
+"formation",
+"rock face",
+"seaside",
+"landscape",
+"geology",
+"shore",
+"shoreline"
+],
+"polycount": 865917
+},
+"coastal_cliff_02": {
+"name": "Coastal Cliff 02",
+"categories": [
+"nature",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"tags": [
+"cliff",
+"ocean",
+"rocks",
+"maritime",
+"cove",
+"formation",
+"rock face",
+"seaside",
+"landscape"
+],
+"polycount": 1768655
+},
+"coastal_cliff_04": {
+"name": "Coastal Cliff 04",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"tags": [
+"cliff",
+"landscape",
+"seaside",
+"formation",
+"geology",
+"shoreline",
+"coastal",
+"rock",
+"weathered",
+"rock face",
+"coastal formations",
+"shore"
+],
+"polycount": 2883111
+},
+"coffee_table_round_01": {
+"name": "Coffee Table Round 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"modern",
+"marble",
+"tea",
+"coffee",
+"metal",
+"sleek",
+"contemporary",
+"cocktail"
+],
+"polycount": 4044
+},
+"combination_wrench": {
+"name": "Combination Wrench",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"industrial"
+],
+"tags": [
+"garage",
+"workshop",
+"construction",
+"scratched"
+],
+"polycount": 1986
+},
+"compost_bag_02": {
+"name": "Compost Bag 02",
+"categories": [
+"containers",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"botany",
+"greenhouse",
+"landscaping",
+"shed",
+"gardening",
+"fertilizer",
+"soil"
+],
+"polycount": 12096
+},
+"compost_bags": {
+"name": "Compost Bags",
+"categories": [
+"props",
+"collection: the_shed"
+],
+"tags": [
+"garden",
+"shed",
+"planting",
+"gardening",
+"landscaping",
+"fertilizer",
+"compost",
+"greenhouse",
+"farm",
+"farmhouse"
+],
+"polycount": 18708
+},
+"concrete_cat_statue": {
+"name": "Concrete Cat Statue",
+"categories": [
+"decorative"
+],
+"tags": [
+"garden",
+"outdoor",
+"landscaping",
+"gardening",
+"statue",
+"concrete",
+"sculpture",
+"cat",
+"lawn decoration"
+],
+"polycount": 11950
+},
+"concrete_road_barrier": {
+"name": "Concrete Road Barrier",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"road barrier",
+"traffic barrier",
+"safety barrier",
+"wall",
+"road",
+"road block",
+"blockade",
+"partition",
+"infrastructure"
+],
+"polycount": 80776
+},
+"concrete_road_barrier_02": {
+"name": "Concrete Road Barrier 02",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"road barrier",
+"traffic barrier",
+"safety barrier",
+"wall",
+"road",
+"road block",
+"blockade"
+],
+"polycount": 42578
+},
+"covered_car": {
+"name": "Covered Car",
+"categories": [
+"props",
+"industrial",
+"collection: hidden_alley"
+],
+"tags": [
+"garage",
+"stored",
+"vehicle",
+"car",
+"workshop",
+"mechanic",
+"automotive",
+"repair shop",
+"junkyard",
+"scrapyard"
+],
+"polycount": 12592
+},
+"croissant": {
+"name": "Croissant",
+"categories": [
+"props",
+"food"
+],
+"tags": [
+"food",
+"pastry",
+"baked goods",
+"french",
+"breakfast",
+"bakery",
+"savory"
+],
+"polycount": 1990
+},
+"cross_pein_hammer": {
+"name": "Cross Pein Hammer",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"wooden",
+"hammer",
+"blacksmith",
+"rustic",
+"aged",
+"worn"
+],
+"polycount": 2124
+},
+"crowbar_01": {
+"name": "Crowbar 01",
+"categories": [
+"tools",
+"industrial",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"metal",
+"shed",
+"workshop",
+"garage",
+"used",
+"dirty",
+"construction",
+"carpentry",
+"nails",
+"farmhouse"
+],
+"polycount": 2300
+},
+"crystalline_iceplant": {
+"name": "Crystalline Iceplant",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: namaqualand"
+],
+"tags": [
+"leaf",
+"small",
+"succulent",
+"foliage",
+"leaves",
+"karoo",
+"botanical",
+"south africa"
+],
+"polycount": 23487
+},
+"dandelion_01": {
+"name": "Dandelion 01",
+"categories": [
+"plants",
+"flowers",
+"nature",
+"ground cover"
+],
+"tags": [
+"plant",
+"nature",
+"green",
+"shrub",
+"outdoor",
+"leaf",
+"bush",
+"botany",
+"field",
+"flower",
+"meadow",
+"foliage"
+],
+"polycount": 64099
+},
+"dartboard": {
+"name": "Dartboard",
+"categories": [
+"props",
+"decorative",
+"wall decoration",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"bar",
+"activities",
+"darts",
+"game",
+"toy",
+"pub",
+"sports",
+"sport",
+"fun",
+"entertainment",
+"competition"
+],
+"polycount": 6800
+},
+"dead_quiver_branch_01": {
+"name": "Dead Quiver Branch 01",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"botanical",
+"dried",
+"stick",
+"debris"
+],
+"polycount": 14834
+},
+"dead_quiver_branch_02": {
+"name": "Dead Quiver Branch 02",
+"categories": [
+"nature",
+"collection: namaqualand",
+"plants",
+"ground cover"
+],
+"tags": [
+"south africa",
+"karoo",
+"dry",
+"debris",
+"log",
+"decayed",
+"dried",
+"stick",
+"desert"
+],
+"polycount": 14386
+},
+"dead_quiver_trunk": {
+"name": "Dead Quiver Trunk",
+"categories": [
+"collection: namaqualand",
+"nature",
+"trees"
+],
+"tags": [
+"karoo",
+"south africa",
+"dry",
+"dried",
+"dead",
+"decayed",
+"debris",
+"log",
+"stump",
+"dead tree"
+],
+"polycount": 33706
+},
+"dead_tree_trunk": {
+"name": "Dead Tree Trunk",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: pine_forest",
+"collection: verdant_trail"
+],
+"tags": [
+"log",
+"dead tree",
+"tree",
+"trunk",
+"bark",
+"natural",
+"foliage",
+"nature",
+"forest",
+"plant",
+"dead",
+"dry"
+],
+"polycount": 101802
+},
+"dead_tree_trunk_02": {
+"name": "Dead Tree Trunk 02",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"tags": [
+"trunk",
+"log",
+"tree trunk",
+"dead",
+"decayed",
+"dry",
+"rough texture",
+"forest floor",
+"stump",
+"bark",
+"woodland",
+"debris"
+],
+"polycount": 155864
+},
+"decorative_book_set_01": {
+"name": "Decorative Book Set 01",
+"categories": [
+"props",
+"decorative",
+"books"
+],
+"tags": [
+"bookshelf",
+"books",
+"reading",
+"library",
+"collection"
+],
+"polycount": 112560
+},
+"desk_lamp_arm_01": {
+"name": "Desk Lamp Arm 01",
+"categories": [
+"lighting",
+"rigged",
+"collection: the_shed"
+],
+"tags": [
+"industrial",
+"lamp",
+"mounted",
+"fixed",
+"desk",
+"table",
+"light",
+"arm"
+],
+"polycount": 25710
+},
+"didelta_spinosa": {
+"name": "Didelta Spinosa",
+"categories": [
+"plants",
+"collection: namaqualand"
+],
+"tags": [
+"green",
+"dessert",
+"shrub",
+"leaves",
+"nature",
+"botany",
+"natural",
+"bush",
+"foliage",
+"leaf",
+"flower"
+],
+"polycount": 694671
+},
+"digital_wrist_watch": {
+"name": "Digital Wrist Watch",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"electronics"
+],
+"tags": [
+"vintage",
+"seven segment display",
+"casio style",
+"retro digital",
+"80s aesthetic",
+"backlit lcd",
+"scratched"
+],
+"polycount": 10390
+},
+"dining_chair_02": {
+"name": "Dining Chair 02",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"modern",
+"chair",
+"seat",
+"dining",
+"fancy",
+"leather"
+],
+"polycount": 22013
+},
+"dining_table": {
+"name": "Dining Table",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"table"
+],
+"tags": [
+"old",
+"scratched",
+"cloth-covered",
+"rectangular",
+"checkered-tablecloth",
+"tapered-legs",
+"worn"
+],
+"polycount": 1048
+},
+"dirty_football": {
+"name": "Dirty Football",
+"categories": [
+"props"
+],
+"tags": [
+"shed",
+"toy",
+"soccer",
+"sports",
+"sport",
+"ball",
+"game",
+"field",
+"stadium",
+"dirty",
+"dirt"
+],
+"polycount": 37486
+},
+"drain_cleaner": {
+"name": "Drain Cleaner",
+"categories": [
+"industrial",
+"props",
+"tools"
+],
+"tags": [
+"workshop",
+"garage",
+"bathroom",
+"cleaning",
+"cleaning supplies",
+"toilet",
+"household",
+"maintenance",
+"plumbing",
+"cleaner",
+"drain",
+"chemicals"
+],
+"polycount": 4338
+},
+"drawer_cabinet": {
+"name": "Drawer Cabinet",
+"categories": [
+"furniture"
+],
+"tags": [
+"wood",
+"furniture",
+"shelf",
+"drawer",
+"metal",
+"modern"
+],
+"polycount": 26406
+},
+"drill_press_01": {
+"name": "Drill Press 01",
+"categories": [
+"collection: project_lighthouse",
+"appliances",
+"electronics",
+"industrial",
+"tools"
+],
+"tags": [
+"machinery",
+"workshop",
+"chuck",
+"garage",
+"construction"
+],
+"polycount": 58526
+},
+"dry_branches_medium_01": {
+"name": "Dry Branches Medium 01",
+"categories": [
+"props",
+"nature",
+"plants",
+"ground cover",
+"collection: pine_forest",
+"collection: verdant_trail"
+],
+"tags": [
+"branches",
+"dead",
+"dry",
+"plants",
+"nature",
+"natural",
+"plant",
+"outdoor",
+"foliage",
+"forest",
+"jungle",
+"shrub"
+],
+"polycount": 16803
+},
+"dry_quiver_leaf": {
+"name": "Dry Quiver Leaf",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"desert",
+"south africa",
+"dry",
+"dried",
+"dead",
+"debris"
+],
+"polycount": 147596
+},
+"dustpan": {
+"name": "Dustpan",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"garage",
+"workshop",
+"cleaning supplies",
+"dusted",
+"storage",
+"sanitation",
+"janitorial",
+"cleaning",
+"household"
+],
+"polycount": 4332
+},
+"dutch_ship_large_01": {
+"name": "Dutch Ship Large 01",
+"categories": [
+"ships",
+"collection: smugglers_cove"
+],
+"tags": [
+"ship",
+"boat",
+"old",
+"wooden",
+"wood",
+"maritime",
+"commercial",
+"pirates",
+"ocean",
+"sail",
+"sea",
+"large"
+],
+"polycount": 110616
+},
+"dutch_ship_large_02": {
+"name": "Dutch Ship Large 02",
+"categories": [
+"ships",
+"collection: smugglers_cove"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"maritime",
+"colonial",
+"pirates",
+"ship",
+"ocean",
+"sea",
+"boat",
+"sail",
+"large"
+],
+"polycount": 96506
+},
+"dutch_ship_medium": {
+"name": "Dutch Ship Medium",
+"categories": [
+"ships",
+"collection: smugglers_cove"
+],
+"tags": [
+"ship",
+"boat",
+"pirates",
+"old",
+"wooden",
+"wood",
+"colonial",
+"maritime",
+"commercial",
+"ocean",
+"sea",
+"medium"
+],
+"polycount": 69162
+},
+"electric_stove": {
+"name": "Electric Stove",
+"categories": [
+"electronics",
+"appliances",
+"rigged",
+"props"
+],
+"tags": [
+"kitchen appliance",
+"cooking equipment",
+"stovetop",
+"oven",
+"cooktop",
+"simple",
+"white",
+"cooking",
+"kitchen"
+],
+"polycount": 13914
+},
+"exterior_aircon_unit": {
+"name": "Exterior Aircon Unit",
+"categories": [
+"appliances",
+"industrial",
+"electronics",
+"collection: hidden_alley"
+],
+"tags": [
+"cooling system",
+"aircon",
+"climatecontrol",
+"ventilation",
+"utility",
+"infrastructure"
+],
+"polycount": 18986
+},
+"fancy_picture_frame_01": {
+"name": "Fancy Picture Frame 01",
+"categories": [
+"decorative",
+"wall decoration"
+],
+"tags": [
+"art",
+"vintage",
+"old",
+"dutch",
+"painting",
+"oil",
+"antique",
+"fancy",
+"frame",
+"picture"
+],
+"polycount": 938
+},
+"fancy_picture_frame_02": {
+"name": "Fancy Picture Frame 02",
+"categories": [
+"decorative",
+"wall decoration"
+],
+"tags": [
+"art",
+"vintage",
+"old",
+"dutch",
+"painting",
+"oil",
+"antique",
+"fancy",
+"frame",
+"picture"
+],
+"polycount": 35102
+},
+"fern_02": {
+"name": "Fern 02",
+"categories": [
+"plants",
+"nature",
+"collection: smugglers_cove",
+"collection: pine_forest"
+],
+"tags": [
+"plant",
+"fern",
+"foliage",
+"jungle",
+"shrub",
+"bush",
+"leaf",
+"leaves",
+"green",
+"nature",
+"forest",
+"outdoor"
+],
+"polycount": 6232
+},
+"filmstrip_projector_8mm": {
+"name": "Filmstrip Projector 8mm",
+"categories": [
+"electronics",
+"appliances",
+"collection: project_lighthouse"
+],
+"tags": [
+"antique",
+"vintage",
+"old",
+"retro",
+"film",
+"movie",
+"theater"
+],
+"polycount": 32697
+},
+"fir_sapling": {
+"name": "Fir Sapling",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"fir",
+"sapling",
+"small",
+"tree",
+"needles",
+"woodland",
+"branches",
+"natural",
+"green",
+"environment",
+"coniferous"
+],
+"polycount": 433021
+},
+"fir_sapling_medium": {
+"name": "Fir Sapling Medium",
+"categories": [
+"plants",
+"nature",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"fir",
+"sapling",
+"medium",
+"needles",
+"woodland",
+"branches",
+"environment",
+"coniferous",
+"tree",
+"plants",
+"foliage",
+"geometry nodes"
+],
+"polycount": 2308249
+},
+"fir_tree_01": {
+"name": "Fir Tree 01",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"fir",
+"tree",
+"geometry nodes",
+"woodland",
+"needles",
+"branches",
+"environment",
+"coniferous",
+"plants",
+"forest",
+"tall",
+"trunk"
+],
+"polycount": 7853731
+},
+"fire_alarm": {
+"name": "Fire Alarm",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"office",
+"wall decoration"
+],
+"tags": [
+"alarm",
+"emergency",
+"red",
+"safety",
+"firefighting"
+],
+"polycount": 2705
+},
+"fire_hydrant": {
+"name": "Fire Hydrant",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"city",
+"urban",
+"street",
+"road",
+"emergency",
+"valve",
+"extinguisher",
+"utility",
+"municipal",
+"infrastructure"
+],
+"polycount": 86316
+},
+"fish_knife": {
+"name": "Fish Knife",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"fishing",
+"blade",
+"dagger",
+"sharp",
+"survival",
+"weapon"
+],
+"polycount": 2736
+},
+"fishermans_hat": {
+"name": "Fishermans Hat",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"outdoor",
+"clothing",
+"hat",
+"garden",
+"greenhouse",
+"gardening",
+"boonie hat",
+"wide-brim",
+"fishing",
+"safari hat",
+"sunhat"
+],
+"polycount": 10304
+},
+"flathead_screwdriver": {
+"name": "Flathead Screwdriver",
+"categories": [
+"tools",
+"props",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"wood",
+"shed",
+"wooden",
+"garage",
+"workshop",
+"woodwork",
+"carpentry"
+],
+"polycount": 2300
+},
+"flood_lights": {
+"name": "Flood Lights",
+"categories": [
+"lighting",
+"industrial",
+"electronics"
+],
+"tags": [
+"light",
+"outdoor",
+"industrial",
+"lighting",
+"work light",
+"portable",
+"tripod stand",
+"jobsite",
+"construction"
+],
+"polycount": 76868
+},
+"flower_empodium": {
+"name": "Flower Empodium",
+"categories": [
+"nature",
+"plants",
+"flowers",
+"ground cover",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"field",
+"yellow",
+"floral",
+"wildflower",
+"south africa"
+],
+"polycount": 5820
+},
+"flower_gazania": {
+"name": "Flower Gazania",
+"categories": [
+"nature",
+"plants",
+"flowers",
+"ground cover",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"outdoor",
+"field",
+"orange",
+"botanical",
+"floral",
+"african",
+"wildflower",
+"daisy",
+"south africa"
+],
+"polycount": 25819
+},
+"flower_heliophila": {
+"name": "Flower Heliophila",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"grass",
+"collection: namaqualand"
+],
+"tags": [
+"plant",
+"natural",
+"botany",
+"tiny",
+"small",
+"karoo",
+"desert",
+"south africa",
+"white",
+"wildflower",
+"floral"
+],
+"polycount": 324914
+},
+"flower_stinkkruid": {
+"name": "Flower Stinkkruid",
+"categories": [
+"nature",
+"plants",
+"flowers",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"field",
+"yellow",
+"botanical",
+"botany",
+"floral",
+"south africa",
+"wildflower"
+],
+"polycount": 103778
+},
+"flower_ursinia": {
+"name": "Flower Ursinia",
+"categories": [
+"nature",
+"plants",
+"flowers",
+"collection: namaqualand",
+"ground cover"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"wildflower",
+"botanical",
+"orange"
+],
+"polycount": 44360
+},
+"folding_wooden_stool": {
+"name": "Folding Wooden Stool",
+"categories": [
+"seating",
+"furniture"
+],
+"tags": [
+"workshop",
+"garage",
+"woodwork",
+"camping",
+"folding stool",
+"portable",
+"compact",
+"outdoor",
+"garden"
+],
+"polycount": 6324
+},
+"food_apple_01": {
+"name": "Food Apple 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"food",
+"fruit",
+"apple",
+"fruitbowl",
+"red",
+"ripe",
+"fresh",
+"organic",
+"stem",
+"ripe apple"
+],
+"polycount": 7012
+},
+"food_avocado_01": {
+"name": "Food Avocado 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"fruit",
+"food",
+"fruitbowl",
+"avo",
+"dark",
+"ripe"
+],
+"polycount": 7743
+},
+"food_ginger_01": {
+"name": "Food Ginger 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"food",
+"cooking",
+"ginger",
+"chef",
+"resturant",
+"organic",
+"root",
+"herbal",
+"botanical",
+"rhizome"
+],
+"polycount": 7205
+},
+"food_kiwi_01": {
+"name": "Food Kiwi 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"food",
+"fruitbowl",
+"fruit",
+"kiwi",
+"exotic",
+"tropical"
+],
+"polycount": 7748
+},
+"food_lime_01": {
+"name": "Food Lime 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"fruit",
+"fruitbowl",
+"food",
+"lemon",
+"lime",
+"citrus",
+"green",
+"fresh"
+],
+"polycount": 8100
+},
+"food_lychee_01": {
+"name": "Food Lychee 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"fruitbowl",
+"fruit",
+"food",
+"lychee",
+"fresh",
+"lychee skin ",
+"spikey",
+"tropical",
+"organic"
+],
+"polycount": 6783
+},
+"food_pears_asian_01": {
+"name": "Pears Asian 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"fruit",
+"fruitbowl",
+"tropical",
+"food",
+"pears",
+"organic",
+"asian pears",
+"produce",
+"fresh fruit",
+"greenhouse",
+"ripe",
+"stem"
+],
+"polycount": 12572
+},
+"food_pomegranate_01": {
+"name": "Food Pomegranate 01",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"fruit",
+"fruitbowl",
+"food",
+"red",
+"pomegranite",
+"produce",
+"fresh fruit",
+"ripe",
+"calyx",
+"raw"
+],
+"polycount": 8142
+},
+"football": {
+"name": "Football",
+"categories": [
+"props",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"toy",
+"sport",
+"soccer",
+"ball",
+"outdoor",
+"garden",
+"garage"
+],
+"polycount": 4296
+},
+"gallinera_chair": {
+"name": "Gallinera Chair",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"antique",
+"philippines",
+"traditional",
+"old",
+"wooden"
+],
+"polycount": 11560
+},
+"gallinera_table": {
+"name": "Gallinera Table",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"vintage",
+"antique",
+"philippines",
+"traditional",
+"old",
+"wooden"
+],
+"polycount": 5528
+},
+"gamepad": {
+"name": "Gamepad",
+"categories": [
+"props"
+],
+"tags": [
+"game",
+"video",
+"tv",
+"living room",
+"lounge",
+"80's",
+"indoor games",
+"entertainment",
+"gaming",
+"controller",
+"nintendo",
+"joystick"
+],
+"polycount": 9546
+},
+"gaming_console": {
+"name": "Gaming Console",
+"categories": [
+"appliances",
+"electronics"
+],
+"tags": [
+"game",
+"gaming",
+"console",
+"playstation",
+"entertainment",
+"video games",
+"xbox"
+],
+"polycount": 31710
+},
+"garden_gloves_01": {
+"name": "Garden Gloves 01",
+"categories": [
+"props",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"shed",
+"garden",
+"gardening",
+"hand",
+"dirty",
+"used",
+"worn",
+"old",
+"workshop",
+"garage",
+"greenhouse"
+],
+"polycount": 6822
+},
+"garden_gnome": {
+"name": "Garden Gnome",
+"categories": [
+"decorative",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"outdoor",
+"garage",
+"garden",
+"gardening",
+"farmhouse",
+"greenhouse"
+],
+"polycount": 28858
+},
+"garden_hose_wall_mounted_01": {
+"name": "Garden Hose Wall Mounted 01",
+"categories": [
+"wall decoration",
+"plants",
+"collection: the_shed"
+],
+"tags": [
+"garden",
+"gardening",
+"landscaping",
+"pipes",
+"cable",
+"valve",
+"hose",
+"water",
+"tap",
+"outdoor",
+"green",
+"shed"
+],
+"polycount": 11684
+},
+"garden_sprinkler_01": {
+"name": "Garden Sprinkler 01",
+"categories": [
+"tools",
+"appliances",
+"collection: the_shed"
+],
+"tags": [
+"garden",
+"gardening",
+"shed",
+"outdoor",
+"garage",
+"landscaping",
+"water",
+"tap",
+"valve",
+"hose",
+"sprinkler",
+"irrigation"
+],
+"polycount": 8192
+},
+"gate_latch_01": {
+"name": "Gate Latch 01",
+"categories": [
+"industrial",
+"buildings",
+"structures",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"metal",
+"gate",
+"lock",
+"latch",
+"bolt",
+"fence",
+"door",
+"wooden",
+"shed",
+"farm",
+"farmhouse"
+],
+"polycount": 5480
+},
+"gothic_coffee_table": {
+"name": "Gothic Coffee Table",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"vintage",
+"antique",
+"old",
+"wooden",
+"gothic",
+"medieval",
+"dark decor"
+],
+"polycount": 23836
+},
+"gothic_statue": {
+"name": "Gothic Statue",
+"categories": [
+"collection: project_lighthouse",
+"decorative"
+],
+"tags": [
+"old",
+"stones",
+"sculpture",
+"medieval",
+"statue",
+"artwork",
+"ornamental",
+"gothic",
+"weathered",
+"ornate"
+],
+"polycount": 27739
+},
+"grass_bermuda_01": {
+"name": "Grass Bermuda 01",
+"categories": [
+"grass",
+"nature",
+"ground cover",
+"collection: smugglers_cove"
+],
+"tags": [
+"plant",
+"grass",
+"nature",
+"shrub",
+"field",
+"foliage",
+"natural",
+"outdoor",
+"botany",
+"small",
+"green",
+"bermuda"
+],
+"polycount": 223596
+},
+"grass_medium_01": {
+"name": "Grass Medium 01",
+"categories": [
+"grass",
+"nature",
+"ground cover",
+"collection: pine_forest"
+],
+"tags": [
+"plant",
+"grass",
+"nature",
+"green",
+"shrub",
+"outdoor",
+"field",
+"meadow",
+"natural",
+"foliage",
+"small",
+"botany"
+],
+"polycount": 1606633
+},
+"grass_medium_02": {
+"name": "Grass Medium 02",
+"categories": [
+"nature",
+"ground cover",
+"grass",
+"plants",
+"collection: verdant_trail"
+],
+"tags": [
+"grass",
+"field",
+"meadow",
+"shrub",
+"small",
+"green",
+"nature",
+"plant",
+"foliage",
+"natural",
+"geometry nodes",
+"ground cover"
+],
+"polycount": 1043926
+},
+"hamburger_buns": {
+"name": "Hamburger Buns",
+"categories": [
+"props",
+"food",
+"collection: project_lighthouse"
+],
+"tags": [
+"baked goods",
+"bread",
+"bakery",
+"bread rolls",
+"buns"
+],
+"polycount": 11588
+},
+"hand_plane_no4": {
+"name": "Hand Plane No4",
+"categories": [
+"tools",
+"collection: the_shed"
+],
+"tags": [
+"vintage",
+"hand tool",
+"carpentry",
+"old",
+"wood",
+"worn",
+"woodwork",
+"workshop",
+"shed",
+"garage"
+],
+"polycount": 8220
+},
+"hand_truck": {
+"name": "Hand Truck",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"props"
+],
+"tags": [
+"dolly",
+"sack truck",
+"warehouse equipment",
+"load carrier",
+"portable trolley",
+"cart",
+"storage",
+"freight",
+"tool",
+"garage",
+"warehouse",
+"factory"
+],
+"polycount": 13220
+},
+"handsaw_wood": {
+"name": "Handsaw Wood",
+"categories": [
+"props",
+"tools",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"wooden",
+"workshop",
+"shed",
+"woodwork",
+"worn",
+"metal",
+"carpentry",
+"garage",
+"saw"
+],
+"polycount": 2548
+},
+"hanging_industrial_lamp": {
+"name": "Hanging Industrial Lamp",
+"categories": [
+"lighting"
+],
+"tags": [
+"industrial lighting",
+"hanging lamp",
+"warehouse lighting",
+"bunker",
+"metal lamp",
+"factory",
+"warehouse"
+],
+"polycount": 9530
+},
+"hanging_picture_frame_01": {
+"name": "Hanging Picture Frame 01",
+"categories": [
+"decorative",
+"wall decoration"
+],
+"tags": [
+"modern",
+"minimalist",
+"clean",
+"frame",
+"simple",
+"art"
+],
+"polycount": 2586
+},
+"hanging_picture_frame_02": {
+"name": "Hanging Picture Frame 02",
+"categories": [
+"decorative",
+"wall decoration"
+],
+"tags": [
+"wood",
+"painting",
+"old",
+"art",
+"frame"
+],
+"polycount": 3678
+},
+"hanging_picture_frame_03": {
+"name": "Hanging Picture Frame 03",
+"categories": [
+"wall decoration",
+"decorative"
+],
+"tags": [
+"vintage",
+"photo",
+"photograph",
+"old",
+"antique",
+"picture",
+"fancy",
+"wooden",
+"varnished"
+],
+"polycount": 24348
+},
+"hatchet": {
+"name": "Hatchet",
+"categories": [
+"tools"
+],
+"tags": [
+"weapon",
+"axe",
+"lumber",
+"hatchet",
+"chopping",
+"woodwork",
+"camping",
+"forestry",
+"hiking",
+"firewood",
+"hand tool"
+],
+"polycount": 5250
+},
+"horse_head": {
+"name": "Horse Head",
+"categories": [
+"decorative"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"ornate",
+"sculpture",
+"artwork",
+"art",
+"statue",
+"ornamental"
+],
+"polycount": 12068
+},
+"horse_statue_01": {
+"name": "Horse Statue 01",
+"categories": [
+"props",
+"decorative"
+],
+"tags": [
+"decorative",
+"horse",
+"statue",
+"figurine",
+"porcelain",
+"animal",
+"sculpture",
+"white",
+"fancy"
+],
+"polycount": 22388
+},
+"industrial_caged_sconce": {
+"name": "Industrial Caged Sconce",
+"categories": [
+"collection: project_lighthouse",
+"lighting",
+"industrial"
+],
+"tags": [
+"caged lamp",
+"pipe fixture",
+"guarded light",
+"utility lighting",
+"warehouse",
+"factory",
+"bunker",
+"wall light",
+"modular",
+"heavy duty"
+],
+"polycount": 26576
+},
+"industrial_coffee_table": {
+"name": "Industrial Coffee Table",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"metal",
+"industrial",
+"steel",
+"rustic",
+"workshop",
+"metal frame",
+"garage",
+"urban loft"
+],
+"polycount": 41300
+},
+"industrial_microscope": {
+"name": "Industrial Microscope",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"tools",
+"appliances"
+],
+"tags": [
+"lab",
+"laboratory",
+"science",
+"testing",
+"equipment",
+"optical"
+],
+"polycount": 16598
+},
+"industrial_pastic_container": {
+"name": "Industrial Plastic Container",
+"categories": [
+"collection: project_lighthouse",
+"containers",
+"office",
+"industrial"
+],
+"tags": [
+"worn",
+"storage",
+"rectangular",
+"dirty"
+],
+"polycount": 7118
+},
+"industrial_pipe_lamp": {
+"name": "Industrial Pipe Lamp",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"lighting"
+],
+"tags": [
+"desk light",
+"lamp",
+"metal",
+"industrial",
+"workshop lamp",
+"mechanical"
+],
+"polycount": 8626
+},
+"industrial_storage_cart": {
+"name": "Industrial Storage Cart",
+"categories": [
+"collection: project_lighthouse",
+"table",
+"furniture",
+"industrial"
+],
+"tags": [
+"old",
+"metal",
+"steel",
+"container",
+"garage",
+"workshop",
+"rusted",
+"shed",
+"rolling",
+"workbench",
+"casters"
+],
+"polycount": 18902
+},
+"industrial_wall_lamp": {
+"name": "Industrial Wall Lamp",
+"categories": [
+"lighting"
+],
+"tags": [
+"industrial",
+"factory",
+"warehouse",
+"wall light",
+"metal",
+"bunker",
+"mine"
+],
+"polycount": 4446
+},
+"industrial_wall_sconce": {
+"name": "Industrial Wall Sconce",
+"categories": [
+"lighting",
+"decorative"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"fancy",
+"farmhouse",
+"rustic",
+"brass",
+"copper",
+"wall light"
+],
+"polycount": 9826
+},
+"island_tree_01": {
+"name": "Island Tree 01",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"bush",
+"jungle"
+],
+"polycount": 3729692
+},
+"island_tree_02": {
+"name": "Island Tree 02",
+"categories": [
+"nature",
+"plants",
+"trees"
+],
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"bush",
+"jungle"
+],
+"polycount": 1762064
+},
+"island_tree_03": {
+"name": "Island Tree 03",
+"categories": [
+"nature",
+"plants",
+"trees"
+],
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"bush",
+"jungle"
+],
+"polycount": 4760490
+},
+"jacaranda_tree": {
+"name": "Jacaranda Tree",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"tags": [
+"tree",
+"natural",
+"nature",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"jungle",
+"foliage"
+],
+"polycount": 312356
+},
+"jug_01": {
+"name": "Jug 01",
+"categories": [
+"props",
+"decorative",
+"dishes",
+"containers"
+],
+"tags": [
+"ceramic",
+"milk",
+"white",
+"antique",
+"vintage",
+"old",
+"fancy",
+"decorative"
+],
+"polycount": 5770
+},
+"katana_stand_01": {
+"name": "Katana Stand 01",
+"categories": [
+"props",
+"decorative"
+],
+"tags": [
+"katana",
+"stand",
+"wooden",
+"painted",
+"worn",
+"simple",
+"display"
+],
+"polycount": 3780
+},
+"kite_shield": {
+"name": "Kite Shield",
+"categories": [
+"props",
+"collection: the_shed"
+],
+"tags": [
+"weapon",
+"shield",
+"war",
+"knight",
+"crusades",
+"old",
+"wooden",
+"metal",
+"shed"
+],
+"polycount": 10306
+},
+"korean_fire_extinguisher_01": {
+"name": "Korean Fire Extinguisher 01",
+"categories": [
+"industrial",
+"props"
+],
+"tags": [
+"fire",
+"saftey",
+"fireman",
+"extinguisher",
+"emergency",
+"equipment",
+"red",
+"firefighting",
+"asian",
+"utility",
+"infrastructure"
+],
+"polycount": 9913
+},
+"korean_public_payphone_01": {
+"name": "Korean Public Payphone 01",
+"categories": [
+"props"
+],
+"tags": [
+"pay",
+"phone",
+"public",
+"korean",
+"old",
+"utility",
+"infrastructure"
+],
+"polycount": 48132
+},
+"ladder_sectioned_01": {
+"name": "Ladder Sectioned 01",
+"categories": [
+"industrial",
+"tools",
+"collection: the_shed"
+],
+"tags": [
+"scaffolding",
+"foldable",
+"folding",
+"steps",
+"metal",
+"building",
+"construction",
+"workshop",
+"garage",
+"shed"
+],
+"polycount": 29140
+},
+"lambis_shell": {
+"name": "Lambis Shell",
+"categories": [
+"decorative",
+"nature"
+],
+"tags": [
+"shell",
+"beach",
+"shore",
+"shoreline",
+"underwater",
+"coral",
+"reef",
+"ocean",
+"sea",
+"marine life",
+"mollusk"
+],
+"polycount": 12498
+},
+"lantern_chandelier_01": {
+"name": "Lantern Chandelier 01",
+"categories": [
+"lighting"
+],
+"tags": [
+"lighting",
+"old",
+"victorian",
+"metal",
+"antique",
+"ornate",
+"vintage",
+"brass",
+"fancy",
+"ornamental",
+"chandelier",
+"light"
+],
+"polycount": 5971
+},
+"large_castle_door": {
+"name": "Large Castle Door",
+"categories": [
+"structures",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"fort",
+"castle",
+"gate",
+"door",
+"entrance",
+"stronghold",
+"fortified gate",
+"crusades"
+],
+"polycount": 12640
+},
+"large_iron_gate": {
+"name": "Large Iron Gate",
+"categories": [
+"structures",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"gate",
+"entrance",
+"drive way",
+"cast iron",
+"iron",
+"stylish",
+"security"
+],
+"polycount": 38140
+},
+"lateral_sea_marker": {
+"name": "Lateral Sea Marker",
+"categories": [
+"props"
+],
+"tags": [
+"ocean",
+"water",
+"dock",
+"harbor",
+"ship",
+"marker",
+"buoy"
+],
+"polycount": 13014
+},
+"leather_cleaner_can": {
+"name": "Leather Cleaner Can",
+"categories": [
+"props",
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"cleaning",
+"workshop",
+"garage",
+"car",
+"leather",
+"storage",
+"spray",
+"can",
+"metal",
+"clutter",
+"leather care"
+],
+"polycount": 2296
+},
+"leipoldtia_schultzei": {
+"name": "Leipoldtia Schultzei",
+"categories": [
+"plants",
+"collection: namaqualand"
+],
+"tags": [
+"succulent",
+"wildflower",
+"flower",
+"floral",
+"african",
+"purple",
+"plant",
+"flora",
+"nature"
+],
+"polycount": 654080
+},
+"lemon": {
+"name": "Lemon",
+"categories": [
+"props",
+"food"
+],
+"tags": [
+"culinary",
+"cooking",
+"vegetable",
+"vegetables",
+"organic",
+"ingredients",
+"produce"
+],
+"polycount": 4012
+},
+"life_jacket": {
+"name": "Life Jacket",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"flotation device",
+"life preserver",
+"ocean",
+"boat",
+"single-seat",
+"fishing",
+"accessories",
+"ship",
+"maritime",
+"harbor",
+"nautical",
+"marine"
+],
+"polycount": 8968
+},
+"lifebuoy": {
+"name": "Lifebuoy",
+"categories": [
+"collection: project_lighthouse",
+"wall decoration",
+"industrial"
+],
+"tags": [
+"weathered",
+"safety",
+"lifering",
+"marine",
+"nautical",
+"flotation device",
+"life preserver"
+],
+"polycount": 10728
+},
+"lightbulb_01": {
+"name": "Lightbulb 01",
+"categories": [
+"lighting",
+"collection: the_shed"
+],
+"tags": [
+"globe",
+"filament",
+"light",
+"lamp",
+"shed",
+"bulb",
+"illumination",
+"incandescent",
+"coil filament",
+"glass bulb"
+],
+"polycount": 4372
+},
+"lightbulb_led": {
+"name": "Lightbulb Led",
+"categories": [
+"electronics",
+"lighting",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"indoor",
+"interrior",
+"globe",
+"light"
+],
+"polycount": 6420
+},
+"lion_head": {
+"name": "Lion Head",
+"categories": [
+"decorative"
+],
+"tags": [
+"old",
+"wooden",
+"vintage",
+"sculpture",
+"ornament",
+"wildlife",
+"figurine",
+"art",
+"animal"
+],
+"polycount": 47214
+},
+"long_life_food": {
+"name": "Long Life Food",
+"categories": [
+"collection: project_lighthouse",
+"food",
+"containers",
+"props"
+],
+"tags": [
+"groceries",
+"canned beans",
+"carton milk",
+"tinned food",
+"canned tomatoes",
+"sardines"
+],
+"polycount": 4712
+},
+"lubricant_spray": {
+"name": "Lubricant Spray",
+"categories": [
+"props",
+"containers",
+"tools",
+"decorative",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"workshop",
+"metal",
+"garage",
+"cleaning",
+"spray",
+"can",
+"oil",
+"grease",
+"metal can",
+"lubricant",
+"maintenance"
+],
+"polycount": 5476
+},
+"machete": {
+"name": "Machete",
+"categories": [
+"props",
+"collection: the_shed"
+],
+"tags": [
+"weapon",
+"knife",
+"iron",
+"steel",
+"shed",
+"gardening",
+"metal",
+"jungle",
+"blade",
+"sharp",
+"survival",
+"tool"
+],
+"polycount": 3032
+},
+"magnifying_glass_01": {
+"name": "Magnifying Glass 01",
+"categories": [
+"props",
+"tools"
+],
+"tags": [
+"eye",
+"focal",
+"lense",
+"magnifier",
+"magnifying lens",
+"inspection",
+"optical tool",
+"reading aid"
+],
+"polycount": 7240
+},
+"mantel_clock_01": {
+"name": "Mantel Clock 01",
+"categories": [
+"decorative",
+"appliances",
+"rigged"
+],
+"tags": [
+"vintage",
+"antique",
+"old",
+"clock",
+"time",
+"wooden",
+"shelf",
+"mantel",
+"fireplace",
+"ornate"
+],
+"polycount": 29742
+},
+"marble_bust_01": {
+"name": "Marble Bust 01",
+"categories": [
+"decorative"
+],
+"tags": [
+"sculpt",
+"sculpture",
+"statue",
+"art",
+"sandstone",
+"bust",
+"marble",
+"mansion",
+"renaissance",
+"man"
+],
+"polycount": 17456
+},
+"measuring_tape_01": {
+"name": "Measuring Tape 01",
+"categories": [
+"industrial",
+"tools",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"tape",
+"ruler",
+"measure",
+"tool",
+"toolbox",
+"woodwork"
+],
+"polycount": 2868
+},
+"medical_box": {
+"name": "Medical Box",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"worn",
+"metal",
+"green",
+"medical",
+"first aid",
+"storage",
+"scratched"
+],
+"polycount": 3718
+},
+"medical_tape": {
+"name": "Medical Tape",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"industrial",
+"tools"
+],
+"tags": [
+"tape",
+"hospital",
+"bandage",
+"tissue-roll",
+"cylindrical roll"
+],
+"polycount": 1408
+},
+"metal_detector": {
+"name": "Metal Detector",
+"categories": [
+"props",
+"electronics"
+],
+"tags": [
+"detector",
+"exploration",
+"adventure",
+"treasure",
+"equipment",
+"archaeology",
+"technology"
+],
+"polycount": 15518
+},
+"metal_jerrycan": {
+"name": "Metal Jerrycan",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"old",
+"worn",
+"rusted",
+"petrol",
+"gasoline",
+"gas",
+"fuel",
+"red",
+"metal"
+],
+"polycount": 20022
+},
+"metal_jerrycan_green": {
+"name": "Metal Jerrycan Green",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"old",
+"worn",
+"jerrycan",
+"fuel can",
+"military",
+"petrol",
+"garage",
+"gas",
+"gasoline",
+"used"
+],
+"polycount": 9636
+},
+"metal_jug": {
+"name": "Metal Jug",
+"categories": [
+"containers",
+"decorative",
+"vases"
+],
+"tags": [
+"milk jug",
+"metal",
+"vase",
+"farmhouse",
+"countryside",
+"kitchen decor",
+"vintage",
+"farmhouse decor",
+"pitcher",
+"rustic"
+],
+"polycount": 6040
+},
+"metal_office_desk": {
+"name": "Metal Office Desk",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"table",
+"office"
+],
+"tags": [
+"old",
+"vintage",
+"metal",
+"dirty",
+"scratched",
+"industrial",
+"rectangular"
+],
+"polycount": 6898
+},
+"metal_stool_01": {
+"name": "Metal Stool 01",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"antique",
+"old",
+"leather",
+"round",
+"metal",
+"industrial",
+"barstool"
+],
+"polycount": 8334
+},
+"metal_stool_02": {
+"name": "Metal Stool 02",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"seating"
+],
+"tags": [
+"wooden",
+"metal frame",
+"industrial",
+"small",
+"workshop",
+"round"
+],
+"polycount": 6532
+},
+"metal_stool_03": {
+"name": "Metal Stool 03",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"seating"
+],
+"tags": [
+"old",
+"metal",
+"barstool",
+"backrest",
+"heavy-duty",
+"weathered",
+"rusted",
+"workshop"
+],
+"polycount": 6576
+},
+"metal_tool_chest": {
+"name": "Metal Tool Chest",
+"categories": [
+"props",
+"tools",
+"industrial",
+"containers",
+"rigged",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"metal",
+"garage",
+"workshop",
+"storage",
+"shed",
+"worn",
+"mechanics toolbox",
+"rusted",
+"steel",
+"red"
+],
+"polycount": 14576
+},
+"metal_toolbox": {
+"name": "Metal Toolbox",
+"categories": [
+"collection: project_lighthouse",
+"containers",
+"tools",
+"industrial"
+],
+"tags": [
+"vintage",
+"rustic",
+"garage",
+"workshop",
+"metal",
+"storage",
+"shed",
+"construction",
+"carpentry",
+"tool chest"
+],
+"polycount": 14228
+},
+"metal_trash_can": {
+"name": "Metal Trash Can",
+"categories": [
+"industrial",
+"containers",
+"collection: hidden_alley"
+],
+"tags": [
+"bin",
+"rubbish",
+"garbage",
+"disposal",
+"litter",
+"dumpster",
+"outdoor trash can",
+" urban",
+"utility"
+],
+"polycount": 13960
+},
+"mid_century_lounge_chair": {
+"name": "Mid Century Lounge Chair",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"wooden",
+"leather",
+"couch",
+"lounge",
+"architecture",
+"modern",
+"interior design",
+"home decor",
+"living room",
+"comfort",
+"stylish",
+"recliner"
+],
+"polycount": 6148
+},
+"modern_arm_chair_01": {
+"name": "Modern Arm Chair 01",
+"categories": [
+"furniture",
+"seating",
+"office"
+],
+"tags": [
+"wood",
+"leather",
+"fancy",
+"modern",
+"chair",
+"contemporary",
+"wooden",
+"lounge"
+],
+"polycount": 8916
+},
+"modern_ceiling_lamp_01": {
+"name": "Modern Ceiling Lamp 01",
+"categories": [
+"lighting"
+],
+"tags": [
+"lighting",
+"light",
+"modern",
+"glass",
+"round",
+"hanging",
+"hanging lamp",
+"ceiling lamp",
+"decorative lighting",
+"modern decor",
+"interior design"
+],
+"polycount": 5602
+},
+"modern_coffee_table_01": {
+"name": "Modern Coffee Table 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"table",
+"contemporary",
+"modern",
+"rectangular",
+"stone",
+"wood",
+"deco",
+"clean"
+],
+"polycount": 4504
+},
+"modern_coffee_table_02": {
+"name": "Modern Coffee Table 02",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"contemporary",
+"modern",
+"rectangular",
+"stone",
+"wood",
+"deco",
+"clean"
+],
+"polycount": 13645
+},
+"modern_wooden_cabinet": {
+"name": "Modern Wooden Cabinet",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"cabinet",
+"wood",
+"modern",
+"minimalist",
+"interrior",
+"living room",
+"contemporary",
+"design"
+],
+"polycount": 24976
+},
+"modified_thermos": {
+"name": "Modified Thermos",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"insulated flask",
+"thermos jug",
+"survival gear",
+"camping flask",
+"vintage thermos",
+"used condition"
+],
+"polycount": 11576
+},
+"modular_airduct_circular_01": {
+"name": "Modular Airduct Circular 01",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"vent",
+"aircon",
+"airduct",
+"hvac",
+"modular",
+"pieces",
+"workshop",
+"industrial",
+"warehouse",
+"utility",
+"infrastructure"
+],
+"polycount": 14280
+},
+"modular_airduct_rectangular_01": {
+"name": "Modular Airduct Rectangular 01",
+"categories": [
+"industrial"
+],
+"tags": [
+"vent",
+"airduct",
+"modular",
+"pieces",
+"workshop",
+"warehouse",
+"rectangular",
+"metal",
+"airvent",
+"utility",
+"infrastructure"
+],
+"polycount": 45090
+},
+"modular_chainlink_fence": {
+"name": "Modular Chainlink Fence",
+"categories": [
+"structures",
+"industrial",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"infrastructure",
+"city",
+"urban",
+"fencing",
+"barrier",
+"security",
+"fencing",
+"boundary",
+"wall",
+"wire"
+],
+"polycount": 89232
+},
+"modular_electric_cables": {
+"name": "Modular Electric Cables",
+"categories": [
+"industrial"
+],
+"tags": [
+"wiring",
+"connectors",
+"power supply",
+"components",
+"power",
+"infrastructure",
+"maintenance",
+"junction box",
+"breakers",
+"transformer",
+"circuit",
+"electrical"
+],
+"polycount": 42078
+},
+"modular_electricity_poles": {
+"name": "Modular Electricity Poles",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"urban",
+"infrastructure",
+"city",
+"road",
+"utility",
+"street",
+"electrical",
+"power",
+"circuit",
+"transformer",
+"junction box",
+"cables"
+],
+"polycount": 200610
+},
+"modular_factory_facade": {
+"name": "Modular Factory Facade",
+"categories": [
+"collection: hidden_alley",
+"structures",
+"buildings"
+],
+"tags": [
+"industrial",
+"factory",
+"modular",
+"architecture",
+"warehouse",
+"facade",
+"exterior"
+],
+"polycount": 175014
+},
+"modular_fire_escape": {
+"name": "Modular Fire Escape",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"modular",
+"pieces",
+"emergency",
+"building",
+"urban",
+"evacuation",
+"safety",
+"fire egress",
+"stairs",
+"utility",
+"infrastructure"
+],
+"polycount": 11322
+},
+"modular_fort_01": {
+"name": "Modular Fort 01",
+"categories": [
+"structures",
+"buildings",
+"collection: smugglers_cove"
+],
+"tags": [
+"fort",
+"modular",
+"old",
+"colonial",
+"castle",
+"wall",
+"ramparts",
+"structure",
+"building",
+"stone",
+"ancient"
+],
+"polycount": 28218
+},
+"modular_industrial_pipes_01": {
+"name": "Modular Industrial Pipes 01",
+"categories": [
+"industrial",
+"structures"
+],
+"tags": [
+"pipes",
+"factory",
+"steam",
+"modular",
+"industrial",
+"utility",
+"infrastructure"
+],
+"polycount": 12340
+},
+"modular_metal_gutter": {
+"name": "Modular Metal Gutter",
+"categories": [
+"industrial",
+"structures",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"drain",
+"roof",
+"downspout",
+"rainwater",
+"drainage",
+"gutter system",
+"rain gutters",
+"modular",
+"utility",
+"infrastructure"
+],
+"polycount": 16490
+},
+"modular_pipes": {
+"name": "Modular Pipes",
+"categories": [
+"industrial",
+"structures"
+],
+"tags": [
+"construction",
+"piping",
+"plumbing",
+"infrastructure",
+"metal",
+"plastic",
+"rusted",
+"water supply",
+"drainage",
+"maintenance",
+"engineering",
+"utility"
+],
+"polycount": 47428
+},
+"modular_pipes_plastic_01": {
+"name": "Modular Pipes Plastic 01",
+"categories": [
+"industrial",
+"structures",
+"collection: the_shed"
+],
+"tags": [
+"pipes",
+"garden",
+"shed",
+"modular",
+"cable",
+"valve",
+"tap",
+"outdoor",
+"water",
+"irrigation",
+"greenhouse",
+"farm"
+],
+"polycount": 49708
+},
+"modular_street_seating": {
+"name": "Modular Street Seating",
+"categories": [
+"furniture",
+"seating",
+"collection: hidden_alley"
+],
+"tags": [
+"chair",
+"outdoor",
+"urban",
+"cityscape",
+"contemporary",
+"bench",
+"city",
+"infrastructure"
+],
+"polycount": 25156
+},
+"modular_urban_apartments_facade": {
+"name": "Modular Urban Apartments Facade",
+"categories": [
+"collection: hidden_alley",
+"structures",
+"buildings"
+],
+"tags": [
+"building",
+"urban",
+"modular",
+"contemporary",
+"apartments",
+"city",
+"home",
+"house",
+"architecture",
+"residential"
+],
+"polycount": 118215
+},
+"modular_wooden_pier": {
+"name": "Modular Wooden Pier",
+"categories": [
+"structures",
+"collection: smugglers_cove"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"pier",
+"ship",
+"maritime",
+"sea",
+"water",
+"ocean",
+"worn",
+"structure",
+"scaffolding"
+],
+"polycount": 84780
+},
+"moon_rock_01": {
+"name": "Moon Rock 01",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"space",
+"extraterrestrial"
+],
+"polycount": 18668
+},
+"moon_rock_02": {
+"name": "Moon Rock 02",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+],
+"polycount": 6194
+},
+"moon_rock_03": {
+"name": "Moon Rock 03",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"space",
+"extraterrestrial"
+],
+"polycount": 10492
+},
+"moon_rock_04": {
+"name": "Moon Rock 04",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+],
+"polycount": 14316
+},
+"moon_rock_05": {
+"name": "Moon Rock 05",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+],
+"polycount": 18466
+},
+"moon_rock_06": {
+"name": "Moon Rock 06",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+],
+"polycount": 12974
+},
+"moon_rock_07": {
+"name": "Moon Rock 07",
+"categories": [
+"rocks",
+"collection: moon",
+"nature"
+],
+"tags": [
+"rough texture",
+"lunar",
+"dirty",
+"regolith",
+"dusted",
+"extraterrestrial",
+"space"
+],
+"polycount": 12786
+},
+"moss_01": {
+"name": "Moss 01",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: pine_forest"
+],
+"tags": [
+"moss",
+"ground cover",
+"forest",
+"woodland",
+"foliage",
+"nature",
+"plant",
+"natural",
+"botany",
+"small",
+"geometry nodes",
+"outdoor"
+],
+"polycount": 246170
+},
+"mountainside": {
+"name": "Mountainside",
+"categories": [
+"nature",
+"rocks",
+"collection: verdant_trail"
+],
+"tags": [
+"cliff",
+"rock face",
+"formation",
+"landscape",
+"geology",
+"rock",
+"weathered",
+"lichen",
+"rocky surface",
+"boulder",
+"terrain",
+"mountain"
+],
+"polycount": 287755
+},
+"mounted_fluorescent_lights": {
+"name": "Mounted Fluorescent Lights",
+"categories": [
+"collection: project_lighthouse",
+"lighting",
+"industrial"
+],
+"tags": [
+"workshop",
+"fluorescent_tube",
+"utility_lighting",
+"garage_light",
+"workshop_light",
+"shed",
+"garage"
+],
+"polycount": 17820
+},
+"mousetrap": {
+"name": "Mousetrap",
+"categories": [
+"props"
+],
+"tags": [
+"wood",
+"old",
+"trap",
+"rat",
+"mouse",
+"catcher",
+"pest control",
+"rodent",
+"animal",
+"springloaded",
+"vermin",
+"snap"
+],
+"polycount": 5136
+},
+"multi_cleaner_5_litre": {
+"name": "Multi Cleaner 5 Litre",
+"categories": [
+"props",
+"containers",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"storage",
+"cleaning",
+"plastic",
+"bottle",
+"dirty",
+"cleaner",
+"multipurpose",
+"household",
+"cleaning supplies",
+"janitorial",
+"sanitation"
+],
+"polycount": 4332
+},
+"multi_cleaner_bottle": {
+"name": "Multi Cleaner Bottle",
+"categories": [
+"containers",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"cleaning",
+"garage",
+"storage",
+"plastic",
+"bottle",
+"workshop",
+"clutter",
+"cleaning supplies",
+"janitorial",
+"sanitation",
+"plastic containers"
+],
+"polycount": 6792
+},
+"namaqualand_boulder_02": {
+"name": "Namaqualand Boulder 02",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"desert",
+"south africa",
+"boulders",
+"rocks",
+"geological",
+"rock",
+"landscaping"
+],
+"polycount": 183681
+},
+"namaqualand_boulder_03": {
+"name": "Namaqualand Boulder 03",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"boulder",
+"rock",
+"rough",
+"brown",
+"geological",
+"landscaping",
+"stone"
+],
+"polycount": 121546
+},
+"namaqualand_boulder_04": {
+"name": "Namaqualand Boulder 04",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"boulder",
+"rock",
+"brown",
+"geological",
+"landscaping"
+],
+"polycount": 110746
+},
+"namaqualand_boulder_05": {
+"name": "Namaqualand Boulder 05",
+"categories": [
+"collection: namaqualand",
+"nature",
+"rocks"
+],
+"tags": [
+"karoo",
+"desert",
+"dry",
+"south africa",
+"rock",
+"rocks",
+"formation",
+"geological",
+"boulder"
+],
+"polycount": 117622
+},
+"namaqualand_boulder_06": {
+"name": "Namaqualand Boulder 06",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"boulder",
+"rock",
+"brown",
+"geological",
+"landscaping",
+"rough"
+],
+"polycount": 204584
+},
+"namaqualand_boulders_01": {
+"name": "Namaqualand Boulders 01",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"south africa",
+"karoo",
+"desert",
+"boulder",
+"rock",
+"brown",
+"geological",
+"landscaping",
+"rough"
+],
+"polycount": 76590
+},
+"namaqualand_cliff_01": {
+"name": "Namaqualand Cliff 01",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"south africa",
+"karoo",
+"desert",
+"boulders",
+"rock",
+"rock formation",
+"cliff side",
+"cliff",
+"eroded cliffs",
+"nature scene",
+"rock face",
+"rock wall"
+],
+"polycount": 176938
+},
+"namaqualand_cliff_02": {
+"name": "Namaqualand Cliff 02",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"boulders",
+"rock face",
+"rock",
+"cliff side",
+"cliff",
+"eroded cliff",
+"rock wall",
+"weathered rock",
+"rock outcrop"
+],
+"polycount": 363896
+},
+"namaqualand_rocks_01": {
+"name": "Namaqualand Rocks 01",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"quartz",
+"desert",
+"geological",
+"stones",
+"rocks"
+],
+"polycount": 160716
+},
+"namaqualand_stones_01": {
+"name": "Namaqualand Stones 01",
+"categories": [
+"nature",
+"rocks",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"quartz",
+"desert",
+"geological",
+"mineral",
+"stones",
+"rocks"
+],
+"polycount": 106602
+},
+"nettle_plant": {
+"name": "Nettle Plant",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: the_shed"
+],
+"tags": [
+"nettle",
+"plant",
+"green",
+"nature",
+"shrub",
+"outdoor",
+"leaf",
+"bush",
+"botany",
+"leaves",
+"forest",
+"jungle"
+],
+"polycount": 46195
+},
+"ocean_buoy": {
+"name": "Ocean Buoy",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"marine buoy",
+"light beacon",
+"maritime",
+"ship",
+"dock",
+"jetty",
+"sea",
+"ocean",
+"pier",
+"harbor",
+"nautical",
+"channel marker"
+],
+"polycount": 12240
+},
+"office_notepads": {
+"name": "Office Notepads",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"office"
+],
+"tags": [
+"stationery",
+"notepad",
+"lined paper",
+"blank paper",
+"art supplies",
+"office",
+"admin",
+"sticky notes",
+"filing",
+"writing",
+"business"
+],
+"polycount": 666
+},
+"oil_tin": {
+"name": "Oil Tin",
+"categories": [
+"containers",
+"props",
+"industrial",
+"collection: project_lighthouse"
+],
+"tags": [
+"old",
+"worn",
+"rusted",
+"metal",
+"rectangular",
+"fuel",
+"storage"
+],
+"polycount": 2834
+},
+"old_bed_frame": {
+"name": "Old Bed Frame",
+"categories": [
+"collection: project_lighthouse",
+"bed",
+"furniture"
+],
+"tags": [
+"rusty",
+"metal",
+"bedroom",
+"vintage",
+"antique",
+"hospital",
+"traditional"
+],
+"polycount": 49990
+},
+"old_drill_press": {
+"name": "Old Drill Press",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"industrial"
+],
+"tags": [
+"metal",
+"workshop",
+"garage",
+"bench drill",
+"stand",
+"power cable"
+],
+"polycount": 21842
+},
+"old_gas_mask": {
+"name": "Old Gas Mask",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"industrial",
+"tools"
+],
+"tags": [
+"vintage",
+"respirator",
+"antique",
+"airfilter",
+"warfare",
+"chemical",
+"gasmask",
+"postapocalyptic"
+],
+"polycount": 18900
+},
+"old_military_compressor": {
+"name": "Old Military Compressor",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"tools"
+],
+"tags": [
+"cart",
+"tank",
+"garage",
+"workshop",
+"construction",
+"automotive",
+"maintenance"
+],
+"polycount": 79042
+},
+"old_military_crate": {
+"name": "Old Military Crate",
+"categories": [
+"collection: project_lighthouse",
+"containers",
+"props"
+],
+"tags": [
+"ammunition crate",
+"military supply crate",
+"hand-painted symbol",
+"transport container",
+"wooden",
+"vintage",
+"worn",
+"military",
+"army",
+"weapon"
+],
+"polycount": 10476
+},
+"old_tyre": {
+"name": "Old Tyre",
+"categories": [
+"industrial",
+"props",
+"collection: hidden_alley"
+],
+"tags": [
+"wheels",
+"wheel",
+"trash",
+"garbage",
+"garage",
+"scrapyard",
+"junkyard",
+"abandoned",
+"automotive",
+"car",
+"vehicle"
+],
+"polycount": 2880
+},
+"ornate_medieval_dagger": {
+"name": "Ornate Medieval Dagger",
+"categories": [
+"props"
+],
+"tags": [
+"weapon",
+"blade",
+"knife",
+"combat",
+"sharp",
+"detailed",
+"silver",
+"medieval"
+],
+"polycount": 6290
+},
+"ornate_medieval_mace": {
+"name": "Ornate Medieval Mace",
+"categories": [
+"props"
+],
+"tags": [
+"weapon",
+"fantasy",
+"battle",
+"combat",
+"knight",
+"iron",
+"seige",
+"war",
+"steel",
+"crusades",
+"silver",
+"medieval"
+],
+"polycount": 14762
+},
+"ornate_mirror_01": {
+"name": "Ornate Mirror 01",
+"categories": [
+"decorative",
+"wall decoration",
+"furniture"
+],
+"tags": [
+"decor",
+"decoration",
+"ornate",
+"fancy",
+"wealthy",
+"mansion",
+"manor",
+"vintage",
+"victorian",
+"floral",
+"gold",
+"mirror"
+],
+"polycount": 14246
+},
+"ornate_war_hammer": {
+"name": "Ornate War Hammer",
+"categories": [
+"props"
+],
+"tags": [
+"weapon",
+"fantasy",
+"battle",
+"combat",
+"knight",
+"medieval",
+"iron",
+"seige",
+"war",
+"steel",
+"crusades",
+"silver"
+],
+"polycount": 5192
+},
+"othonna_cerarioides": {
+"name": "Othonna Cerarioides",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"succulent",
+"bush",
+"shrub",
+"botany",
+"green",
+"leaf"
+],
+"polycount": 651641
+},
+"outdoor_table_chair_set_01": {
+"name": "Outdoor Table Chair Set 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"outdoor",
+"foldable",
+"folding",
+"seating",
+"coffee",
+"diner",
+"street",
+"urban",
+"deli",
+"wood",
+"city",
+"cafe"
+],
+"polycount": 9828
+},
+"overhead_crane": {
+"name": "Overhead Crane",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"tools"
+],
+"tags": [
+"gantry",
+"machinery",
+"shipyard",
+"dock",
+"transport container",
+"hoist",
+"wheels",
+"winch",
+"pully"
+],
+"polycount": 89964
+},
+"pachira_aquatica_01": {
+"name": "Pachira Aquatica 01",
+"categories": [
+"plants",
+"nature",
+"collection: smugglers_cove"
+],
+"tags": [
+"nature",
+"plant",
+"shrub",
+"leaves",
+"forest",
+"jungle",
+"outdoor",
+"bush",
+"green",
+"leaf",
+"botany"
+],
+"polycount": 76914
+},
+"painted_wooden_bench": {
+"name": "Painted Wooden Bench",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"old",
+"wooden",
+"worn",
+"antique",
+"farmhouse",
+"aged",
+"rustic",
+"small",
+"seat",
+"stool"
+],
+"polycount": 630
+},
+"painted_wooden_cabinet": {
+"name": "Painted Wooden Cabinet",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"old",
+"worn",
+"antique",
+"wooden",
+"vintage",
+"colonial",
+"farmhouse",
+"storage",
+"aged",
+"rustic",
+"weathered"
+],
+"polycount": 2227
+},
+"painted_wooden_cabinet_02": {
+"name": "Painted Wooden Cabinet 02",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"storage",
+"cabinet",
+"wood",
+"vintage",
+"rustic",
+"worn",
+"carpentry",
+"aged",
+"bookcase"
+],
+"polycount": 966
+},
+"painted_wooden_chair_01": {
+"name": "Painted Wooden Chair 01",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"chair",
+"wood",
+"painted",
+"farmhouse",
+"dining",
+"diner",
+"american",
+"kitchen"
+],
+"polycount": 724
+},
+"painted_wooden_chair_02": {
+"name": "Painted Wooden Chair 02",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"old",
+"wooden",
+"vintage",
+"antique",
+"farmhouse",
+"seat",
+"dining",
+"chair"
+],
+"polycount": 1246
+},
+"painted_wooden_nightstand": {
+"name": "Painted Wooden Nightstand",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"old",
+"wooden",
+"worn",
+"vintage",
+"antique",
+"aged",
+"bedside",
+"bedroom",
+"night",
+"table"
+],
+"polycount": 470
+},
+"painted_wooden_shelves": {
+"name": "Painted Wooden Shelves",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"old",
+"wooden",
+"worn",
+"vintage",
+"farmhouse",
+"aged"
+],
+"polycount": 524
+},
+"painted_wooden_sofa": {
+"name": "Painted Wooden Sofa",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"chair",
+"outdoor",
+"couch",
+"wooden",
+"vintage",
+"aged"
+],
+"polycount": 5826
+},
+"painted_wooden_stool": {
+"name": "Painted Wooden Stool",
+"categories": [
+"seating",
+"furniture"
+],
+"tags": [
+"painted",
+"worn",
+"old",
+"antique",
+"vintage",
+"farmhouse",
+"rustic",
+"carpentry",
+"aged",
+"chair"
+],
+"polycount": 676
+},
+"painted_wooden_table": {
+"name": "Painted Wooden Table",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"old",
+"wooden",
+"vintage",
+"farmhouse",
+"aged",
+"worn",
+"carpentry"
+],
+"polycount": 600
+},
+"pastic_torch_6v": {
+"name": "Plastic Torch 6V",
+"categories": [
+"collection: project_lighthouse",
+"lighting",
+"tools",
+"electronics",
+"props"
+],
+"tags": [
+"plastic",
+"lighting",
+"flashlight",
+"spotlight"
+],
+"polycount": 4352
+},
+"periwinkle_plant": {
+"name": "Periwinkle Plant",
+"categories": [
+"nature",
+"ground cover",
+"plants",
+"flowers"
+],
+"tags": [
+"small flowers",
+"shrub",
+"bush",
+"spring",
+"botanical",
+"garden plant",
+"foliage",
+"leaf",
+"leaves",
+"meadow",
+"wildflower"
+],
+"polycount": 67388
+},
+"picke_dirty_01": {
+"name": "Picke Dirty 01",
+"categories": [
+"props",
+"tools",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"vintage",
+"wood",
+"wooden",
+"worn",
+"farmhouse",
+"metal",
+"workshop",
+"shed",
+"garage",
+"digging",
+"mining"
+],
+"polycount": 6196
+},
+"pine_roots": {
+"name": "Pine Roots",
+"categories": [
+"plants",
+"nature",
+"ground cover",
+"collection: pine_forest"
+],
+"tags": [
+"pine",
+"roots",
+"tree",
+"forest",
+"needles",
+"leaf",
+"nature",
+"natural",
+"plant",
+"jungle",
+"foliage",
+"outdoor"
+],
+"polycount": 162693
+},
+"pine_sapling_medium": {
+"name": "Pine Sapling Medium",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"woodland",
+"needles",
+"pine",
+"tree",
+"sapling",
+"branches",
+"environment",
+"coniferous",
+"plants",
+"trunk",
+"bark",
+"geometry nodes"
+],
+"polycount": 9784670
+},
+"pine_sapling_small": {
+"name": "Pine Sapling Small",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"needles",
+"tree",
+"pine",
+"woodland",
+"branches",
+"environment",
+"coniferous",
+"plants",
+"sapling",
+"trunk",
+"bark",
+"foliage"
+],
+"polycount": 398144
+},
+"pine_tree_01": {
+"name": "Pine Tree 01",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"pine",
+"tree",
+"needles",
+"branches",
+"woodland",
+"coniferous",
+"plants",
+"geometry nodes",
+"foliage",
+"natural",
+"trunk",
+"bark"
+],
+"polycount": 17427094
+},
+"pipe_wrench": {
+"name": "Pipe Wrench",
+"categories": [
+"industrial",
+"tools",
+"collection: hidden_alley"
+],
+"tags": [
+"wrench",
+"garage",
+"workshop",
+"construction",
+"plumbing",
+"automotive",
+"used",
+"mechanics toolbox",
+"hardware",
+"adjustable wrench",
+"monkey wrench",
+"spanner"
+],
+"polycount": 10746
+},
+"planter_box_01": {
+"name": "Planter Box 01",
+"categories": [
+"decorative",
+"containers",
+"potted plants",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"farmhouse",
+"shed",
+"outdoor",
+"gardening",
+"greenhouse",
+"landscaping",
+"garden",
+"farm",
+"planter"
+],
+"polycount": 8094
+},
+"planter_box_02": {
+"name": "Planter Box 02",
+"categories": [
+"containers",
+"decorative",
+"potted plants",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"worn",
+"shed",
+"outdoor",
+"gardening",
+"farm",
+"greenhouse",
+"landscaping",
+"farmhouse",
+"garden"
+],
+"polycount": 10944
+},
+"planter_box_03": {
+"name": "Planter Box 03",
+"categories": [
+"containers",
+"decorative",
+"potted plants",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"shed",
+"farm",
+"gardening",
+"landscaping",
+"garden",
+"greenhouse",
+"planters",
+"farmhouse",
+"outdoor"
+],
+"polycount": 13112
+},
+"planter_pot_clay": {
+"name": "Planter Pot Clay",
+"categories": [
+"containers",
+"vases",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"mossy",
+"dirty",
+"used",
+"worn",
+"shed",
+"garden",
+"gardening",
+"farmhouse",
+"greenhouse",
+"landscaping"
+],
+"polycount": 3080
+},
+"plastic_bottle_gallon": {
+"name": "Plastic Bottle Gallon",
+"categories": [
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"rubbish",
+"dirty",
+"shed",
+"outdoor",
+"trash",
+"clutter",
+"garage",
+"old",
+"plastic",
+"carton",
+"milk"
+],
+"polycount": 13728
+},
+"plastic_broom": {
+"name": "Plastic Broom",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"cleaning",
+"janitorial",
+"red",
+"housekeeping"
+],
+"polycount": 18736
+},
+"plastic_container": {
+"name": "Plastic Container",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"storage bin",
+"rectangular bin",
+"storage",
+"box",
+"crate",
+"stackable"
+],
+"polycount": 4070
+},
+"plastic_crate_01": {
+"name": "Plastic Crate 01",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"beverage crate",
+"milk crate",
+"storage",
+"crate",
+"box",
+"garage",
+"workshop",
+"retail"
+],
+"polycount": 18320
+},
+"plastic_crate_02": {
+"name": "Plastic Crate 02",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"plastic",
+"crate",
+"stackable",
+"industrial",
+"storage",
+"utility",
+"warehouse",
+"retail",
+"storage bin"
+],
+"polycount": 5840
+},
+"plastic_crate_03": {
+"name": "Plastic Crate 03",
+"categories": [
+"collection: project_lighthouse",
+"containers",
+"industrial"
+],
+"tags": [
+"plastic",
+"crate",
+"stackable",
+"crate",
+"aged",
+"sun damaged",
+"storage",
+"distressed",
+"rectangular bin"
+],
+"polycount": 21740
+},
+"plastic_jerrycan": {
+"name": "Plastic Jerrycan",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"dirty",
+"worn",
+"plastic",
+"fuel",
+"petrol",
+"gasoline",
+"gas",
+"red"
+],
+"polycount": 7348
+},
+"plastic_monobloc_chair_01": {
+"name": "Plastic Monobloc Chair 01",
+"categories": [
+"furniture",
+"seating",
+"collection: the_shed"
+],
+"tags": [
+"plastic",
+"dirty",
+"old",
+"monobloc",
+"outdoor",
+"cheap",
+"shed"
+],
+"polycount": 3356
+},
+"plastic_thermos": {
+"name": "Plastic Thermos",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"containers"
+],
+"tags": [
+"clean",
+"green",
+"70s",
+"plastic",
+"vintage",
+"flask"
+],
+"polycount": 5514
+},
+"pliers": {
+"name": "Pliers",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"props",
+"industrial"
+],
+"tags": [
+"rusted",
+"plastic",
+"metal",
+"combination pliers",
+"wire cutters",
+"hand tool"
+],
+"polycount": 4540
+},
+"plunger": {
+"name": "Plunger",
+"categories": [
+"tools"
+],
+"tags": [
+"bathroom",
+"garage",
+"cleaning",
+"cleaning supplies",
+"janitorial",
+"sanitation",
+"toilet",
+"plumbing",
+"pipe cleaner",
+"plumber"
+],
+"polycount": 3278
+},
+"pocket_watch": {
+"name": "Pocket Watch",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"antique",
+"brass",
+"ornate",
+"gold",
+"vintage",
+"watch",
+"timepiece",
+"watchface",
+"time"
+],
+"polycount": 15615
+},
+"portable_cassette_player": {
+"name": "Portable Cassette Player",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"electronics"
+],
+"tags": [
+"old",
+"vintage",
+"cassette tape",
+"tape",
+"retro",
+"analog",
+"walkman"
+],
+"polycount": 13307
+},
+"portable_generator": {
+"name": "Portable Generator",
+"categories": [
+"industrial",
+"appliances",
+"collection: project_lighthouse"
+],
+"tags": [
+"gasoline",
+"backup power",
+"construction equipment",
+"power generator",
+"petrol",
+"garage",
+"power",
+"engine"
+],
+"polycount": 26419
+},
+"portable_searchlight": {
+"name": "Portable Searchlight",
+"categories": [
+"collection: project_lighthouse",
+"lighting",
+"electronics",
+"tools",
+"props"
+],
+"tags": [
+"flashlight",
+"searchlight",
+"plastic",
+"lighting"
+],
+"polycount": 18802
+},
+"portable_welding_cart": {
+"name": "Portable Welding Cart",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"containers"
+],
+"tags": [
+"fuel",
+"welding",
+"cart",
+"gas torch",
+"oxygen tank",
+"acetylene tank",
+"hand truck",
+"cylinder",
+"hoses"
+],
+"polycount": 29418
+},
+"postcard_set_01": {
+"name": "Postcard Set 01",
+"categories": [
+"props"
+],
+"tags": [
+"scatter",
+"paper",
+"cards",
+"notes",
+"travel",
+"post",
+"mail",
+"card",
+"tour"
+],
+"polycount": 2720
+},
+"pot_enamel_01": {
+"name": "Pot Enamel 01",
+"categories": [
+"props",
+"decorative",
+"dishes"
+],
+"tags": [
+"pot",
+"container",
+"cooking",
+"cookware",
+"kitchen",
+"enamel",
+"crockery",
+"cuisine"
+],
+"polycount": 11416
+},
+"potted_plant_01": {
+"name": "Potted Plant 01",
+"categories": [
+"decorative",
+"plants",
+"potted plants",
+"nature"
+],
+"tags": [
+"potplant",
+"plant",
+"terracotta",
+"pot",
+"vase",
+"medium",
+"leaf",
+"green"
+],
+"polycount": 96030
+},
+"potted_plant_02": {
+"name": "Potted Plant 02",
+"categories": [
+"decorative",
+"plants",
+"potted plants",
+"nature"
+],
+"tags": [
+"potplant",
+"plant",
+"pot",
+"vase",
+"medium",
+"leaf",
+"green",
+"terracotta"
+],
+"polycount": 69806
+},
+"potted_plant_04": {
+"name": "Potted Plant 04",
+"categories": [
+"decorative",
+"plants",
+"potted plants",
+"succulent",
+"nature"
+],
+"tags": [
+"cactus",
+"aloe",
+"succulent",
+"potplant",
+"small",
+"pot",
+"plant",
+"decor"
+],
+"polycount": 6097
+},
+"power_box_01": {
+"name": "Power Box 01",
+"categories": [
+"industrial",
+"props",
+"electronics",
+"tools",
+"rigged",
+"collection: the_shed"
+],
+"tags": [
+"box",
+"electrical",
+"power",
+"wiring",
+"db board",
+"circuit",
+"breakers",
+"board",
+"switch",
+"prop",
+"modern",
+"damaged"
+],
+"polycount": 21272
+},
+"projector_screen": {
+"name": "Projector Screen",
+"categories": [
+"collection: project_lighthouse",
+"office"
+],
+"tags": [
+"tripod",
+"film",
+"presentation",
+"projection",
+"roll-up",
+"conference"
+],
+"polycount": 8727
+},
+"propane_tank": {
+"name": "Propane Tank",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"industrial"
+],
+"tags": [
+"worn",
+"metal",
+"red barrel",
+"scratched",
+"cylinder",
+"lpg",
+"fuel"
+],
+"polycount": 5238
+},
+"propane_torch": {
+"name": "Propane Torch",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"garage",
+"workshop",
+"maintenance",
+"propane torch",
+"gas torch",
+"welding",
+"automotive",
+"repair shop",
+"construction",
+"industrial"
+],
+"polycount": 4848
+},
+"propane_torch_02": {
+"name": "Propane Torch 02",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"tools",
+"props"
+],
+"tags": [
+"fuel",
+"garage",
+"workshop",
+"maintenance",
+"gas torch",
+"automotive",
+"repair shop",
+"construction"
+],
+"polycount": 2960
+},
+"pull_chain_light_socket": {
+"name": "Pull Chain Light Socket",
+"categories": [
+"lighting",
+"collection: hidden_alley"
+],
+"tags": [
+"light",
+"fitting",
+"socket",
+"bulb",
+"fixture",
+"ceiling",
+"lamp",
+"chord"
+],
+"polycount": 10902
+},
+"quiver_tree_01": {
+"name": "Quiver Tree 01",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"succulent",
+"aloe"
+],
+"polycount": 269522
+},
+"quiver_tree_02": {
+"name": "Quiver Tree 02",
+"categories": [
+"nature",
+"trees",
+"plants",
+"collection: namaqualand"
+],
+"tags": [
+"south africa",
+"karoo",
+"succulent",
+"aloe"
+],
+"polycount": 153887
+},
+"ratchet_wrench": {
+"name": "Ratchet Wrench",
+"categories": [
+"props",
+"tools",
+"industrial",
+"collection: the_shed",
+"rigged"
+],
+"tags": [
+"metal",
+"shed",
+"workshop",
+"construction",
+"garage",
+"mechanic",
+"wrench",
+"nuts",
+"bolts"
+],
+"polycount": 8796
+},
+"retro_multimeter": {
+"name": "Retro Multimeter",
+"categories": [
+"collection: project_lighthouse",
+"electronics",
+"industrial",
+"tools",
+"instrument",
+"props"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"analog",
+"engineering",
+"voltmeter",
+"ammeter"
+],
+"polycount": 13356
+},
+"rock_07": {
+"name": "Rock 07",
+"categories": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"tags": [
+"rock",
+"stones",
+"landscape",
+"geology",
+"formation",
+"weathered",
+"boulder"
+],
+"polycount": 27830
+},
+"rock_09": {
+"name": "Rock 09",
+"categories": [
+"nature",
+"rocks",
+"collection: verdant_trail"
+],
+"tags": [
+"rock",
+"landscape",
+"geology",
+"formation",
+"weathered",
+"stone",
+"dirt",
+"boulder",
+"terrain"
+],
+"polycount": 23280
+},
+"rock_face_01": {
+"name": "Rock Face 01",
+"categories": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"tags": [
+"cliff",
+"landscape",
+"rock face",
+"rock",
+"formation",
+"geology",
+"weathered",
+"lichen",
+"rugged",
+"outdoors",
+"rocky surface",
+"environment"
+],
+"polycount": 20174
+},
+"rock_face_02": {
+"name": "Rock Face 02",
+"categories": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"tags": [
+"cliff",
+"landscape",
+"rock face",
+"rock",
+"formation",
+"geology",
+"rocks",
+"weathered",
+"lichen",
+"rugged",
+"outdoors",
+"natural"
+],
+"polycount": 29566
+},
+"rock_moss_set_01": {
+"name": "Rock Moss Set 01",
+"categories": [
+"rocks",
+"nature",
+"collection: pine_forest"
+],
+"tags": [
+"rocks",
+"outdoor",
+"stones",
+"pebbles",
+"rock",
+"dirt"
+],
+"polycount": 63127
+},
+"rock_moss_set_02": {
+"name": "Rock Moss Set 02",
+"categories": [
+"rocks",
+"nature",
+"collection: pine_forest"
+],
+"tags": [
+"rocks",
+"outdoor",
+"stones",
+"pebbles",
+"rock",
+"dirt"
+],
+"polycount": 57647
+},
+"rollershutter_door": {
+"name": "Rollershutter Door",
+"categories": [
+"structures",
+"industrial",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"urban",
+"security shutter",
+"garage door",
+"shutter door",
+"warehouse door",
+"commercial",
+"roller garage door"
+],
+"polycount": 1104
+},
+"rollershutter_window_01": {
+"name": "Rollershutter Window 01",
+"categories": [
+"structures",
+"industrial",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"urban",
+"security",
+"commercial",
+"shutters",
+"garage door",
+"security shutter",
+"warehouse door",
+"roller garage door"
+],
+"polycount": 1104
+},
+"rollershutter_window_02": {
+"name": "Rollershutter Window 02",
+"categories": [
+"industrial",
+"structures",
+"buildings",
+"collection: hidden_alley"
+],
+"tags": [
+"urban",
+"security shutter",
+"garage door",
+"roller garage door",
+"commercial",
+"warehouse door"
+],
+"polycount": 1120
+},
+"rollershutter_window_03": {
+"name": "Rollershutter Window 03",
+"categories": [
+"industrial",
+"buildings",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"roller garage door",
+"shutter door",
+"security shutter",
+"warehouse door",
+"shutters",
+"garage door"
+],
+"polycount": 1120
+},
+"root_cluster_01": {
+"name": "Root Cluster 01",
+"categories": [
+"nature",
+"collection: verdant_trail",
+"plants",
+"ground cover"
+],
+"tags": [
+"root",
+"tree",
+"forest",
+"foliage",
+"bark",
+"nature",
+"plant",
+"leaves",
+"environment"
+],
+"polycount": 225261
+},
+"root_cluster_02": {
+"name": "Root Cluster 02",
+"categories": [
+"collection: verdant_trail",
+"nature",
+"ground cover"
+],
+"tags": [
+"roots",
+"dead tree",
+"forest",
+"nature",
+"natural",
+"plant",
+"ground",
+"forest floor"
+],
+"polycount": 339641
+},
+"round_spectacles": {
+"name": "Round Spectacles",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"vintage",
+"round frame",
+"retro",
+"eyewear",
+"accessories",
+"glasses"
+],
+"polycount": 11810
+},
+"round_wooden_table_01": {
+"name": "Round Wooden Table 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"vintage",
+"wooden",
+"wood",
+"polish",
+"circle",
+"dark",
+"old"
+],
+"polycount": 8640
+},
+"round_wooden_table_02": {
+"name": "Round Wooden Table 02",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"antique",
+"vintage",
+"wooden",
+"traditional",
+"circle",
+"lounge",
+"dining"
+],
+"polycount": 4254
+},
+"rubber_boots": {
+"name": "Rubber Boots",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"clothing",
+"shoes",
+"outdoor",
+"waterproof",
+"wellies",
+"rubber",
+"workwear",
+"utility",
+"garden",
+"greenhouse",
+"gardening",
+"landscaping"
+],
+"polycount": 35004
+},
+"rubber_duck_toy": {
+"name": "Rubber Duck Toy",
+"categories": [
+"props",
+"decorative",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"toy",
+"bathroom",
+"child",
+"home",
+"fun",
+"kids",
+"play",
+"float",
+"plastic",
+"cute",
+"animal"
+],
+"polycount": 4288
+},
+"russian_food_cans_01": {
+"name": "Russian Food Cans 01",
+"categories": [
+"containers",
+"props",
+"food"
+],
+"tags": [
+"russian",
+"food",
+"culinary",
+"cooking",
+"pantry",
+"tuna",
+"can"
+],
+"polycount": 1348
+},
+"rusted_hacksaw": {
+"name": "Rusted Hacksaw",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"props"
+],
+"tags": [
+"rusted",
+"corroded",
+"weathered",
+"metal",
+"saw",
+"woodwork"
+],
+"polycount": 6546
+},
+"rusted_spade_01": {
+"name": "Rusted Spade 01",
+"categories": [
+"tools",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"wood",
+"old",
+"vintage",
+"wooden",
+"worn",
+"colonial",
+"farmhouse",
+"spade",
+"digging",
+"garden",
+"gardening",
+"workshop"
+],
+"polycount": 11436
+},
+"rusted_wheel_rim_01": {
+"name": "Rusted Wheel Rim 01",
+"categories": [
+"industrial",
+"props",
+"collection: hidden_alley"
+],
+"tags": [
+"car",
+"vehicle",
+"old",
+"junkyard",
+"scrapyard",
+"trash"
+],
+"polycount": 16440
+},
+"rusted_wheel_rim_02": {
+"name": "Rusted Wheel Rim 02",
+"categories": [
+"industrial",
+"props",
+"collection: hidden_alley"
+],
+"tags": [
+"car",
+"vehicle",
+"old",
+"junkyard",
+"scrapyard",
+"trash"
+],
+"polycount": 15256
+},
+"sand_rocks_small_01": {
+"name": "Sand Rocks Small 01",
+"categories": [
+"nature",
+"rocks",
+"collection: smugglers_cove",
+"collection: verdant_trail"
+],
+"tags": [
+"sand",
+"rocks",
+"seaside",
+"shore",
+"stones",
+"pebbles",
+"shoreline",
+"coastal",
+"beach",
+"landscape",
+"geology",
+"rock"
+],
+"polycount": 1386500
+},
+"scandinavian_masonry_heater": {
+"name": "Scandinavian Masonry Heater",
+"categories": [
+"appliances"
+],
+"tags": [
+"heater",
+"home heating",
+"furnace",
+"fireplace",
+"wood stove",
+"central heating"
+],
+"polycount": 9350
+},
+"screwdriver": {
+"name": "Screwdriver",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"props"
+],
+"tags": [
+"flathead",
+"slotted",
+"worn",
+"red",
+"aged",
+"dirty",
+"hand tool"
+],
+"polycount": 3412
+},
+"screwdrivers_02": {
+"name": "Screwdrivers 02",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"props"
+],
+"tags": [
+"vintage",
+"flathead",
+"phillips",
+"wooden-handle",
+"metal",
+"antique",
+"old"
+],
+"polycount": 3548
+},
+"seadogs_compass": {
+"name": "Seadogs Compass",
+"categories": [
+"props",
+"tools",
+"decorative",
+"collection: project_lighthouse"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"brass",
+"nautical",
+"compass",
+"maritime",
+"ship",
+"navigation",
+"pirates",
+"sail"
+],
+"polycount": 11645
+},
+"searsia_burchellii": {
+"name": "Searsia Burchellii",
+"categories": [
+"nature",
+"trees",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"bush",
+"shrub",
+"large",
+"dry",
+"south africa"
+],
+"polycount": 1427042
+},
+"searsia_lucida": {
+"name": "Searsia Lucida",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"bush",
+"shrub",
+"dry",
+"stick",
+"botany",
+"south africa"
+],
+"polycount": 841648
+},
+"security_camera_01": {
+"name": "Security Camera 01",
+"categories": [
+"electronics",
+"appliances",
+"industrial",
+"rigged",
+"collection: hidden_alley"
+],
+"tags": [
+"cctv",
+"surveillance",
+"monitoring",
+"police",
+"security",
+"camera",
+"utility",
+"infrastructure"
+],
+"polycount": 13571
+},
+"security_camera_02": {
+"name": "Security Camera 02",
+"categories": [
+"industrial",
+"electronics",
+"appliances",
+"rigged",
+"collection: hidden_alley"
+],
+"tags": [
+"camera",
+"surveillance",
+"monitoring",
+"cctv",
+"police",
+"security",
+"utility",
+"infrastructure"
+],
+"polycount": 12477
+},
+"security_light": {
+"name": "Security Light",
+"categories": [
+"lighting",
+"industrial",
+"collection: hidden_alley"
+],
+"tags": [
+"outdoor",
+"exterior",
+"alleyway",
+"entrance",
+"infrastructure"
+],
+"polycount": 4668
+},
+"seeding_tray_01": {
+"name": "Seedling Tray 01",
+"categories": [
+"containers",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"nature",
+"plant",
+"shed",
+"greenhouse",
+"gardening",
+"landscaping",
+"garden",
+"farm"
+],
+"polycount": 8334
+},
+"service_pistol": {
+"name": "Service Pistol",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"weapons",
+"firearms"
+],
+"tags": [
+"vintage",
+"semi-automatic",
+"metal",
+"cold war",
+"bullet",
+"gun",
+"handgun"
+],
+"polycount": 27548
+},
+"ship_pinnace": {
+"name": "Ship Pinnace",
+"categories": [
+"ships",
+"rigged",
+"collection: smugglers_cove"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"colonial",
+"maritime",
+"ship",
+"boat",
+"ocean",
+"sea",
+"pirates",
+"commercial",
+"sail"
+],
+"polycount": 183837
+},
+"shrub_01": {
+"name": "Shrub 01",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"flowers",
+"collection: verdant_trail"
+],
+"tags": [
+"plant",
+"foliage",
+"nature",
+"forest",
+"leaf",
+"botany",
+"green",
+"leaves",
+"bush",
+"shrub",
+"small",
+"meadow"
+],
+"polycount": 282224
+},
+"shrub_02": {
+"name": "Shrub 02",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"tags": [
+"sapling",
+"vegetation",
+"environment",
+"ground cover",
+"foliage",
+"forest",
+"leaves",
+"bush",
+"jungle",
+"nature",
+"leaf",
+"plant"
+],
+"polycount": 52317
+},
+"shrub_03": {
+"name": "Shrub 03",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"tags": [
+"meadow",
+"field",
+"shrub",
+"botany",
+"green",
+"nature",
+"plant",
+"leaf",
+"bush",
+"foliage",
+"small",
+"ground cover"
+],
+"polycount": 16955
+},
+"shrub_04": {
+"name": "Shrub 04",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"tags": [
+"plant",
+"shrub",
+"bush",
+"nature",
+"green",
+"leaf",
+"foliage",
+"ground cover",
+"vegetation",
+"undergrowth"
+],
+"polycount": 47813
+},
+"shrub_sorrel_01": {
+"name": "Shrub Sorrel 01",
+"categories": [
+"plants",
+"flowers",
+"nature",
+"collection: smugglers_cove"
+],
+"tags": [
+"nature",
+"sorrel",
+"potplant",
+"bush",
+"shrub",
+"leaf",
+"leaves",
+"green",
+"small",
+"forest",
+"field",
+"floral"
+],
+"polycount": 3319
+},
+"side_table_01": {
+"name": "Side Table 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"table",
+"wood",
+"minimalist",
+"modern",
+"decor",
+"living room",
+"bedroom",
+"shelf",
+"contemporary",
+"interior",
+"home",
+"wooden"
+],
+"polycount": 2756
+},
+"side_table_tall_01": {
+"name": "Side Table Tall 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"vintage",
+"antique",
+"worn",
+"old",
+"wood",
+"side table",
+"side",
+"table"
+],
+"polycount": 6408
+},
+"signal_flashlight": {
+"name": "Signal Flashlight",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"electronics"
+],
+"tags": [
+"handheld",
+"light",
+"torch",
+"signal device",
+"portable beacon",
+"emergency signal",
+"vintage"
+],
+"polycount": 9730
+},
+"single_root": {
+"name": "Single Root",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: verdant_trail"
+],
+"tags": [
+"roots",
+"tree",
+"forest",
+"natural",
+"nature",
+"leaf",
+"plant",
+"foliage",
+"bark",
+"forest floor",
+"environment",
+"woodland"
+],
+"polycount": 114424
+},
+"sledgehammer_01": {
+"name": "Sledgehammer 01",
+"categories": [
+"props",
+"tools",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"construction",
+"hammer",
+"nails",
+"heavy",
+"shed"
+],
+"polycount": 2596
+},
+"small_lpg_tank": {
+"name": "Small Lpg Tank",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"industrial"
+],
+"tags": [
+"worn",
+"metal",
+"red barrel",
+"scratched",
+"cylinder",
+"lpg",
+"fuel",
+"propane"
+],
+"polycount": 15042
+},
+"small_oil_can_01": {
+"name": "Small Oil Can 01",
+"categories": [
+"industrial",
+"tools",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"oil",
+"fuel",
+"can",
+"dropper",
+"mechanic",
+"tools",
+"repair"
+],
+"polycount": 16746
+},
+"small_plastic_torch": {
+"name": "Small Plastic Torch",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"props"
+],
+"tags": [
+"vintage",
+"old",
+"worn",
+"plastic",
+"flashlight"
+],
+"polycount": 13252
+},
+"small_wooden_table_01": {
+"name": "Small Wooden Table 01",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"vintage",
+"wood",
+"small",
+"table",
+"wooden"
+],
+"polycount": 3410
+},
+"sofa_02": {
+"name": "Sofa 02",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"wood",
+"furniture",
+"chair",
+"prop",
+"couch",
+"leather",
+"fabric"
+],
+"polycount": 2728
+},
+"sofa_03": {
+"name": "Sofa 03",
+"categories": [
+"furniture",
+"seating"
+],
+"tags": [
+"vintage",
+"chair",
+"couch",
+"seat",
+"fancy",
+"mansion",
+"manor",
+"victorian",
+"antique",
+"leather"
+],
+"polycount": 8004
+},
+"spinning_wheel_01": {
+"name": "Spinning Wheel 01",
+"categories": [
+"props",
+"tools"
+],
+"tags": [
+"vintage",
+"victorian",
+"loom",
+"fabric",
+"cloth",
+"yarn",
+"village",
+"wooden",
+"old"
+],
+"polycount": 52023
+},
+"spray_paint_bottles": {
+"name": "Spray Paint Bottles",
+"categories": [
+"props",
+"containers",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"cleaning",
+"garage",
+"workshop",
+"metal",
+"clutter",
+"spray",
+"can",
+"storage",
+"spray paint",
+"art",
+"graffiti"
+],
+"polycount": 5040
+},
+"spray_paint_bottles_02": {
+"name": "Spray Paint Bottles 02",
+"categories": [
+"industrial",
+"props",
+"tools",
+"collection: hidden_alley"
+],
+"tags": [
+"graffiti",
+"street art",
+"spray paint",
+"paint",
+"urban art"
+],
+"polycount": 6576
+},
+"standing_chalkboard_01": {
+"name": "Standing Chalkboard 01",
+"categories": [
+"decorative"
+],
+"tags": [
+"resturant",
+"sign",
+"signage",
+"chalk",
+"board",
+"coffee",
+"workshop",
+"cafe",
+"urban",
+"deli",
+"menu"
+],
+"polycount": 2372
+},
+"standing_picture_frame_01": {
+"name": "Standing Picture Frame 01",
+"categories": [
+"decorative"
+],
+"tags": [
+"modern",
+"minimalist",
+"clean",
+"frame",
+"photo",
+"simple",
+"art"
+],
+"polycount": 1634
+},
+"standing_picture_frame_02": {
+"name": "Standing Picture Frame 02",
+"categories": [
+"decorative"
+],
+"tags": [
+"wood",
+"painting",
+"old",
+"art",
+"frame",
+"photo"
+],
+"polycount": 2986
+},
+"stationery_supplies": {
+"name": "Stationery Supplies",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"office"
+],
+"tags": [
+"pen",
+"pencil",
+"eraser",
+"stationery",
+"art supplies",
+"writing",
+"office",
+"desk"
+],
+"polycount": 4412
+},
+"steel_frame_shelves_01": {
+"name": "Steel Frame Shelves 01",
+"categories": [
+"furniture",
+"shelves",
+"industrial",
+"collection: the_shed"
+],
+"tags": [
+"commercial",
+"modern",
+"shelf",
+"bookshelf",
+"metal",
+"wood"
+],
+"polycount": 4348
+},
+"steel_frame_shelves_02": {
+"name": "Steel Frame Shelves 02",
+"categories": [
+"furniture",
+"industrial",
+"shelves",
+"collection: the_shed"
+],
+"tags": [
+"commercial",
+"modern",
+"shelf",
+"bookshelf",
+"metal",
+"wood"
+],
+"polycount": 4348
+},
+"steel_frame_shelves_03": {
+"name": "Steel Frame Shelves 03",
+"categories": [
+"shelves",
+"furniture"
+],
+"tags": [
+"storage",
+"home decor",
+"contemporary",
+"minimalist",
+"display",
+"frame"
+],
+"polycount": 8396
+},
+"stick_grenade": {
+"name": "Stick Grenade",
+"categories": [
+"collection: project_lighthouse",
+"weapons"
+],
+"tags": [
+"hand grenade",
+"world war 2",
+"bomb",
+"explosive",
+"german",
+"wooden handle"
+],
+"polycount": 6250
+},
+"stone_01": {
+"name": "Stone 01",
+"categories": [
+"rocks",
+"nature",
+"collection: verdant_trail"
+],
+"tags": [
+"rock",
+"stone",
+"pebbles",
+"dirt",
+"terrain",
+"gravel",
+"quartz"
+],
+"polycount": 71916
+},
+"stone_fire_pit": {
+"name": "Stone Fire Pit",
+"categories": [
+"structures",
+"buildings",
+"furniture",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"garden",
+"fire",
+"bbq",
+"farm",
+"farmhouse",
+"landscaping",
+"patio",
+"backyard",
+"entertainment",
+"relaxation",
+"stone"
+],
+"polycount": 3887
+},
+"strawberry_chocolate_cake": {
+"name": "Strawberry Chocolate Cake",
+"categories": [
+"props",
+"food"
+],
+"tags": [
+"cooking",
+"culinary",
+"cake",
+"baked goods",
+"bakery",
+"treat"
+],
+"polycount": 27054
+},
+"street_lamp_01": {
+"name": "Street Lamp 01",
+"categories": [
+"lighting",
+"industrial",
+"collection: hidden_alley"
+],
+"tags": [
+"street",
+"road",
+"light",
+"lamppost",
+"outdoor",
+"pole",
+"sidewalk",
+"night",
+" urban",
+"city"
+],
+"polycount": 30610
+},
+"street_lamp_02": {
+"name": "Street Lamp 02",
+"categories": [
+"lighting",
+"industrial",
+"collection: hidden_alley"
+],
+"tags": [
+"street",
+"road",
+"light",
+"lamppost",
+"outdoor",
+"pole",
+"sidewalk",
+"night",
+"urban",
+"city"
+],
+"polycount": 20338
+},
+"street_rat": {
+"name": "Street Rat",
+"categories": [
+"nature",
+"creature",
+"collection: hidden_alley"
+],
+"tags": [
+"rat",
+"mouse",
+"animal",
+"vermin",
+"rodent",
+"alleyway",
+"pest",
+"feral"
+],
+"polycount": 14286
+},
+"sungka_board": {
+"name": "Sungka Board",
+"categories": [
+"decorative",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"game",
+"boardgame",
+"wooden",
+"traditional",
+"filipino",
+"hand made"
+],
+"polycount": 7304
+},
+"sungka_board_02": {
+"name": "Sungka Board 02",
+"categories": [
+"decorative",
+"props"
+],
+"tags": [
+"game",
+"boardgame",
+"wooden",
+"filipino",
+"traditional",
+"hand-carved",
+"handmade",
+"shell",
+"table top",
+"toy"
+],
+"polycount": 42558
+},
+"sweet_potato": {
+"name": "Sweet Potato",
+"categories": [
+"food",
+"nature"
+],
+"tags": [
+"potato",
+"root",
+"vegetable",
+"dirty",
+"raw",
+"organic",
+"oblong",
+"sweet potato",
+"roots",
+"tuberous"
+],
+"polycount": 2042
+},
+"tea_set_01": {
+"name": "Tea Set 01",
+"categories": [
+"props",
+"dishes"
+],
+"tags": [
+"antique",
+"tea",
+"cup",
+"english",
+"ornate",
+"vintage",
+"floral",
+"decorative",
+"ceramic",
+"food",
+"coffee",
+"victorian"
+],
+"polycount": 40296
+},
+"television_02": {
+"name": "Television 02",
+"categories": [
+"collection: project_lighthouse",
+"electronics"
+],
+"tags": [
+"old",
+"vintage",
+"crt",
+"cathode ray tube",
+"tv",
+"retro",
+"boxy",
+"screen"
+],
+"polycount": 2310
+},
+"throw_pillows_01": {
+"name": "Throw Pillows 01",
+"categories": [
+"decorative"
+],
+"tags": [
+"decorative",
+"pillow",
+"throw",
+"pattern",
+"african",
+"red",
+"triangle",
+"orange"
+],
+"polycount": 6362
+},
+"tire_pump": {
+"name": "Tire Pump",
+"categories": [
+"tools",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"shed",
+"garage",
+"wheel",
+"tire",
+"pump",
+"inflate",
+"matress"
+],
+"polycount": 6572
+},
+"tongue_groove_pliers": {
+"name": "Tongue & Groove Pliers",
+"categories": [
+"collection: project_lighthouse",
+"tools"
+],
+"tags": [
+"wrench",
+"adjustable wrench",
+"serrated jaws",
+"black grips",
+"rubber grips",
+"scratched"
+],
+"polycount": 2694
+},
+"tool_cart": {
+"name": "Tool Cart",
+"categories": [
+"collection: project_lighthouse",
+"industrial",
+"furniture",
+"table"
+],
+"tags": [
+"rusted",
+"metal",
+"cart",
+"drawer",
+"rolling",
+"workshop",
+"casters",
+"garage",
+"workbench"
+],
+"polycount": 29394
+},
+"trashbag": {
+"name": "Trashbag",
+"categories": [
+"collection: project_lighthouse",
+"props"
+],
+"tags": [
+"garbage bag",
+"refuse",
+"street waste",
+"trash",
+"street",
+"scrapyard",
+"junkyard",
+"garbage",
+"bin",
+"dumpster",
+"disposal",
+"litter"
+],
+"polycount": 4482
+},
+"treasure_chest": {
+"name": "Treasure Chest",
+"categories": [
+"props",
+"containers",
+"decorative",
+"collection: smugglers_cove"
+],
+"tags": [
+"old",
+"wooden",
+"chest",
+"treasure",
+"pirates",
+"gold",
+"crate",
+"maritime",
+"colonial",
+"worn",
+"antique",
+"wood"
+],
+"polycount": 103330
+},
+"tree_small_02": {
+"name": "Tree Small 02",
+"categories": [
+"nature",
+"plants",
+"trees",
+"collection: verdant_trail"
+],
+"tags": [
+"tree",
+"natural",
+"nature",
+"plant",
+"outdoor",
+"green",
+"botany",
+"leaf",
+"leaves",
+"forest",
+"jungle",
+"foliage"
+],
+"polycount": 4652585
+},
+"tree_stump_01": {
+"name": "Tree Stump 01",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"tree",
+"trunk",
+"stump",
+"dead tree",
+"bark",
+"forest",
+"natural",
+"nature",
+"woodland",
+"foliage",
+"environment",
+"forest floor"
+],
+"polycount": 41046
+},
+"tree_stump_02": {
+"name": "Tree Stump 02",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"trees",
+"collection: pine_forest"
+],
+"tags": [
+"woodland",
+"tree",
+"stump",
+"dead",
+"environment",
+"trunk",
+"bark",
+"forest",
+"natural",
+"forest floor",
+"dry",
+"dead tree"
+],
+"polycount": 62345
+},
+"trowel_01": {
+"name": "Trowel 01",
+"categories": [
+"props",
+"tools",
+"collection: the_shed"
+],
+"tags": [
+"outdoor",
+"plant",
+"garden",
+"gardening",
+"landscaping",
+"shed",
+"digging",
+"hand",
+"spade",
+"greenhouse",
+"farm"
+],
+"polycount": 5242
+},
+"utility_box_01": {
+"name": "Utility Box 01",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"utility",
+"box",
+"electrical",
+"power",
+"circuit",
+"breakers",
+"transformer",
+"distributionpanel",
+"junction box",
+"control panel",
+"utility box",
+"infrastructure"
+],
+"polycount": 4404
+},
+"utility_box_02": {
+"name": "Utility Box 02",
+"categories": [
+"structures",
+"industrial",
+"collection: hidden_alley"
+],
+"tags": [
+"utility",
+"box",
+"electrical",
+"power",
+"urban",
+"city",
+"road",
+"circuit",
+"breakers",
+"transformer",
+"distributionpanel",
+"junction box"
+],
+"polycount": 6268
+},
+"vintage_binocular": {
+"name": "Vintage Binoculars",
+"categories": [
+"collection: project_lighthouse",
+"instrument",
+"props"
+],
+"tags": [
+"antique",
+"leather",
+"optical",
+"vintage",
+"brass"
+],
+"polycount": 19362
+},
+"vintage_cabinet_01": {
+"name": "Vintage Cabinet 01",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"vintage",
+"farmhouse",
+"old",
+"antique",
+"fancy",
+"wooden",
+"varnished",
+"cupboard",
+"shelf",
+"cabinet"
+],
+"polycount": 61096
+},
+"vintage_crutches_01": {
+"name": "Vintage Crutches 01",
+"categories": [
+"props",
+"collection: the_shed"
+],
+"tags": [
+"vintage",
+"war",
+"old",
+"antique",
+"wood",
+"hospital",
+"medical"
+],
+"polycount": 10628
+},
+"vintage_day_bed": {
+"name": "Vintage Day Bed",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"bed",
+"seating"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"wooden",
+"couch",
+"bench",
+"sofa-bed",
+"matress",
+"chaise"
+],
+"polycount": 2715
+},
+"vintage_electric_kettle": {
+"name": "Vintage Electric Kettle",
+"categories": [
+"collection: project_lighthouse",
+"decorative",
+"appliances"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"electric",
+"gooseneck spout",
+"metal",
+"rusted",
+"dirty",
+"traditional"
+],
+"polycount": 14838
+},
+"vintage_flashlight": {
+"name": "Vintage Flashlight",
+"categories": [
+"collection: project_lighthouse",
+"lighting",
+"electronics",
+"props",
+"tools"
+],
+"tags": [
+"antique",
+"vintage",
+"old",
+"metal",
+"torch",
+"searchlight",
+"spotlight",
+"handheld",
+"retro"
+],
+"polycount": 10562
+},
+"vintage_grandfather_clock_01": {
+"name": "Vintage Grandfather Clock 01",
+"categories": [
+"decorative",
+"appliances",
+"rigged"
+],
+"tags": [
+"vintage",
+"antique",
+"fancy",
+"time",
+"clock",
+"old",
+"wooden",
+"ornate"
+],
+"polycount": 12604
+},
+"vintage_hand_drill": {
+"name": "Vintage Hand Drill",
+"categories": [
+"tools",
+"props",
+"rigged",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"wooden",
+"vintage",
+"workshop",
+"drill",
+"crank",
+"carpentry",
+"shed",
+"garage"
+],
+"polycount": 8338
+},
+"vintage_lighter": {
+"name": "Vintage Lighter",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"metal",
+"scratched",
+"brass",
+"vintage",
+"copper",
+"worn"
+],
+"polycount": 3366
+},
+"vintage_microscope": {
+"name": "Vintage Microscope",
+"categories": [
+"collection: project_lighthouse",
+"instrument",
+"industrial",
+"tools"
+],
+"tags": [
+"antique",
+"brass",
+"scientific",
+"optical",
+"lab equipment",
+"gold"
+],
+"polycount": 20631
+},
+"vintage_microwave": {
+"name": "Vintage Microwave",
+"categories": [
+"collection: project_lighthouse",
+"appliances",
+"electronics"
+],
+"tags": [
+"vintage",
+"retro",
+"wooden",
+"70s",
+"oven",
+"analog"
+],
+"polycount": 8120
+},
+"vintage_oil_lamp": {
+"name": "Vintage Oil Lamp",
+"categories": [
+"lighting",
+"decorative"
+],
+"tags": [
+"lamp",
+"oil",
+"antique",
+"victorian",
+"manor",
+"historic"
+],
+"polycount": 7208
+},
+"vintage_pocket_watch": {
+"name": "Vintage Pocket Watch",
+"categories": [
+"props"
+],
+"tags": [
+"vintage",
+"watch",
+"time",
+"gold",
+"antique",
+"pocket watch",
+"timepiece",
+"ornate",
+"watchface",
+"round",
+"minute hand",
+"old-fashioned"
+],
+"polycount": 4200
+},
+"vintage_radio_transceiver": {
+"name": "Vintage Radio Transceiver",
+"categories": [
+"appliances",
+"electronics",
+"collection: project_lighthouse"
+],
+"tags": [
+"military",
+"army",
+"communications",
+"frequency dial",
+"field radio",
+"radio",
+"ww2",
+"telegraph",
+"handset",
+"microphone"
+],
+"polycount": 42350
+},
+"vintage_spacecraft_instrument": {
+"name": "Vintage Spacecraft Instrument",
+"categories": [
+"collection: project_lighthouse",
+"instrument",
+"electronics",
+"industrial"
+],
+"tags": [
+"vintage",
+"analog",
+"retro",
+"weathered",
+"russian labels",
+"cyrillic",
+"classic",
+"rocket",
+"space"
+],
+"polycount": 13279
+},
+"vintage_stapler": {
+"name": "Vintage Stapler",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools",
+"office"
+],
+"tags": [
+"vintage",
+"stationery",
+"metal",
+"retro"
+],
+"polycount": 4370
+},
+"vintage_suitcase": {
+"name": "Vintage Suitcase",
+"categories": [
+"decorative",
+"props"
+],
+"tags": [
+"vintage",
+"old",
+"hand made",
+"stickers",
+"travel",
+"garbage",
+"suitcase",
+"trunk",
+"rustic",
+"luggage",
+"worn",
+"aged"
+],
+"polycount": 16474
+},
+"vintage_telephone_wall_clock": {
+"name": "Vintage Telephone Wall Clock",
+"categories": [
+"props",
+"decorative",
+"wall decoration",
+"collection: project_lighthouse"
+],
+"tags": [
+"old",
+"vintage",
+"antique",
+"rotary phone",
+"ornate",
+"red"
+],
+"polycount": 15864
+},
+"vintage_video_camera": {
+"name": "Vintage Video Camera",
+"categories": [
+"electronics",
+"appliances"
+],
+"tags": [
+"old",
+"vintage",
+"photography",
+"film",
+"cinematic",
+"video",
+"camera",
+"recording",
+"tape",
+"world war 2"
+],
+"polycount": 18682
+},
+"vintage_wooden_drawer_01": {
+"name": "Vintage Wooden Drawer 01",
+"categories": [
+"furniture",
+"shelves",
+"table"
+],
+"tags": [
+"vintage",
+"old",
+"filing",
+"drawer",
+"office",
+"wooden",
+"worn",
+"cabinet"
+],
+"polycount": 5184
+},
+"wall_clock": {
+"name": "Wall Clock",
+"categories": [
+"collection: project_lighthouse",
+"decorative",
+"appliances"
+],
+"tags": [
+"time",
+"timepiece",
+"watch",
+"watchface",
+"wall clock",
+"analog",
+"modern",
+"office decor",
+"home interior",
+"admin",
+"office",
+"90s"
+],
+"polycount": 3658
+},
+"water_manhole_cover": {
+"name": "Water Manhole Cover",
+"categories": [
+"industrial",
+"structures",
+"collection: hidden_alley"
+],
+"tags": [
+"infrastructure",
+"drainage",
+"utility",
+"manhole",
+"underground",
+"maintenance",
+"access cover",
+"sewer",
+"city",
+"drain",
+"road",
+"street"
+],
+"polycount": 6301
+},
+"watering_can_metal_01": {
+"name": "Watering Can Metal 01",
+"categories": [
+"containers",
+"tools",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"metal",
+"garage",
+"garden",
+"gardening",
+"landscaping",
+"outdoor",
+"shed",
+"irrigation",
+"farm",
+"farmhouse"
+],
+"polycount": 11837
+},
+"weed_plant_02": {
+"name": "Weed Plant 02",
+"categories": [
+"nature",
+"plants",
+"ground cover",
+"collection: the_shed"
+],
+"tags": [
+"nature",
+"natural",
+"bush",
+"shrub",
+"green",
+"plant",
+"outdoor",
+"leaf",
+"botany",
+"leaves",
+"forest",
+"jungle"
+],
+"polycount": 17062
+},
+"wheelchair_01": {
+"name": "Wheelchair 01",
+"categories": [
+"props"
+],
+"tags": [
+"infirmary",
+"hospital",
+"wheelchair",
+"medical",
+"clinic",
+"mobilityaid",
+"foldingwheelchair"
+],
+"polycount": 40252
+},
+"wicker_basket_01": {
+"name": "Wicker Basket 01",
+"categories": [
+"containers",
+"decorative",
+"collection: the_shed"
+],
+"tags": [
+"wood",
+"wicker",
+"twine",
+"basket",
+"picnic",
+"outdoor",
+"kitchen",
+"dining",
+"table",
+"shed",
+"farm"
+],
+"polycount": 22276
+},
+"wicker_basket_02": {
+"name": "Wicker Basket 02",
+"categories": [
+"containers",
+"decorative"
+],
+"tags": [
+"handcrafted",
+"home decor",
+"rattan",
+"basket",
+"handwoven",
+"woven",
+"rustic decor",
+"wicker",
+"twine"
+],
+"polycount": 17850
+},
+"wild_rooibos_bush": {
+"name": "Wild Rooibos Bush",
+"categories": [
+"nature",
+"plants",
+"collection: namaqualand"
+],
+"tags": [
+"karoo",
+"south africa",
+"desert",
+"dried",
+"dry",
+"shrub"
+],
+"polycount": 76521
+},
+"wine_barrel_01": {
+"name": "Wine Barrel 01",
+"categories": [
+"containers"
+],
+"tags": [
+"barrel",
+"wine",
+"celler",
+"old",
+"worn",
+"grape",
+"farmhouse",
+"farm"
+],
+"polycount": 10820
+},
+"wine_bottles_01": {
+"name": "Wine Bottles 01",
+"categories": [
+"props",
+"containers",
+"dishes"
+],
+"tags": [
+"wine",
+"drink",
+"bottle",
+"champagne",
+"grape",
+"farmhouse",
+"vineyard"
+],
+"polycount": 28848
+},
+"wooden_axe": {
+"name": "Wooden Axe",
+"categories": [
+"props"
+],
+"tags": [
+"tool",
+"axe",
+"weapon",
+"sharp",
+"lumberjack",
+"forestry",
+"forestry tools",
+"chopping",
+"gardening",
+"garden",
+"firewood",
+"camping"
+],
+"polycount": 3348
+},
+"wooden_axe_02": {
+"name": "Wooden Axe 02",
+"categories": [
+"props"
+],
+"tags": [
+"tool",
+"axe",
+"weapon",
+"hatchet",
+"forestry",
+"firewood",
+"camping",
+"hand tool",
+"lumber",
+"survival"
+],
+"polycount": 2218
+},
+"wooden_axe_03": {
+"name": "Wooden Axe 03",
+"categories": [
+"props",
+"tools"
+],
+"tags": [
+"forest",
+"gardening",
+"garden",
+"lumberjack",
+"woodwork",
+"firewood",
+"fireman",
+"saw",
+"cutting",
+"chopping"
+],
+"polycount": 3886
+},
+"wooden_barrels_01": {
+"name": "Wooden Barrels 01",
+"categories": [
+"containers",
+"props",
+"collection: smugglers_cove"
+],
+"tags": [
+"barrel",
+"celler",
+"old",
+"worn",
+"wood",
+"antique",
+"prop",
+"maritime",
+"colonial",
+"cove",
+"farmhouse",
+"farm"
+],
+"polycount": 33142
+},
+"wooden_bookshelf_worn": {
+"name": "Wooden Bookshelf Worn",
+"categories": [
+"furniture",
+"shelves",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"wooden",
+"wood",
+"worn",
+"garage",
+"shed",
+"rustic",
+"antique",
+"distressed",
+"aged",
+"weathered",
+"bookcase"
+],
+"polycount": 10106
+},
+"wooden_bowl_01": {
+"name": "Wooden Bowl 01",
+"categories": [
+"props",
+"decorative",
+"dishes"
+],
+"tags": [
+"bowl",
+"wooden",
+"carved",
+"fruit",
+"fruitbowl",
+"decoration"
+],
+"polycount": 14122
+},
+"wooden_bowl_02": {
+"name": "Wooden Bowl 02",
+"categories": [
+"props",
+"decorative",
+"dishes"
+],
+"tags": [
+"antique",
+"vintage",
+"old",
+"wooden",
+"ornate",
+"traditional",
+"fruitbowl",
+"rustic decor",
+"home decor"
+],
+"polycount": 4666
+},
+"wooden_broom": {
+"name": "Wooden Broom",
+"categories": [
+"collection: project_lighthouse",
+"props",
+"tools"
+],
+"tags": [
+"cleaning",
+"janitorial",
+"housekeeping",
+"wood",
+"worn",
+"old"
+],
+"polycount": 14258
+},
+"wooden_bucket_01": {
+"name": "Wooden Bucket 01",
+"categories": [
+"props",
+"containers",
+"collection: smugglers_cove"
+],
+"tags": [
+"wooden",
+"bucket",
+"old",
+"worn",
+"wood",
+"prop",
+"container"
+],
+"polycount": 5116
+},
+"wooden_bucket_02": {
+"name": "Wooden Bucket 02",
+"categories": [
+"props",
+"containers",
+"collection: smugglers_cove"
+],
+"tags": [
+"old",
+"wooden",
+"bucket",
+"vintage",
+"wood",
+"prop",
+"worn",
+"antique",
+"farmhouse",
+"colonial",
+"maritime",
+"container"
+],
+"polycount": 7252
+},
+"wooden_candlestick": {
+"name": "Wooden Candlestick",
+"categories": [
+"decorative",
+"lighting"
+],
+"tags": [
+"old",
+"antique",
+"vintage",
+"fancy",
+"candle",
+"historic",
+"victorian"
+],
+"polycount": 3328
+},
+"wooden_crate_01": {
+"name": "Wooden Crate 01",
+"categories": [
+"containers",
+"collection: smugglers_cove"
+],
+"tags": [
+"vintage",
+"wood",
+"old",
+"wooden",
+"fancy",
+"colonial",
+"chest",
+"box",
+"prop",
+"antique",
+"farmhouse",
+"crate"
+],
+"polycount": 6576
+},
+"wooden_crate_02": {
+"name": "Wooden Crate 02",
+"categories": [
+"containers",
+"props",
+"collection: smugglers_cove"
+],
+"tags": [
+"vintage",
+"wood",
+"old",
+"wooden",
+"worn",
+"colonial",
+"commercial",
+"maritime",
+"chest",
+"box",
+"container",
+"prop"
+],
+"polycount": 5176
+},
+"wooden_cutting_board": {
+"name": "Wooden Cutting Board",
+"categories": [
+"props",
+"food"
+],
+"tags": [
+"culinary",
+"cooking",
+"kitchen",
+"cutting",
+"chopping",
+"cheese",
+"cooking equipment",
+"wood"
+],
+"polycount": 3520
+},
+"wooden_display_shelves_01": {
+"name": "Wooden Display Shelves 01",
+"categories": [
+"furniture",
+"shelves"
+],
+"tags": [
+"modern",
+"wood",
+"pine",
+"square",
+"display",
+"shelf",
+"bookshelf"
+],
+"polycount": 3174
+},
+"wooden_hammer_01": {
+"name": "Wooden Hammer 01",
+"categories": [
+"industrial",
+"tools",
+"props",
+"collection: the_shed"
+],
+"tags": [
+"wooden",
+"worn",
+"used",
+"old",
+"dirty",
+"mallet",
+"nails",
+"woodwork",
+"workshop",
+"metal",
+"hammer",
+"hardware"
+],
+"polycount": 3617
+},
+"wooden_handle_saber": {
+"name": "Wooden Handle Saber",
+"categories": [
+"props",
+"collection: hidden_alley"
+],
+"tags": [
+"sword",
+"weapon",
+"pirates",
+"blade",
+"combat",
+"survival",
+"sharp"
+],
+"polycount": 4031
+},
+"wooden_ladder": {
+"name": "Wooden Ladder",
+"categories": [
+"collection: project_lighthouse",
+"tools",
+"industrial"
+],
+"tags": [
+"scaffolding",
+"steps",
+"construction",
+"workshop",
+"ladder",
+"step-ladder",
+"maintenance",
+"utility",
+"wooden"
+],
+"polycount": 8492
+},
+"wooden_ladder_02": {
+"name": "Wooden Ladder 02",
+"categories": [
+"collection: project_lighthouse",
+"tools"
+],
+"tags": [
+"wooden",
+"step-ladder",
+"vintage",
+"traditional",
+"folding",
+"garage",
+"freestanding"
+],
+"polycount": 6126
+},
+"wooden_lantern_01": {
+"name": "Wooden Lantern 01",
+"categories": [
+"props",
+"lighting",
+"collection: smugglers_cove"
+],
+"tags": [
+"lantern",
+"wooden",
+"wood",
+"old",
+"worn",
+"farmhouse",
+"maritime",
+"colonial",
+"cove",
+"prop",
+"vintage",
+"candle"
+],
+"polycount": 8321
+},
+"wooden_military_crate": {
+"name": "Wooden Military Crate",
+"categories": [
+"collection: project_lighthouse",
+"containers"
+],
+"tags": [
+"military",
+"crate",
+"box",
+"army",
+"chest",
+"ammunition crate",
+"wooden",
+"weathered",
+"worn"
+],
+"polycount": 22986
+},
+"wooden_picnic_table": {
+"name": "Wooden Picnic Table",
+"categories": [
+"furniture",
+"seating",
+"table"
+],
+"tags": [
+"vintage",
+"old",
+"worn",
+"park",
+"bench",
+"outdoor",
+"weathered",
+"countryside",
+"outdoor seating"
+],
+"polycount": 10210
+},
+"wooden_spoon": {
+"name": "Wooden Spoon",
+"categories": [
+"props",
+"dishes"
+],
+"tags": [
+"cutlery",
+"spoon",
+"kitchen",
+"cookware",
+"cooking",
+"serving spoon",
+"mixing spoon",
+"culinary"
+],
+"polycount": 6576
+},
+"wooden_stool_01": {
+"name": "Wooden Stool 01",
+"categories": [
+"seating",
+"furniture",
+"collection: the_shed"
+],
+"tags": [
+"old",
+"worn",
+"dirty",
+"workshop",
+"outdoor",
+"stool",
+"woodwork",
+"shop"
+],
+"polycount": 10946
+},
+"wooden_stool_02": {
+"name": "Wooden Stool 02",
+"categories": [
+"seating",
+"furniture"
+],
+"tags": [
+"old",
+"wooden",
+"vintage",
+"antique",
+"wood",
+"farmhouse",
+"carpentry",
+"handcrafted",
+"footstool"
+],
+"polycount": 11146
+},
+"wooden_table_02": {
+"name": "Wooden Table 02",
+"categories": [
+"furniture",
+"table"
+],
+"tags": [
+"wooden",
+"worn",
+"village",
+"rural",
+"natural",
+"simple"
+],
+"polycount": 196
+},
+"worn_metal_rack": {
+"name": "Worn Metal Rack",
+"categories": [
+"collection: project_lighthouse",
+"furniture",
+"shelves",
+"industrial"
+],
+"tags": [
+"shelves",
+"storage",
+"metal",
+"rusted",
+"old",
+"worn",
+"workshop",
+"garage",
+"shed"
+],
+"polycount": 6372
+},
+"yellow_onion": {
+"name": "Yellow Onion",
+"categories": [
+"props",
+"food"
+],
+"tags": [
+"culinary",
+"kitchen",
+"cooking",
+"vegetables",
+"organic",
+"produce",
+"nutrition",
+"ingredients"
+],
+"polycount": 5444
+}
+}
