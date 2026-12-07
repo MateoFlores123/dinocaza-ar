@@ -1,0 +1,153 @@
+{
+ "objaverse": {
+  "trex_a": {
+   "uid": "38007d947ae74dea83988cb0b08ee053",
+   "name": "Animated Tyrannosaurus Rex Dinosaur Running Loop",
+   "user": "LasquetiSpice",
+   "license": "by",
+   "faces": 11938
+  },
+  "trex_b": {
+   "uid": "512712b314404760a860389ebd0ce78a",
+   "name": "Tyrannosaurus Rex 2.0",
+   "user": "3dCoast",
+   "license": "by",
+   "faces": 25712
+  },
+  "ptera": {
+   "uid": "09f6b1ff7bfd4a2d8d9c0b9827f2a708",
+   "name": "Animated Flying Pteradactal Dinosaur Loop",
+   "user": "LasquetiSpice",
+   "license": "by",
+   "faces": 13494
+  },
+  "tricera_a": {
+   "uid": "ad266f58d2e04c5fb99ba5342c9a6f6d",
+   "name": "Triceratops",
+   "user": "erinaekasyaharani",
+   "license": "by",
+   "faces": 10372
+  },
+  "tricera_b": {
+   "uid": "d8b6a381f36c46f8b1d59ed6e0b57c65",
+   "name": "Triceratops occultatum",
+   "user": "miguelangelo2k",
+   "license": "by",
+   "faces": 6264
+  },
+  "tricera_c": {
+   "uid": "d5658e6fe77d40bda00d59bb840cd856",
+   "name": "Triceratops - dinosaur - low poly",
+   "user": "Weverton.Oliveira",
+   "license": "by",
+   "faces": 8844
+  },
+  "ankylo": {
+   "uid": "53d3dcc8395649d295b3591b9496ee0f",
+   "name": "Ankylosaurus",
+   "user": "rushanwasim",
+   "license": "by",
+   "faces": 15064
+  },
+  "spino_a": {
+   "uid": "2135501583704537907645bf723685e7",
+   "name": "Spinosaurus",
+   "user": "VapTor",
+   "license": "by",
+   "faces": 27995
+  },
+  "spino_b": {
+   "uid": "5093053b60e64befbb53f5d6fe1dfd79",
+   "name": "Animated Spinosaurus",
+   "user": "Yanez-Designs",
+   "license": "by",
+   "faces": 11230
+  },
+  "raptor_a": {
+   "uid": "0674f72db0e6486286c7fcde84bf5efe",
+   "name": "Velociraptor",
+   "user": "PusztaiAndras",
+   "license": "by",
+   "faces": 28284
+  },
+  "raptor_b": {
+   "uid": "71b76520ebff41e4b760746586e5ab58",
+   "name": "Velociraptor [VERY LOW POLY]",
+   "user": "VapTor",
+   "license": "by",
+   "faces": 11750
+  },
+  "quetzal": {
+   "uid": "b55517c209d74762b371bc6ce0d1e56f",
+   "name": "Quetzal Animation & Texture Test",
+   "user": "Christian-Gomez",
+   "license": "by",
+   "faces": 10708
+  },
+  "plesio_a": {
+   "uid": "773667575a264c7baa4ec404115a044b",
+   "name": "Pistosaur Animated",
+   "user": "ricksticky",
+   "license": "by",
+   "faces": 16664
+  },
+  "plesio_b": {
+   "uid": "870cd612bbd54ad0bf89a5e2e51ca254",
+   "name": "Cryptoclidus Model",
+   "user": "Zelkami",
+   "license": "by",
+   "faces": 8912
+  },
+  "stego": {
+   "uid": "bc144989fbc841d4bc988eb05608824c",
+   "name": "Stegosaurus Mandalus",
+   "user": "miguelangelo2k",
+   "license": "by",
+   "faces": 35364
+  },
+  "brachio": {
+   "uid": "751b32784e1a4ddd9c95aa88d7640ab7",
+   "name": "Brachiosaurus_AR card",
+   "user": "Zinaida.Kovrova",
+   "license": "by",
+   "faces": 20940
+  },
+  "dilopho": {
+   "uid": "f404941835f54a0a84815292b6e25116",
+   "name": "Dilophosauro 3d download",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "faces": 10858
+  }
+ },
+ "textures": [
+  "leafy_grass",
+  "forrest_ground_01",
+  "forest_leaves_04",
+  "coast_sand_01",
+  "dry_ground_01",
+  "rocky_trail",
+  "burned_ground_01",
+  "snow_02",
+  "cobblestone_floor_08",
+  "patterned_cobblestone_02",
+  "bark_brown_02",
+  "pine_bark",
+  "rock_06",
+  "dark_rock",
+  "sparse_grass"
+ ],
+ "models": {
+  "rock_07": 0.08,
+  "rock_09": 0.1,
+  "moon_rock_02": 0.35,
+  "fern_02": 0.6,
+  "shrub_03": 0.25,
+  "shrub_sorrel_01": 1,
+  "flower_empodium": 0.6,
+  "tree_stump_01": 0.12,
+  "dead_tree_trunk": 0.06,
+  "jacaranda_tree": 0.08,
+  "quiver_tree_02": 0.1
+ }
+}
