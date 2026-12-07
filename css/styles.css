@@ -865,9 +865,9 @@ h1 { font-size: 1.6rem; }
 @keyframes wipeClose { 0% { clip-path: circle(150% at 50% 55%); } 35%, 55% { clip-path: circle(0% at 50% 55%); } 100% { clip-path: circle(150% at 50% 55%); } }
 @keyframes wipeOpen { from { clip-path: circle(0% at 50% 55%); } to { clip-path: circle(150% at 50% 55%); } }
 /* wipe que cierra: el centro se pinta, no lo transparente */
-.wipe:not(.in) { clip-path: none; -webkit-mask: radial-gradient(circle at 50% 55%, transparent var(--r, 0%), #000 calc(var(--r, 0%) + 1%)); animation: wipeHole 1.3s cubic-bezier(.7, 0, .3, 1) forwards; }
-@property --r { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
-@keyframes wipeHole { 0% { --r: 100%; } 35%, 55% { --r: 0%; } 100% { --r: 100%; } }
+.wipe:not(.in) { clip-path: none; -webkit-mask: radial-gradient(circle at 50% 55%, transparent var(--wr, 0%), #000 calc(var(--wr, 0%) + 1%)); animation: wipeHole 1.3s cubic-bezier(.7, 0, .3, 1) forwards; }
+@property --wr { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@keyframes wipeHole { 0% { --wr: 100%; } 35%, 55% { --wr: 0%; } 100% { --wr: 100%; } }
 .spot-bang { position: absolute; transform: translate(-50%, -100%); font: 400 2.6rem var(--font-display); color: #ff5a4e; -webkit-text-stroke: 2px #fff; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); animation: bang 0.9s cubic-bezier(.2, 1.6, .4, 1) both; pointer-events: none; }
 @keyframes bang { 0% { transform: translate(-50%, -60%) scale(0.2); opacity: 0; } 30% { transform: translate(-50%, -110%) scale(1.25); opacity: 1; } 55%, 100% { transform: translate(-50%, -100%) scale(1); } }
 #screens:not([hidden]) { animation: sheetIn 0.34s cubic-bezier(.2, .9, .25, 1); }
