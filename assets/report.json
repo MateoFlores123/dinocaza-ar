@@ -1,0 +1,602 @@
+{
+ "objaverse": {
+  "trex_a": {
+   "kb": 9033,
+   "anims": [
+    [
+     "run",
+     9.27
+    ],
+    [
+     "bite",
+     10.97
+    ],
+    [
+     "roar",
+     9
+    ],
+    [
+     "attack_tail",
+     6
+    ],
+    [
+     "idle",
+     11.87
+    ]
+   ],
+   "tris": 11938,
+   "skins": 1,
+   "ext": [
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+   ],
+   "images": 5,
+   "orig_kb": 7965,
+   "name": "Animated Tyrannosaurus Rex Dinosaur Running Loop",
+   "user": "LasquetiSpice",
+   "license": "by",
+   "uid": "38007d947ae74dea83988cb0b08ee053"
+  },
+  "trex_b": {
+   "kb": 11562,
+   "anims": [
+    [
+     "RunRoar",
+     16.67
+    ]
+   ],
+   "tris": 25712,
+   "skins": 1,
+   "ext": [],
+   "images": 8,
+   "orig_kb": 10181,
+   "name": "Tyrannosaurus Rex 2.0",
+   "user": "3dCoast",
+   "license": "by",
+   "uid": "512712b314404760a860389ebd0ce78a"
+  },
+  "ptera": {
+   "kb": 6545,
+   "anims": [
+    [
+     "Animation",
+     10.69
+    ]
+   ],
+   "tris": 13494,
+   "skins": 1,
+   "ext": [],
+   "images": 3,
+   "orig_kb": 5480,
+   "name": "Animated Flying Pteradactal Dinosaur Loop",
+   "user": "LasquetiSpice",
+   "license": "by",
+   "uid": "09f6b1ff7bfd4a2d8d9c0b9827f2a708"
+  },
+  "tricera_a": {
+   "kb": 604,
+   "anims": [
+    [
+     "ArmatureAction",
+     3.33
+    ]
+   ],
+   "tris": 10372,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 1038,
+   "name": "Triceratops",
+   "user": "erinaekasyaharani",
+   "license": "by",
+   "uid": "ad266f58d2e04c5fb99ba5342c9a6f6d"
+  },
+  "tricera_b": {
+   "kb": 3701,
+   "anims": [
+    [
+     "Attack3",
+     4.3
+    ],
+    [
+     "Run",
+     2
+    ],
+    [
+     "Idle",
+     3.6
+    ],
+    [
+     "Walk",
+     4.3
+    ],
+    [
+     "Attack",
+     2.8
+    ],
+    [
+     "Attack4",
+     4
+    ],
+    [
+     "Attack2",
+     3.3
+    ],
+    [
+     "NoseDirt",
+     6.67
+    ],
+    [
+     "Fall",
+     5.0
+    ],
+    [
+     "TPOSE",
+     0
+    ]
+   ],
+   "tris": 6264,
+   "skins": 1,
+   "ext": [],
+   "images": 2,
+   "orig_kb": 3660,
+   "name": "Triceratops occultatum",
+   "user": "miguelangelo2k",
+   "license": "by",
+   "uid": "d8b6a381f36c46f8b1d59ed6e0b57c65"
+  },
+  "tricera_c": {
+   "kb": 2678,
+   "anims": [
+    [
+     "Armature|Idle",
+     1.21
+    ],
+    [
+     "Armature|Eat",
+     1.21
+    ],
+    [
+     "Armature|Idle_Left",
+     1.21
+    ],
+    [
+     "Armature|Idle_Right",
+     1.21
+    ],
+    [
+     "Armature|Lying.001",
+     1.21
+    ],
+    [
+     "Armature|LyingDown",
+     1.21
+    ],
+    [
+     "Armature|LyingUP",
+     1.21
+    ],
+    [
+     "Armature|Roar",
+     1.21
+    ],
+    [
+     "Armature|Walk",
+     1.21
+    ],
+    [
+     "Armature|WalkLookLeft",
+     1.21
+    ],
+    [
+     "Armature|WalkLookRight",
+     1.21
+    ],
+    [
+     "Armature|WalkRotateLeft",
+     1.21
+    ],
+    [
+     "Armature|WalkRotateRight",
+     1.21
+    ]
+   ],
+   "tris": 8844,
+   "skins": 1,
+   "ext": [],
+   "images": 2,
+   "orig_kb": 2900,
+   "name": "Triceratops - dinosaur - low poly",
+   "user": "Weverton.Oliveira",
+   "license": "by",
+   "uid": "d5658e6fe77d40bda00d59bb840cd856"
+  },
+  "ankylo": {
+   "kb": 2414,
+   "anims": [
+    [
+     "idle",
+     2.5
+    ],
+    [
+     "ankylosaurus_roar",
+     6.62
+    ],
+    [
+     "ankylosaurus_run",
+     1.25
+    ],
+    [
+     "ankylosaurus_tail",
+     2.33
+    ],
+    [
+     "ankylosaurus_walk",
+     1.67
+    ]
+   ],
+   "tris": 15064,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 2885,
+   "name": "Ankylosaurus",
+   "user": "rushanwasim",
+   "license": "by",
+   "uid": "53d3dcc8395649d295b3591b9496ee0f"
+  },
+  "spino_a": {
+   "kb": 1734,
+   "anims": [
+    [
+     "ArmatureAction",
+     4
+    ]
+   ],
+   "tris": 27995,
+   "skins": 1,
+   "ext": [],
+   "images": 2,
+   "orig_kb": 2067,
+   "name": "Spinosaurus",
+   "user": "VapTor",
+   "license": "by",
+   "uid": "2135501583704537907645bf723685e7"
+  },
+  "spino_b": {
+   "kb": 2955,
+   "anims": [
+    [
+     "Take 001",
+     3.33
+    ]
+   ],
+   "tris": 11230,
+   "skins": 0,
+   "ext": [],
+   "images": 6,
+   "orig_kb": 3565,
+   "name": "Animated Spinosaurus",
+   "user": "Yanez-Designs",
+   "license": "by",
+   "uid": "5093053b60e64befbb53f5d6fe1dfd79"
+  },
+  "raptor_a": {
+   "kb": 7477,
+   "anims": [
+    [
+     "Angry",
+     2.71
+    ]
+   ],
+   "tris": 28132,
+   "skins": 1,
+   "ext": [
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+   ],
+   "images": 6,
+   "orig_kb": 6655,
+   "name": "Velociraptor",
+   "user": "PusztaiAndras",
+   "license": "by",
+   "uid": "0674f72db0e6486286c7fcde84bf5efe"
+  },
+  "raptor_b": {
+   "kb": 2120,
+   "anims": [
+    [
+     "ArmatureAction.001",
+     8
+    ]
+   ],
+   "tris": 11736,
+   "skins": 1,
+   "ext": [],
+   "images": 2,
+   "orig_kb": 1960,
+   "name": "Velociraptor [VERY LOW POLY]",
+   "user": "VapTor",
+   "license": "by",
+   "uid": "71b76520ebff41e4b760746586e5ab58"
+  },
+  "quetzal": {
+   "kb": 3440,
+   "anims": [
+    [
+     "Take 001",
+     1
+    ]
+   ],
+   "tris": 10708,
+   "skins": 1,
+   "ext": [],
+   "images": 5,
+   "orig_kb": 3147,
+   "name": "Quetzal Animation & Texture Test",
+   "user": "Christian-Gomez",
+   "license": "by",
+   "uid": "b55517c209d74762b371bc6ce0d1e56f"
+  },
+  "plesio_a": {
+   "kb": 4950,
+   "anims": [
+    [
+     "SwimmingBiting",
+     2.08
+    ]
+   ],
+   "tris": 16664,
+   "skins": 1,
+   "ext": [],
+   "images": 6,
+   "orig_kb": 3652,
+   "name": "Pistosaur Animated",
+   "user": "ricksticky",
+   "license": "by",
+   "uid": "773667575a264c7baa4ec404115a044b"
+  },
+  "plesio_b": {
+   "kb": 407,
+   "anims": [
+    [
+     "Take 001",
+     1.5
+    ]
+   ],
+   "tris": 8912,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 615,
+   "name": "Cryptoclidus Model",
+   "user": "Zelkami",
+   "license": "by",
+   "uid": "870cd612bbd54ad0bf89a5e2e51ca254"
+  },
+  "stego": {
+   "kb": 14121,
+   "anims": [
+    [
+     "Take 001",
+     100
+    ]
+   ],
+   "tris": 12996,
+   "skins": 6,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 27944,
+   "name": "Stegosaurus Mandalus",
+   "user": "miguelangelo2k",
+   "license": "by",
+   "uid": "bc144989fbc841d4bc988eb05608824c"
+  },
+  "brachio": {
+   "kb": 6040,
+   "anims": [
+    [
+     "Bip001|Take 001|BaseLayer",
+     13.62
+    ]
+   ],
+   "tris": 20940,
+   "skins": 1,
+   "ext": [],
+   "images": 2,
+   "orig_kb": 7935,
+   "name": "Brachiosaurus_AR card",
+   "user": "Zinaida.Kovrova",
+   "license": "by",
+   "uid": "751b32784e1a4ddd9c95aa88d7640ab7"
+  },
+  "dilopho": {
+   "kb": 849,
+   "anims": [
+    [
+     "C4D Animation Take",
+     3
+    ]
+   ],
+   "tris": 10858,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 827,
+   "name": "Dilophosauro 3d download",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "uid": "f404941835f54a0a84815292b6e25116"
+  }
+ },
+ "models": {
+  "rock_07": {
+   "kb": 517,
+   "anims": [],
+   "tris": 1185,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "rock_09": {
+   "kb": 504,
+   "anims": [],
+   "tris": 1240,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "moon_rock_02": {
+   "kb": 362,
+   "anims": [],
+   "tris": 1156,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "fern_02": {
+   "kb": 375,
+   "anims": [],
+   "tris": 3733,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "shrub_03": {
+   "kb": 474,
+   "anims": [],
+   "tris": 2069,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "shrub_sorrel_01": {
+   "kb": 379,
+   "anims": [],
+   "tris": 3319,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "flower_empodium": {
+   "kb": 307,
+   "anims": [],
+   "tris": 1826,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "tree_stump_01": {
+   "kb": 1056,
+   "anims": [],
+   "tris": 4917,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "dead_tree_trunk": {
+   "kb": 849,
+   "anims": [],
+   "tris": 6106,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "jacaranda_tree": {
+   "kb": 31684,
+   "anims": [],
+   "tris": 438137,
+   "skins": 0,
+   "ext": [
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+   ],
+   "images": 9
+  },
+  "quiver_tree_02": {
+   "kb": 947,
+   "anims": [],
+   "tris": 8207,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  }
+ },
+ "textures": {
+  "leafy_grass": {
+   "diff": 1167,
+   "nor": 1431,
+   "rough": 499
+  },
+  "forrest_ground_01": {
+   "diff": 814,
+   "nor": 1395,
+   "rough": 251
+  },
+  "forest_leaves_04": {
+   "diff": 413,
+   "nor": 568,
+   "rough": 325
+  },
+  "coast_sand_01": {
+   "diff": 938,
+   "nor": 1119,
+   "rough": 374
+  },
+  "dry_ground_01": {
+   "diff": 590,
+   "nor": 237,
+   "rough": 328
+  },
+  "rocky_trail": {
+   "diff": 1050,
+   "nor": 1365,
+   "rough": 729
+  },
+  "burned_ground_01": {
+   "diff": 1008,
+   "nor": 358,
+   "rough": 311
+  },
+  "snow_02": {
+   "diff": 317,
+   "nor": 1056,
+   "rough": 142
+  },
+  "cobblestone_floor_08": {
+   "diff": 571,
+   "nor": 978,
+   "rough": 399
+  },
+  "patterned_cobblestone_02": {
+   "diff": 868,
+   "nor": 1132,
+   "rough": 243
+  },
+  "bark_brown_02": {
+   "diff": 644,
+   "nor": 991,
+   "rough": 330
+  },
+  "pine_bark": {
+   "diff": 818,
+   "nor": 1150,
+   "rough": 494
+  },
+  "rock_06": {
+   "diff": 892,
+   "nor": 686,
+   "rough": 211
+  },
+  "dark_rock": {
+   "diff": 520,
+   "nor": 983,
+   "rough": 571
+  },
+  "sparse_grass": {
+   "diff": 933,
+   "nor": 1406,
+   "rough": 452
+  }
+ }
+}
