@@ -1,0 +1,60 @@
+# Busca recursos 3D libres: catálogo de Poly Haven (CC0) y dinosaurios animados en Objaverse (licencias CC)
+name: Buscar recursos 3D
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/discover-assets.yml']
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Catálogo Poly Haven
+        run: |
+          mkdir -p assets-index
+          for t in textures hdris models; do
+            curl -fsSL -A "DinoCazaAR/1.0" "https://api.polyhaven.com/assets?t=$t" -o "/tmp/ph_$t.json"
+            python - "$t" <<'PY'
+          import json, sys
+          t = sys.argv[1]
+          d = json.load(open(f"/tmp/ph_{t}.json"))
+          out = {k: {"name": v.get("name"), "categories": v.get("categories"), "tags": v.get("tags", [])[:12], "polycount": v.get("polycount")} for k, v in d.items()}
+          json.dump(out, open(f"assets-index/polyhaven_{t}.json", "w"), ensure_ascii=False, indent=0)
+          print(t, len(out))
+          PY
+          done
+      - name: Dinosaurios en Objaverse
+        run: |
+          pip install -q objaverse
+          python - <<'PY'
+          import objaverse, json, re
+          ann = objaverse.load_annotations()
+          kw = re.compile(r"(dino|t-?rex|tyranno|tricera|raptor|stegosaur|pterano|pterodact|spinosaur|brachiosaur|ankylosaur|parasaurol|carnotaur|dilophosaur|apatosaur|diplodoc|allosaur|baryonyx|quetzal|plesiosaur|mosasaur|iguanodon|pachycephal)", re.I)
+          res = []
+          for uid, a in ann.items():
+              text = (a.get("name") or "") + " " + " ".join(t.get("name", "") for t in a.get("tags", []))
+              if not kw.search(text): continue
+              lic = a.get("license") or ""
+              if lic not in ("by", "cc0", "by-sa"): continue
+              th = sorted((a.get("thumbnails") or {}).get("images", []), key=lambda i: i.get("width", 0))
+              res.append({"uid": uid, "name": a.get("name"), "license": lic, "user": (a.get("user") or {}).get("username"),
+                          "anim": a.get("animationCount", 0), "faces": a.get("faceCount"), "likes": a.get("likeCount", 0), "views": a.get("viewCount", 0),
+                          "url": a.get("viewerUrl"), "thumb": th[len(th)//2]["url"] if th else None,
+                          "tags": [t.get("name") for t in a.get("tags", [])][:10]})
+          res.sort(key=lambda r: (r["anim"] > 0, r["likes"]), reverse=True)
+          json.dump(res[:600], open("assets-index/objaverse_dinos.json", "w"), ensure_ascii=False, indent=0)
+          print("total", len(res), "animated", sum(1 for r in res if r["anim"] > 0))
+          PY
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets-index
+          git diff --cached --quiet || git commit -m "Índice de recursos 3D libres"
+          git pull --rebase -q || true
+          git push
