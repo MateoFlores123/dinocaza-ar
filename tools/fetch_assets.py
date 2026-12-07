@@ -93,4 +93,19 @@ for m, ratio in REQ.get('models', {}).items():
         report['models'][m] = glb_info(f'assets/ph/{m}.glb'); print('model', m, report['models'][m])
     except Exception as e: print('model error', m, e)
 
+# Texturas (atlas de hojas/corteza) de modelos pesados: se usan con geometría propia
+os.makedirs('assets/atlas', exist_ok=True)
+report.setdefault('atlas', {})
+for m in REQ.get('model_textures', []):
+    if not FORCE and m in report['atlas']: continue
+    try:
+        f = ph_files(m); g = f['gltf']['1k']['gltf']; out = []
+        for rel, inc in g.get('include', {}).items():
+            if not rel.startswith('textures/'): continue
+            name = os.path.basename(rel)
+            dst = f'assets/atlas/{name}'
+            get(inc['url'], dst); out.append([name, os.path.getsize(dst) // 1024])
+        report['atlas'][m] = out; print('atlas', m, out)
+    except Exception as e: print('atlas error', m, e)
+
 json.dump(report, open('assets/report.json', 'w'), indent=1, ensure_ascii=False)

@@ -231,5 +231,13 @@
   "weed_plant_02": 0.35,
   "crystalline_iceplant": 0.3,
   "tree_stump_02": 0.1
- }
+ },
+ "model_textures": [
+  "fir_tree_01",
+  "island_tree_02",
+  "shrub_02",
+  "grass_medium_01",
+  "pine_sapling_small",
+  "tree_small_02"
+ ]
 }
