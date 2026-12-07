@@ -427,6 +427,663 @@
    "user": "lazaronogueira832",
    "license": "by",
    "uid": "f404941835f54a0a84815292b6e25116"
+  },
+  "velo_k": {
+   "kb": 6694,
+   "anims": [
+    [
+     "Object_9|Velociraptor 1+motions_loopAttack_Object_9",
+     1.12
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopCreeping_Object_9",
+     1.71
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopEating_Object_9",
+     1.96
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopFightIdle01_Object_9",
+     1.83
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopFightIdle_Object_9",
+     1.96
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopIdle_Object_9",
+     4.58
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopJumpAtackLegsHead_Object_9",
+     1
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopJumping_Object_9",
+     0.67
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopLookRound_Object_9",
+     4.58
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopRun_Object_9",
+     1.21
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopRunHeadAttack_Object_9",
+     1.21
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopRunLookRound_Object_9",
+     2.79
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopSrafeLeft_Object_9",
+     1
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopSrafeRight_Object_9",
+     1
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopWalk_Object_9",
+     1.17
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopWalkBack_Object_9",
+     1.17
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_loopWalkLookRound_Object_9",
+     2.42
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_RotateLeft_Object_9",
+     1.17
+    ],
+    [
+     "Object_9|Velociraptor 1+motions_RotateRight_Object_9",
+     1.17
+    ]
+   ],
+   "tris": 7380,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 7850,
+   "name": "Velociraptor With Fixed Colour",
+   "user": "dinomaster",
+   "license": "by",
+   "uid": "45a25c6886f84786a4959d419ecbd004"
+  },
+  "ptera_k": {
+   "kb": 4695,
+   "anims": [
+    [
+     "Object_9|AttackBeak01fromairfromFlying_RefId(0)_RefId(0)_Object_9",
+     1.29
+    ],
+    [
+     "Object_9|AttackBeakfromairfromNosedive_RefId(0)_RefId(0)_Object_9",
+     1.17
+    ],
+    [
+     "Object_9|AttackClaw01fromairfromFlying_RefId(0)_RefId(0)_Object_9",
+     1.5
+    ],
+    [
+     "Object_9|AttackClawfromairfromNosedive_RefId(0)_RefId(0)_Object_9",
+     1.17
+    ],
+    [
+     "Object_9|Death_RefId(0)_RefId(0)_Object_9",
+     0.75
+    ],
+    [
+     "Object_9|DeathWithTheFall01_RefId(0)_RefId(0)_Object_9",
+     0.62
+    ],
+    [
+     "Object_9|DeathWithTheFall_RefId(0)_RefId(0)_Object_9",
+     0.62
+    ],
+    [
+     "Object_9|loopAttackBeak_RefId(0)_RefId(0)_Object_9",
+     1.29
+    ],
+    [
+     "Object_9|loopCreeping_RefId(0)_RefId(0)_Object_9",
+     2.96
+    ],
+    [
+     "Object_9|loopEating_RefId(0)_RefId(0)_Object_9",
+     2.92
+    ],
+    [
+     "Object_9|loopFalling01_RefId(0)_RefId(0)_Object_9",
+     0.67
+    ],
+    [
+     "Object_9|loopFightIdle(onthefly)_RefId(0)_RefId(0)_Object_9",
+     0.88
+    ],
+    [
+     "Object_9|loopFightIdle_RefId(0)_RefId(0)_Object_9",
+     3.25
+    ],
+    [
+     "Object_9|loopFlying_RefId(0)_RefId(0)_Object_9",
+     1.21
+    ],
+    [
+     "Object_9|loopHit01Front(inair)_RefId(0)_RefId(0)_Object_9",
+     0.75
+    ],
+    [
+     "Object_9|loopHit01Left(inair)_RefId(0)_RefId(0)_Object_9",
+     0.75
+    ],
+    [
+     "Object_9|loopHit01Right(inair)_RefId(0)_RefId(0)_Object_9",
+     0.75
+    ],
+    [
+     "Object_9|loopHitBack_RefId(0)_RefId(0)_Object_9",
+     0.46
+    ],
+    [
+     "Object_9|loopHitDown(inair)_RefId(0)_RefId(0)_Object_9",
+     0.46
+    ],
+    [
+     "Object_9|loopHitFront_RefId(0)_RefId(0)_Object_9",
+     0.46
+    ],
+    [
+     "Object_9|loopHitUp(inair)_RefId(0)_RefId(0)_Object_9",
+     0.46
+    ],
+    [
+     "Object_9|loopIdle01_RefId(0)_RefId(0)_Object_9",
+     3.25
+    ],
+    [
+     "Object_9|loopIdle02_RefId(0)_RefId(0)_Object_9",
+     1.75
+    ],
+    [
+     "Object_9|loopJumpAttackBake_RefId(0)_RefId(0)_Object_9",
+     0.58
+    ],
+    [
+     "Object_9|loopNosedive_RefId(0)_RefId(0)_Object_9",
+     0.29
+    ],
+    [
+     "Object_9|loopSoaring_RefId(0)_RefId(0)_Object_9",
+     3.25
+    ],
+    [
+     "Object_9|loopStrafeLeft_RefId(0)_RefId(0)_Object_9",
+     0.62
+    ],
+    [
+     "Object_9|loopStrafeRight_RefId(0)_RefId(0)_Object_9",
+     0.67
+    ],
+    [
+     "Object_9|loopTakeOff_RefId(0)_RefId(0)_Object_9",
+     0.88
+    ],
+    [
+     "Object_9|loopWalk_RefId(0)_RefId(0)_Object_9",
+     1.25
+    ],
+    [
+     "Object_9|loopWalkBack_RefId(0)_RefId(0)_Object_9",
+     1.29
+    ],
+    [
+     "Object_9|RotateLeft90_RefId(0)_RefId(0)_Object_9",
+     1.75
+    ],
+    [
+     "Object_9|RotateRight90_RefId(0)_RefId(0)_Object_9",
+     1.75
+    ]
+   ],
+   "tris": 5227,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 5952,
+   "name": "Pteranodon (with Fixed Colour)",
+   "user": "dinomaster",
+   "license": "by",
+   "uid": "6349f561e70a4cd1aa7e76879f93a9fe"
+  },
+  "dimor_k": {
+   "kb": 5065,
+   "anims": [
+    [
+     "Object_8|Attack(beak)CaptureFromTheAir_Object_8",
+     0.88
+    ],
+    [
+     "Object_8|Attack(clawtail)CaptureFromTheAir_Object_8",
+     1.12
+    ],
+    [
+     "Object_8|BlendingForSoaring_Object_8",
+     0.29
+    ],
+    [
+     "Object_8|Death(Air)_Object_8",
+     0.54
+    ],
+    [
+     "Object_8|Death01_Object_8",
+     0.58
+    ],
+    [
+     "Object_8|loopAttackHead(beak)_Object_8",
+     1.29
+    ],
+    [
+     "Object_8|loopCreeping_Object_8",
+     3.67
+    ],
+    [
+     "Object_8|loopEating01_Object_8",
+     2.54
+    ],
+    [
+     "Object_8|loopEating_Object_8",
+     2.21
+    ],
+    [
+     "Object_8|loopFightIdle_Object_8",
+     1.92
+    ],
+    [
+     "Object_8|loopFlying_Object_8",
+     1.29
+    ],
+    [
+     "Object_8|loopHitBack(inair)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopHitBack(ontheground)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopHitDown(inair)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopHitFront(ontheground)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopHitLeft(inair)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopHitLeft(ontheground)_Object_8",
+     0.54
+    ],
+    [
+     "Object_8|loopHitRight(inair)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopHitRight(ontheground)_Object_8",
+     0.62
+    ],
+    [
+     "Object_8|loopIdle01_Object_8",
+     2.29
+    ],
+    [
+     "Object_8|loopIdle_Object_8",
+     3.25
+    ],
+    [
+     "Object_8|loopJumpAttack_Object_8",
+     1.29
+    ],
+    [
+     "Object_8|loopJumping_Object_8",
+     0.71
+    ],
+    [
+     "Object_8|loopNosedive_Object_8",
+     0.29
+    ],
+    [
+     "Object_8|loopRunning_Object_8",
+     0.79
+    ],
+    [
+     "Object_8|loopSoaring_Object_8",
+     3.29
+    ],
+    [
+     "Object_8|loopWalk01_Object_8",
+     1.29
+    ],
+    [
+     "Object_8|loopWalk_Object_8",
+     1.29
+    ],
+    [
+     "Object_8|loopWalkBack1_Object_8",
+     1.29
+    ],
+    [
+     "Object_8|StartNosedive_Object_8",
+     0.29
+    ]
+   ],
+   "tris": 4569,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 6218,
+   "name": "Pterodactyl (with Fixed Colour)",
+   "user": "dinomaster",
+   "license": "by",
+   "uid": "7beb8a109697489e884f6455b2e856be"
+  },
+  "trex_k": {
+   "kb": 9776,
+   "anims": [
+    [
+     "Object_7|EndRoarning_Object_7",
+     0.67
+    ],
+    [
+     "Object_7|loopAttackHead_Object_7",
+     1.71
+    ],
+    [
+     "Object_7|loopAttackJaw_Object_7",
+     1.5
+    ],
+    [
+     "Object_7|loopAttackjumpJaw_Object_7",
+     1.04
+    ],
+    [
+     "Object_7|loopAttackLefttLeg_Object_7",
+     1
+    ],
+    [
+     "Object_7|loopAttackRightLeg_Object_7",
+     1
+    ],
+    [
+     "Object_7|loopAttackTail_Object_7",
+     2.54
+    ],
+    [
+     "Object_7|loopCreeping_Object_7",
+     3.79
+    ],
+    [
+     "Object_7|loopCreepingBack_Object_7",
+     3.79
+    ],
+    [
+     "Object_7|loopEating_Object_7",
+     9.12
+    ],
+    [
+     "Object_7|loopFightIdle01_Object_7",
+     2.75
+    ],
+    [
+     "Object_7|loopFightIdle_Object_7",
+     3.33
+    ],
+    [
+     "Object_7|loopHitBack_Object_7",
+     0.67
+    ],
+    [
+     "Object_7|loopHitFront_Object_7",
+     0.67
+    ],
+    [
+     "Object_7|loopHitLeft_Object_7",
+     0.67
+    ],
+    [
+     "Object_7|loopIdle_Object_7",
+     4
+    ],
+    [
+     "Object_7|loopIdleSmellko_Object_7",
+     4
+    ],
+    [
+     "Object_7|loopJumping_Object_7",
+     1.04
+    ],
+    [
+     "Object_7|loopLookingDown_Object_7",
+     4
+    ],
+    [
+     "Object_7|loopLookingUp_Object_7",
+     3.33
+    ],
+    [
+     "Object_7|loopRoarning_Object_7",
+     2
+    ],
+    [
+     "Object_7|loopRuning_Object_7",
+     0.67
+    ],
+    [
+     "Object_7|loopRunningLookRound*_Object_7",
+     1.21
+    ],
+    [
+     "Object_7|loopRunTurnLeft_Object_7",
+     1.21
+    ],
+    [
+     "Object_7|loopRunTurnRight_Object_7",
+     1.21
+    ],
+    [
+     "Object_7|loopStrafeLeft_Object_7",
+     1.33
+    ],
+    [
+     "Object_7|loopStrafeRight_Object_7",
+     1.33
+    ],
+    [
+     "Object_7|loopTurnLeft_Object_7",
+     1.29
+    ],
+    [
+     "Object_7|loopTurnRight_Object_7",
+     1.29
+    ],
+    [
+     "Object_7|loopWalk_Object_7",
+     1.67
+    ],
+    [
+     "Object_7|loopWalkLookRound_Object_7",
+     3.33
+    ],
+    [
+     "Object_7|loopWalkLookRoundBack_Object_7",
+     3.33
+    ],
+    [
+     "Object_7|loopWalkTurnLeft_Object_7",
+     1.54
+    ],
+    [
+     "Object_7|loopWalkTurnRight_Object_7",
+     1.5
+    ],
+    [
+     "Object_7|loopWithdraw_Object_7",
+     2.33
+    ],
+    [
+     "Object_7|StratRoarning_Object_7",
+     0.67
+    ]
+   ],
+   "tris": 5967,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 12666,
+   "name": "Tyrannosaurus Rex With Fixed Colour",
+   "user": "dinomaster",
+   "license": "by",
+   "uid": "c924da45e35d437fa1e44bc110f5cb3a"
+  },
+  "para": {
+   "kb": 8751,
+   "anims": [
+    [
+     "C4D Animation Take",
+     3
+    ]
+   ],
+   "tris": 28035,
+   "skins": 1,
+   "ext": [
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+   ],
+   "images": 4,
+   "orig_kb": 7997,
+   "name": "Parasaurolofo ark",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "uid": "07e496bdb07246a6ae5c7264f81dfb37"
+  },
+  "spino_c": {
+   "kb": 874,
+   "anims": [
+    [
+     "C4D Animation Take",
+     0.08
+    ]
+   ],
+   "tris": 22383,
+   "skins": 1,
+   "ext": [],
+   "images": 0,
+   "orig_kb": 1133,
+   "name": "Spinosaurus Jurassic wolrd evolution",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "uid": "22beb04d26804602a6322df896460a98"
+  },
+  "spino_d": {
+   "kb": 3602,
+   "anims": [
+    [
+     "Armature|ArmatureAction",
+     6.83
+    ]
+   ],
+   "tris": 25988,
+   "skins": 1,
+   "ext": [],
+   "images": 3,
+   "orig_kb": 7343,
+   "name": "Spinosaurus_animation",
+   "user": "seirogan",
+   "license": "by",
+   "uid": "c11709dbf9e3472f9533343f1f342564"
+  },
+  "quetz": {
+   "kb": 1160,
+   "anims": [
+    [
+     "Take 01",
+     2.5
+    ]
+   ],
+   "tris": 25996,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 1605,
+   "name": "Quetzalcoatlus",
+   "user": "agusardwinata",
+   "license": "by",
+   "uid": "b18d073b06d545c78940964683e28959"
+  },
+  "stego_c": {
+   "kb": 7839,
+   "anims": [
+    [
+     "Take 001",
+     5.4
+    ]
+   ],
+   "tris": 21718,
+   "skins": 1,
+   "ext": [],
+   "images": 3,
+   "orig_kb": 6614,
+   "name": "dinosaur animation",
+   "user": "dinomaster",
+   "license": "by",
+   "uid": "2d26a63711414fe4b6d4b9f201d14bdc"
+  },
+  "stego_d": {
+   "kb": 14121,
+   "anims": [
+    [
+     "Take 001",
+     100
+    ]
+   ],
+   "tris": 12996,
+   "skins": 6,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 27944,
+   "name": "Stegosaurus Mandalus",
+   "user": "miguelangelo2k",
+   "license": "by",
+   "uid": "bc144989fbc841d4bc988eb05608824c"
+  },
+  "austro": {
+   "kb": 3071,
+   "anims": [
+    [
+     "C4D Animation Take",
+     3
+    ]
+   ],
+   "tris": 15130,
+   "skins": 1,
+   "ext": [],
+   "images": 1,
+   "orig_kb": 2512,
+   "name": "Austroraptor",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "uid": "a103ff6cdfbb47ebb56e7cb05632e1d4"
   }
  },
  "models": {
@@ -517,6 +1174,54 @@
    "kb": 947,
    "anims": [],
    "tris": 8207,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "rock_moss_set_01": {
+   "kb": 660,
+   "anims": [],
+   "tris": 7661,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "namaqualand_boulder_05": {
+   "kb": 894,
+   "anims": [],
+   "tris": 4478,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "shrub_04": {
+   "kb": 480,
+   "anims": [],
+   "tris": 4080,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "weed_plant_02": {
+   "kb": 583,
+   "anims": [],
+   "tris": 3880,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "crystalline_iceplant": {
+   "kb": 777,
+   "anims": [],
+   "tris": 3945,
+   "skins": 0,
+   "ext": [],
+   "images": 3
+  },
+  "tree_stump_02": {
+   "kb": 1079,
+   "anims": [],
+   "tris": 6225,
    "skins": 0,
    "ext": [],
    "images": 3
