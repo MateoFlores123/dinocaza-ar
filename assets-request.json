@@ -118,6 +118,83 @@
    "user": "lazaronogueira832",
    "license": "by",
    "faces": 10858
+  },
+  "velo_k": {
+   "uid": "45a25c6886f84786a4959d419ecbd004",
+   "name": "Velociraptor With Fixed Colour",
+   "user": "dinomaster",
+   "license": "by",
+   "faces": 7380
+  },
+  "ptera_k": {
+   "uid": "6349f561e70a4cd1aa7e76879f93a9fe",
+   "name": "Pteranodon (with Fixed Colour)",
+   "user": "dinomaster",
+   "license": "by",
+   "faces": 5227
+  },
+  "dimor_k": {
+   "uid": "7beb8a109697489e884f6455b2e856be",
+   "name": "Pterodactyl (with Fixed Colour)",
+   "user": "dinomaster",
+   "license": "by",
+   "faces": 4569
+  },
+  "trex_k": {
+   "uid": "c924da45e35d437fa1e44bc110f5cb3a",
+   "name": "Tyrannosaurus Rex With Fixed Colour",
+   "user": "dinomaster",
+   "license": "by",
+   "faces": 5967
+  },
+  "para": {
+   "uid": "07e496bdb07246a6ae5c7264f81dfb37",
+   "name": "Parasaurolofo ark",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "faces": 28035
+  },
+  "spino_c": {
+   "uid": "22beb04d26804602a6322df896460a98",
+   "name": "Spinosaurus Jurassic wolrd evolution",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "faces": 22384
+  },
+  "spino_d": {
+   "uid": "c11709dbf9e3472f9533343f1f342564",
+   "name": "Spinosaurus_animation",
+   "user": "seirogan",
+   "license": "by",
+   "faces": 97908
+  },
+  "quetz": {
+   "uid": "b18d073b06d545c78940964683e28959",
+   "name": "Quetzalcoatlus",
+   "user": "agusardwinata",
+   "license": "by",
+   "faces": 32974
+  },
+  "stego_c": {
+   "uid": "2d26a63711414fe4b6d4b9f201d14bdc",
+   "name": "dinosaur animation",
+   "user": "dinomaster",
+   "license": "by",
+   "faces": 21718
+  },
+  "stego_d": {
+   "uid": "bc144989fbc841d4bc988eb05608824c",
+   "name": "Stegosaurus Mandalus",
+   "user": "miguelangelo2k",
+   "license": "by",
+   "faces": 35364
+  },
+  "austro": {
+   "uid": "a103ff6cdfbb47ebb56e7cb05632e1d4",
+   "name": "Austroraptor",
+   "user": "lazaronogueira832",
+   "license": "by",
+   "faces": 15130
   }
  },
  "textures": [
@@ -147,7 +224,12 @@
   "flower_empodium": 0.6,
   "tree_stump_01": 0.12,
   "dead_tree_trunk": 0.06,
-  "jacaranda_tree": 0.08,
-  "quiver_tree_02": 0.1
+  "quiver_tree_02": 0.1,
+  "rock_moss_set_01": 0.12,
+  "namaqualand_boulder_05": 0.05,
+  "shrub_04": 0.15,
+  "weed_plant_02": 0.35,
+  "crystalline_iceplant": 0.3,
+  "tree_stump_02": 0.1
  }
 }

@@ -7,7 +7,8 @@ import json, os, subprocess, struct, urllib.request, shutil, sys
 REQ = json.load(open('assets-request.json'))
 os.makedirs('assets/tex', exist_ok=True); os.makedirs('assets/ph', exist_ok=True); os.makedirs('models/ov', exist_ok=True)
 UA = {'User-Agent': 'DinoCazaAR/1.0 (github actions)'}
-report = {'objaverse': {}, 'models': {}, 'textures': {}}
+report = json.load(open('assets/report.json')) if os.path.exists('assets/report.json') else {'objaverse': {}, 'models': {}, 'textures': {}}
+FORCE = os.environ.get('FORCE') == '1'
 
 def get(url, path):
     req = urllib.request.Request(url, headers=UA)
@@ -48,7 +49,8 @@ def optimize(src, dst, ratio=None, size=1024):
 try:
     import objaverse
     ov = REQ.get('objaverse', {})
-    paths = objaverse.load_objects(uids=[v['uid'] for v in ov.values()], download_processes=4)
+    ov = {k: v for k, v in ov.items() if FORCE or not os.path.exists(f'models/ov/{k}.glb')}
+    paths = objaverse.load_objects(uids=[v['uid'] for v in ov.values()], download_processes=4) if ov else {}
     for k, v in ov.items():
         p = paths.get(v['uid'])
         if not p: print('no', k); continue
@@ -66,6 +68,7 @@ def ph_files(i):
     return json.load(urllib.request.urlopen(req, timeout=60))
 
 for t in REQ.get('textures', []):
+    if not FORCE and os.path.exists(f'assets/tex/{t}_diff.jpg'): continue
     try:
         f = ph_files(t); out = {}
         for key, name in [('Diffuse', 'diff'), ('nor_gl', 'nor'), ('Rough', 'rough')]:
@@ -77,6 +80,7 @@ for t in REQ.get('textures', []):
     except Exception as e: print('tex error', t, e)
 
 for m, ratio in REQ.get('models', {}).items():
+    if not FORCE and os.path.exists(f'assets/ph/{m}.glb'): continue
     try:
         f = ph_files(m); g = f['gltf']['1k']['gltf']
         d = f'/tmp/ph_{m}'; os.makedirs(d, exist_ok=True)
