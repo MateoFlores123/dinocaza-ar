@@ -75,23 +75,24 @@
   function build() {
     built = true;
     var lite = !!S().settings.lite;
-    renderer = new T.WebGLRenderer({ antialias: !lite, powerPreference: 'high-performance' });
+    renderer = new T.WebGLRenderer({ antialias: !lite, powerPreference: 'high-performance' }); W.renderer = renderer;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.75));
     renderer.shadowMap.enabled = !lite;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.domElement.className = 'walk-canvas';
+    DC.Look.setup(renderer, 0.82);
     scene = new T.Scene();
     scene.background = new T.Color('#d6ebf8');
-    scene.fog = new T.Fog('#d6ebf8', 90, 420);
+    scene.fog = new T.Fog('#cfe3f2', 120, 560);
     cam = new T.PerspectiveCamera(60, 1, 0.1, 1400);
     mapCam = new T.PerspectiveCamera(40, 1, 1, 2000);
-    scene.add(new T.HemisphereLight('#eaf5ff', '#6f8f50', 0.78));
-    var sun = new T.DirectionalLight('#fff0d4', 1.0);
+    scene.add(new T.HemisphereLight('#eaf5ff', '#5f7f40', 0.18));
+    var sun = new T.DirectionalLight('#ffeccc', 2.9);
     sun.castShadow = true; sun.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048);
     var sc = sun.shadow.camera; sc.left = -45; sc.right = 45; sc.top = 45; sc.bottom = -45; sc.near = 1; sc.far = 160;
     sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
     scene.add(sun); scene.add(sun.target); W.sun = sun;
-    var fill = new T.DirectionalLight('#b9d4ff', 0.28); fill.position.set(-40, 30, -30); scene.add(fill);
+    var fill = new T.DirectionalLight('#b9d4ff', 0.22); fill.position.set(-40, 30, -30); scene.add(fill);
     world = DC.World.build(scene, { lite: lite });
     W.sunDir = world.sun;
     /* pedestales de las réplicas */
@@ -111,6 +112,10 @@
     guide.rotation.order = 'YXZ'; scene.add(guide);
     placeReplicaActors();
     bindInput();
+    scene.environment = DC.Look.skyEnvironment(renderer, { sun: world.sun });
+    DC.Look.linearize(scene); DC.Look.fog(scene);
+    /* texturas y modelos realistas (si están disponibles) */
+    DC.World.upgrade().then(function (ok) { if (ok) DC.Look.linearize(scene); });
     /* Brillo (bloom) para luces navideñas, lava y faroles */
     if (false && !lite && T.EffectComposer && T.UnrealBloomPass) { /* desactivado: el sol sobre la nieve se ve lavado */
       try {
@@ -120,13 +125,14 @@
       } catch (e) { composer = null; }
     }
   }
-  /* Réplicas: estatuas de piedra pulida sobre pedestal */
+  /* Réplicas: dinosaurios a escala real sobre pedestal (como en el parque) */
   function statue(a) {
     var stone = new T.Color('#b9ad99');
     a.root.traverse(function (m) {
       if (!m.isMesh || m.userData.outline) return;
       var list = Array.isArray(m.material) ? m.material : [m.material];
-      list.forEach(function (mt) { if (mt.color) mt.color.lerp(stone, 0.82); if (mt.map) mt.map = null; mt.roughness = 0.95; mt.metalness = 0.0; if (mt.emissive) mt.emissive.set('#000000'); mt.needsUpdate = true; });
+      /* modelos realistas: réplica pintada de fibra de vidrio (conserva la textura, acabado laqueado) */
+      list.forEach(function (mt) { if (a.isGLB && mt.map) { mt.color.multiplyScalar(0.95); mt.roughness = 0.55; } else { if (mt.color) mt.color.lerp(stone, 0.82); if (mt.map) mt.map = null; mt.roughness = 0.95; } mt.metalness = 0.0; if (mt.emissive) mt.emissive.set('#000000'); mt.needsUpdate = true; });
       m.castShadow = true;
     });
   }
@@ -139,7 +145,7 @@
       a.root.position.y = 1.0;
       a.root.rotation.y = Math.atan2(-o.r.x, -o.r.z);
       for (var i = 0; i < 6; i++) a.update(0.12);
-      statue(a);
+      statue(a); a.enableCulling();
       o.g.add(a.root); o.actor = a;
     });
   }
@@ -179,6 +185,7 @@
     actor.root.position.set(x, 0, z);
     actor.root.rotation.y = rnd() * 6.28;
     actor.root.traverse(function (m) { if (m.isMesh) m.castShadow = true; });
+    actor.enableCulling();
     scene.add(actor.root);
     var lk = DC.look(roll.variant), xm = roll.xmas || null;
     var mark = new T.Mesh(new T.RingGeometry(1.7, 2.05, 40), new T.MeshBasicMaterial({ color: xm ? '#d62839' : lk ? lk.chip : DC.RARITY[roll.sp.rarity].color, transparent: true, opacity: 0.8, side: T.DoubleSide, depthWrite: false }));
@@ -500,7 +507,7 @@
     if (mapS.pins) mapS.pins.remove();
     var host = $('#walk .walk-host'); if (host && renderer) host.appendChild(renderer.domElement);
     if (snow) snow.visible = true;
-    scene.fog.near = 90; scene.fog.far = 420;
+    scene.fog.near = 120; scene.fog.far = 560;
   };
   W.mapFocus = function (zid) { var q = DC.PARK.zones[zid]; if (!q) return; mapS.tcx = q.x; mapS.tcz = q.z + 10; mapS.tdist = 120; };
   function renderMap(dt) {
@@ -533,8 +540,9 @@
     raf = requestAnimationFrame(loop);
     var dt = Math.min(0.05, clock.getDelta());
     var t = clock.elapsedTime;
-    if (mapS.on) { DC.World.update(dt, t); avatar.position.set(av.x, 0, av.z); renderMap(dt); return; }
+    if (mapS.on) { W.linT = (W.linT || 0) - dt; if (W.linT <= 0) { W.linT = 0.4; DC.Look.linearize(scene); } DC.World.update(dt, t); avatar.position.set(av.x, 0, av.z); renderMap(dt); return; }
     if (!W.open || W.paused) return;
+    W.linT = (W.linT || 0) - dt; if (W.linT <= 0) { W.linT = 0.4; DC.Look.linearize(scene); }
     /* movimiento */
     var mx = 0, mz = 0, running = false;
     if (!gps.on) {

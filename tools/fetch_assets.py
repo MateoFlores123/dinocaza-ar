@@ -49,7 +49,7 @@ def optimize(src, dst, ratio=None, size=1024):
 try:
     import objaverse
     ov = REQ.get('objaverse', {})
-    ov = {k: v for k, v in ov.items() if FORCE or not os.path.exists(f'models/ov/{k}.glb')}
+    ov = {k: v for k, v in ov.items() if FORCE or (k not in report['objaverse'] and not os.path.exists(f'models/ov/{k}.glb'))}
     paths = objaverse.load_objects(uids=[v['uid'] for v in ov.values()], download_processes=4) if ov else {}
     for k, v in ov.items():
         p = paths.get(v['uid'])

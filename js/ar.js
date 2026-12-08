@@ -43,6 +43,7 @@
     r.setClearColor(0x000000, 0);
     r.shadowMap.enabled = !lite;
     r.shadowMap.type = T.PCFSoftShadowMap;
+    DC.Look.setup(r, 0.85);
     stage.insertBefore(r.domElement, stage.querySelector('#hud'));
     r.domElement.className = 'gl';
     R.renderer = r;
@@ -110,7 +111,7 @@
     var gm = R.grass.material;
     if (th.g) { gm.map = null; gm.color.set(th.g); } else { gm.map = R.grassMap; gm.color.set(th.tint || '#ffffff'); }
     gm.needsUpdate = true;
-    R.fogColor = th.fog; if (R.scene.fog) R.scene.fog.color.set(th.fog);
+    R.fogColor = th.fog; if (R.scene.fog) R.scene.fog.color.set(th.fog).convertSRGBToLinear();
     function m(c, o) { o = o || {}; return new T.MeshStandardMaterial({ color: c, roughness: o.r === undefined ? 0.85 : o.r, metalness: o.m || 0, flatShading: true, emissive: o.em || '#000000', emissiveIntensity: o.ei || 0, transparent: !!o.op, opacity: o.op || 1 }); }
     function put(mesh, a, d, y) { mesh.position.set(Math.cos(a) * d, y || 0, Math.sin(a) * d); mesh.castShadow = true; mesh.receiveShadow = true; themeG.add(mesh); return mesh; }
     var r = function () { return Math.random(); };
@@ -143,17 +144,55 @@
       var cl = ['#ff7aa8', '#ffd84d', '#ffffff', '#b18cff'];
       for (var fw = 0; fw < 120; fw++) { var fm = put(new T.Mesh(new T.IcosahedronGeometry(0.14, 0), m(cl[fw % 4])), r() * 6.28, 9 + r() * 20, 0.3); }
     }
+    if (photoG) themeG.visible = false;
+    R.photoBackdrop(zid);
+  };
+  /* ---------- Fondo fotográfico 360° por hábitat (Poly Haven, CC0) cuando no se usa la cámara ---------- */
+  var PHOTO = {
+    1: { hdri: 'wildflower_field' },
+    2: { hdri: 'forest_slope' },
+    3: { hdri: 'lakeside' },
+    4: { hdri: 'drakensberg_solitary_mountain' },
+    5: { hdri: 'klippad_sunrise_1' },
+    6: { hdri: 'dry_cracked_lake' },
+    7: { hdri: 'snowy_field' }
+  };
+  var photoG = null, photoTex = {};
+  R.photoBackdrop = function (zid) {
+    var P = PHOTO[zid] || PHOTO[1];
+    if (!DC.Assets || DC.Store.get().settings.lite) return;
+    DC.Assets.available().then(function (ok) {
+      if (!ok || R.photoZone === zid) return;
+      var url = 'assets/hdri/' + P.hdri + '.jpg';
+      url = (DC.ASSET_DATA && DC.ASSET_DATA[url]) || url;
+      var tex = photoTex[P.hdri] || (photoTex[P.hdri] = new T.TextureLoader().load(url, function () { show(); }, undefined, function () { photoTex[P.hdri] = null; }));
+      tex.encoding = T.sRGBEncoding; tex.userData = { lin: true };
+      if (tex.image && tex.image.complete) show();
+      function show() {
+        if (photoG) { R.scene.remove(photoG); }
+        photoG = new T.Group(); R.scene.add(photoG);
+        var sky = new T.Mesh(new T.SphereGeometry(220, 48, 24), new T.MeshBasicMaterial({ map: tex, side: T.BackSide, fog: false, depthWrite: false, toneMapped: false }));
+        sky.material.userData.lin = true; sky.renderOrder = -10; sky.scale.x = -1; sky.rotation.y = Math.PI;
+        photoG.add(sky); R.backdrop = sky;
+        /* el suelo es el de la foto: solo se agregan las sombras de contacto (como en la cámara AR) */
+        photoG.visible = R.mode !== 'ar';
+        env.visible = false; shadowPlane.visible = true;
+        if (themeG) themeG.visible = false;
+        R.photoZone = zid;
+      }
+    });
   };
   R.setMode = function (m) {
     R.mode = m;
     var ar = m === 'ar';
-    env.visible = !ar;
-    shadowPlane.visible = ar;
-    R.scene.fog = ar ? null : new T.Fog(R.fogColor || '#e9cfa4', 40, 330);
+    env.visible = !ar && !photoG;
+    if (photoG) photoG.visible = !ar;
+    shadowPlane.visible = ar || !!photoG;
+    R.scene.fog = ar ? null : new T.Fog(new T.Color(R.fogColor || '#e9cfa4').convertSRGBToLinear(), 40, 330); if (R.scene.fog) R.scene.fog.userData = { lin: true };
     R.video.hidden = !ar;
     R.stage.classList.toggle('is-ar', ar);
-    hemi.intensity = ar ? 0.95 : 0.62;
-    sun.intensity = ar ? 1.35 : 1.05;
+    hemi.intensity = ar ? 0.45 : 0.2;
+    sun.intensity = ar ? 2.6 : 2.5;
   };
 
   R.startCamera = function () {
@@ -283,7 +322,7 @@
   R.hitstop = function (sec) { R.stopT = Math.max(R.stopT, sec || 0.07); };
   R.slowmo = function (k, sec) { R.timeScale = k; clearTimeout(R._slowT); R._slowT = setTimeout(function () { R.timeScale = 1; }, (sec || 0.6) * 1000); };
   R.onFrame = function (cb) { R.frameCbs.push(cb); return function () { R.frameCbs = R.frameCbs.filter(function (x) { return x !== cb; }); }; };
-  R.add = function (actor) { R.actors.push(actor); R.scene.add(actor.root); };
+  R.add = function (actor) { R.actors.push(actor); R.scene.add(actor.root); DC.Look.linearize(actor.root); };
   R.remove = function (actor) { R.actors = R.actors.filter(function (a) { return a !== actor; }); actor.dispose(); };
   R.clearActors = function () { R.actors.slice().forEach(R.remove); };
 
@@ -293,7 +332,9 @@
     requestAnimationFrame(loop);
     var dt = Math.min(0.1, clock.getDelta());
     if (!R.active) return;
+    R.linT = (R.linT || 0) - dt; if (R.linT <= 0) { R.linT = 0.4; DC.Look.linearize(R.scene); if (!R.scene.environment) R.scene.environment = DC.Look.skyEnvironment(R.renderer, { top: '#6aa6e0', hor: '#f1e2c4', ground: '#8a7a5a' }); }
     animateSnowAR(dt);
+    if (R.backdrop) R.backdrop.position.copy(R.camera.position);
     /* hit-stop y cámara lenta: el tiempo del juego (gdt) se frena en los impactos */
     var gdt = dt * R.timeScale;
     if (R.stopT > 0) { R.stopT -= dt; gdt = dt * 0.05; }
@@ -514,7 +555,7 @@
      Retratos 3D para el álbum (renderer pequeño aparte)
      ===================================================================== */
   var pr = null, prScene = null, prCam = null, cache = {};
-  var PKEY = 'dinocaza_portrait_v7_';
+  var PKEY = 'dinocaza_portrait_v8_';
   DC.portrait = function (spId, variant) {
     variant = variant && variant !== 'normal' ? variant : '';
     var key = spId + (DC.GLB.get(spId) ? '_glb' : '') + (variant ? '_' + variant : '');
@@ -522,15 +563,17 @@
     try { var saved = localStorage.getItem(PKEY + key); if (saved) { cache[key] = saved; return saved; } } catch (e) {}
     if (!pr) {
       pr = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-      pr.setSize(200, 200); pr.setPixelRatio(1);
+      pr.setSize(200, 200); pr.setPixelRatio(1); DC.Look.setup(pr, 1.1);
       prScene = new T.Scene();
-      prScene.add(new T.HemisphereLight('#fff6e6', '#5b4a35', 1.0));
-      var dl = new T.DirectionalLight('#ffffff', 1.1); dl.position.set(2, 4, 3); prScene.add(dl);
+      prScene.add(new T.HemisphereLight('#fff6e6', '#5b4a35', 0.9));
+      prScene.environment = DC.Look.skyEnvironment(pr);
+      var dl = new T.DirectionalLight('#ffffff', 2.4); dl.position.set(2, 4, 3); prScene.add(dl);
       prCam = new T.PerspectiveCamera(30, 1, 0.05, 100);
     }
     var a = new DC.Models.Actor(DC.SP[spId], { variant: variant || 'normal' });
     a.root.rotation.y = 0.75;
     prScene.add(a.root);
+    DC.Look.linearize(a.root);
     for (var i = 0; i < 4; i++) a.update(0.02);
     a.root.updateMatrixWorld(true);
     var box = a.isGLB ? DC.Models.skinnedBox(a.root) : new T.Box3().setFromObject(a.root);

@@ -889,3 +889,8 @@ h1 { font-size: 1.6rem; }
 .mpin, .w-pill, .w-prof { transition: transform 0.2s; }
 .w-btn:active, .w-prof:active { transform: scale(0.92); }
 @media (prefers-reduced-motion: reduce) { .wipe, .spot-bang, #screens:not([hidden]), #view > *, .result-card, .result-hero, .result-card .reward-list li, .banner { animation: none !important; } }
+/* v9 créditos */
+.credits summary { cursor: pointer; list-style: none; }
+.credits summary::-webkit-details-marker { display: none; }
+.credit-list { margin: 8px 0 0; padding-left: 16px; font-size: 0.78rem; line-height: 1.45; color: var(--muted, #6b7280); }
+.credit-list li { margin: 2px 0; }

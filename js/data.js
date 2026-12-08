@@ -419,15 +419,49 @@ DC.MEDALS = [
    clips: nombre de la animación del archivo para cada acción del juego
    (si se omite, se reconoce por palabras como idle, walk, attack...).
    --------------------------------------------------------------------- */
-DC.MODEL_CREDIT = 'Modelos 3D animados: Quaternius · Animated Dinosaur Pack (CC0)';
+DC.MODEL_CREDIT = 'Dinosaurios 3D animados de artistas de Sketchfab (CC BY 4.0) · entorno Poly Haven (CC0)';
+/* Modelos 3D realistas (CC-BY, ver créditos en DC.MODEL_CREDITS). Optimizados con tools/optimize_models.mjs.
+   rotY: giro para que miren hacia +z · tint: matiz multiplicado al color · hide: mallas sobrantes */
 DC.MODEL_FILES = {
-  brachiosaurus:   { file: 'models/Apatosaurus.glb' },
-  trex:            { file: 'models/Trex.glb' },
-  triceratops:     { file: 'models/Triceratops.glb' },
-  velociraptor:    { file: 'models/Velociraptor.glb' },
-  stegosaurus:     { file: 'models/Stegosaurus.glb' },
-  parasaurolophus: { file: 'models/Parasaurolophus.glb' }
+  trex:            { file: 'models/hd/trex.glb' },
+  velociraptor:    { file: 'models/hd/velociraptor.glb' },
+  triceratops:     { file: 'models/hd/triceratops.glb', head: 'Bone032_Armature', hatUp: 1.1, hatBack: -0.4, hatScale: 2.3 },
+  stegosaurus:     { file: 'models/hd/stegosaurus.glb' },
+  parasaurolophus: { file: 'models/hd/parasaurolophus.glb', tint: '#e6d2b4' },
+  ankylosaurus:    { file: 'models/hd/ankylosaurus.glb', rotY: Math.PI },
+  brachiosaurus:   { file: 'models/hd/brachiosaurus.glb', rotY: Math.PI / 2 },
+  dilophosaurus:   { file: 'models/hd/dilophosaurus.glb' },
+  plesiosaurus:    { file: 'models/hd/plesiosaurus.glb' },
+  spinosaurus:     { file: 'models/hd/spinosaurus.glb', noNormal: true },
+  baryonyx:        { file: 'models/hd/baryonyx.glb', tint: '#c9d6b0' },
+  carnotaurus:     { file: 'models/hd/carnotaurus.glb', tint: '#e8a48a' },
+  pteranodon:      { file: 'models/hd/pteranodon.glb' },
+  dimorphodon:     { file: 'models/hd/dimorphodon.glb' },
+  quetzalcoatlus:  { file: 'models/hd/quetzalcoatlus.glb' }
 };
+/* Respaldo liviano (Quaternius, CC0) si el modelo realista no carga */
+DC.MODEL_FALLBACK = {
+  brachiosaurus: 'models/Apatosaurus.glb', trex: 'models/Trex.glb', triceratops: 'models/Triceratops.glb',
+  velociraptor: 'models/Velociraptor.glb', stegosaurus: 'models/Stegosaurus.glb', parasaurolophus: 'models/Parasaurolophus.glb'
+};
+/* Créditos obligatorios (Creative Commons Atribución) */
+DC.MODEL_CREDITS = [
+  ['Tyrannosaurus rex', 'Animated Tyrannosaurus Rex Dinosaur Running Loop', 'LasquetiSpice'],
+  ['Velociraptor', 'Velociraptor With Fixed Colour', 'dinomaster'],
+  ['Triceratops', 'Triceratops', 'erinaekasyaharani'],
+  ['Stegosaurus', 'dinosaur animation', 'dinomaster'],
+  ['Parasaurolophus', 'Parasaurolofo ark', 'lazaronogueira832'],
+  ['Ankylosaurus', 'Ankylosaurus', 'rushanwasim'],
+  ['Brachiosaurus', 'Brachiosaurus_AR card', 'Zinaida.Kovrova'],
+  ['Dilophosaurus', 'Dilophosauro 3d download', 'lazaronogueira832'],
+  ['Plesiosaurus', 'Pistosaur Animated', 'ricksticky'],
+  ['Spinosaurus', 'Spinosaurus_animation', 'seirogan'],
+  ['Baryonyx', 'Austroraptor', 'lazaronogueira832'],
+  ['Carnotaurus', 'Tyrannosaurus Rex With Fixed Colour', 'dinomaster'],
+  ['Pteranodon', 'Pteranodon (with Fixed Colour)', 'dinomaster'],
+  ['Dimorphodon', 'Pterodactyl (with Fixed Colour)', 'dinomaster'],
+  ['Quetzalcoatlus', 'Quetzalcoatlus', 'agusardwinata']
+];
 
 
 /* ---------------------------------------------------------------------

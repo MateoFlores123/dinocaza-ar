@@ -430,6 +430,9 @@
       '<button class="btn ghost small" data-act="dev-points">+500 Dino-puntos</button>' +
       '<button class="btn ghost small" data-act="panel">' + icon('chart') + 'Panel Dino Park</button>') +
       '<button class="btn danger small" data-act="reset">Borrar progreso</button></div>' +
+      '<details class="card credits"><summary class="eyebrow">Créditos 3D (licencias abiertas)</summary><ul class="credit-list">' +
+      (DC.MODEL_CREDITS || []).map(function (c) { return '<li><b>' + esc(c[0]) + '</b> · “' + esc(c[1]) + '” de ' + esc(c[2]) + ' (Sketchfab, CC BY 4.0, adaptado)</li>'; }).join('') +
+      '<li>Texturas, rocas, plantas y fondos 360°: Poly Haven (CC0)</li><li>Modelos de respaldo: Quaternius (CC0)</li></ul></details>' +
       '<p class="credit">' + esc(DC.MODEL_CREDIT || '') + '</p>' +
       '</div>', {
       onClose: function () { var n = $('#set-name'); }
@@ -438,14 +441,14 @@
   function defaultAvatar() { var C = DC.AVATAR_COLORS; return { hat: 'navidad', shirt: C.shirt[2], pants: C.pants[0], skin: C.skin[0], hair: C.hair[0] }; }
   function avatarPreview(host) {
     var T = THREE, w = host.clientWidth || 200, h = host.clientHeight || 230;
-    var r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setSize(w, h);
+    var r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setSize(w, h); DC.Look.setup(r, 1.1);
     host.appendChild(r.domElement);
-    var sc = new T.Scene(); sc.add(new T.HemisphereLight('#ffffff', '#8a9a7a', 1.0));
-    var dl = new T.DirectionalLight('#ffffff', 0.8); dl.position.set(2, 4, 3); sc.add(dl);
+    var sc = new T.Scene(); sc.add(new T.HemisphereLight('#ffffff', '#8a9a7a', 0.8)); sc.environment = DC.Look.skyEnvironment(r);
+    var dl = new T.DirectionalLight('#ffffff', 2.0); dl.position.set(2, 4, 3); sc.add(dl);
     var cam = new T.PerspectiveCamera(30, w / h, 0.1, 50); cam.position.set(0, 1.55, 5.3); cam.lookAt(0, 1.32, 0);
     var base = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 0.08, 32), new T.MeshStandardMaterial({ color: '#eef4f1' })); base.position.y = -0.04; sc.add(base);
     var av = null, alive = true, t0 = performance.now();
-    function set(a) { if (av) sc.remove(av); av = DC.Avatar.build(a, true); sc.add(av); }
+    function set(a) { if (av) sc.remove(av); av = DC.Avatar.build(a, true); sc.add(av); DC.Look.linearize(av); }
     var last = performance.now(); (function loop() { if (!alive) return; requestAnimationFrame(loop); var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; var t = (now - t0) / 1000; if (av) { av.rotation.y = Math.sin(t * 0.7) * 0.55; DC.Avatar.animate(av, 0, dt, t); } r.render(sc, cam); })();
     return { set: set, dispose: function () { alive = false; r.dispose(); } };
   }

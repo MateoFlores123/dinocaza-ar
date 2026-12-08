@@ -199,10 +199,8 @@
  },
  "textures": [
   "leafy_grass",
-  "forrest_ground_01",
   "forest_leaves_04",
   "coast_sand_01",
-  "dry_ground_01",
   "rocky_trail",
   "burned_ground_01",
   "snow_02",
@@ -211,8 +209,7 @@
   "bark_brown_02",
   "pine_bark",
   "rock_06",
-  "dark_rock",
-  "sparse_grass"
+  "dark_rock"
  ],
  "models": {
   "rock_07": 0.08,
@@ -221,7 +218,6 @@
   "fern_02": 0.6,
   "shrub_03": 0.25,
   "shrub_sorrel_01": 1,
-  "flower_empodium": 0.6,
   "tree_stump_01": 0.12,
   "dead_tree_trunk": 0.06,
   "quiver_tree_02": 0.1,

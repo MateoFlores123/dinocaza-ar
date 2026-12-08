@@ -66,12 +66,15 @@
     var im = new T.InstancedMesh(geo, mat, items.length);
     items.forEach(function (it, i) { im.setMatrixAt(i, mtx(it.x, it.y || 0, it.z, it.rx || 0, it.ry || 0, it.rz || 0, it.s || 1, it.sy, it.sz)); if (it.c && im.setColorAt) im.setColorAt(i, new T.Color(it.c)); });
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
-    im.castShadow = shadow !== false; im.receiveShadow = true;
-    scene.add(im); return im;
+    im.castShadow = shadow !== false; im.receiveShadow = true; im.frustumCulled = false;
+    scene.add(im);
+    var kind = geo === G.rock ? 'rock' : geo === G.dark ? 'dark' : geo === G.sandrock ? 'sandrock' : geo === G.fern ? 'fern' : geo === G.pine ? 'pine' : geo === G.round ? 'round' : geo === G.jungle ? 'jungle' : geo === G.grass ? 'grass' : geo === G.deadtree ? 'deadtree' : null;
+    if (kind) swaps.push({ im: im, kind: kind, items: items });
+    return im;
   }
 
   /* ---------------- Formas reutilizables ---------------- */
-  var G = {};
+  var skyM = null, G = {}, swaps = [], mesas = [], pathsM = [], volcanoM = null, terrainM = null;
   function shapes() {
     G.pine = merge([part(new T.CylinderGeometry(0.22, 0.32, 1.6, 6), '#6b4a32', mtx(0, 0.8, 0)),
       part(new T.ConeGeometry(1.9, 2.2, 7), '#2f7a3f', mtx(0, 2.3, 0)), part(new T.ConeGeometry(1.45, 1.9, 7), '#3a8a48', mtx(0, 3.4, 0)),
@@ -101,6 +104,13 @@
     G.deadtree = merge([part(new T.CylinderGeometry(0.15, 0.35, 3.5, 6), '#2b2220', mtx(0, 1.75, 0)), part(new T.CylinderGeometry(0.06, 0.12, 1.6, 5), '#2b2220', mtx(0.5, 2.9, 0, 0, 0, -0.8)), part(new T.CylinderGeometry(0.05, 0.1, 1.3, 5), '#2b2220', mtx(-0.45, 2.6, 0.1, 0, 0, 0.9))]);
     G.ice = merge([part(new T.OctahedronGeometry(0.7, 0), '#bfe9ff', mtx(0, 1.2, 0, 0, 0, 0, 0.6, 1.9, 0.6)), part(new T.OctahedronGeometry(0.5, 0), '#a8ddff', mtx(0.6, 0.8, 0.2, 0, 0, -0.4, 0.5, 1.5, 0.5)), part(new T.OctahedronGeometry(0.45, 0), '#d8f3ff', mtx(-0.5, 0.7, -0.2, 0.2, 0, 0.5, 0.5, 1.4, 0.5))]);
     G.post = merge([part(new T.BoxGeometry(0.22, 1.4, 0.22), '#8a6240', mtx(0, 0.7, 0)), part(new T.BoxGeometry(3.1, 0.14, 0.1), '#9b7048', mtx(1.5, 1.05, 0)), part(new T.BoxGeometry(3.1, 0.14, 0.1), '#9b7048', mtx(1.5, 0.55, 0))]);
+    /* flor liviana: pétalos en estrella + centro (≈ 20 triángulos) */
+    var pg = new T.CircleGeometry(0.12, 10), pp = pg.attributes.position;
+    for (var pi = 1; pi < pp.count; pi++) { var px = pp.getX(pi), py = pp.getY(pi), k2 = (pi % 2) ? 1 : 0.45; pp.setXYZ(pi, px * k2, py * k2, 0.02 * (1 - k2)); }
+    pg.rotateX(-Math.PI / 2);
+    var cg = new T.CircleGeometry(0.04, 6); cg.rotateX(-Math.PI / 2); cg.translate(0, 0.012, 0);
+    G.petals = merge([part(pg, '#ffffff'), part(cg, '#ffd23f')]);
+    G.stem = merge([part(new T.CylinderGeometry(0.008, 0.012, 0.36, 4), '#4f7a2e', mtx(0, 0.18, 0, 0.1, 0, 0.08)), part(new T.SphereGeometry(0.05, 5, 3), '#5f8f3a', mtx(0.04, 0.12, 0, 0, 0, 0.9, 1.2, 0.2, 0.6)), part(new T.SphereGeometry(0.05, 5, 3), '#5f8f3a', mtx(-0.04, 0.08, 0.02, 0, 0, -0.9, 1.2, 0.2, 0.6))]);
     G.dune = merge([part(new T.SphereGeometry(1, 14, 8, 0, 6.29, 0, 1.57), '#e6c487', mtx(0, 0, 0, 0, 0, 0, 1, 0.3, 1.6))]);
     G.snowmound = merge([part(new T.SphereGeometry(1, 14, 8, 0, 6.29, 0, 1.57), '#ffffff', mtx(0, 0, 0, 0, 0, 0, 1, 0.35, 1.3))]);
   }
@@ -157,7 +167,7 @@
         ' vec3 c = h > 0.0 ? mix(hor, top, smoothstep(0.0, 0.6, h)) : mix(hor, low, smoothstep(0.0, -0.2, h));' +
         ' float s = max(0.0, dot(vP, sun)); c += vec3(1.0,0.92,0.75) * pow(s, 220.0) * 1.2 + vec3(1.0,0.85,0.6) * pow(s, 8.0) * 0.18; gl_FragColor = vec4(c, 1.0); }'
     });
-    var s = new T.Mesh(new T.SphereGeometry(900, 32, 16), m); s.renderOrder = -1; scene.add(s);
+    var s = new T.Mesh(new T.SphereGeometry(900, 32, 16), m); s.renderOrder = -1; scene.add(s); skyM = s;
     var ct = soft();
     for (var i = 0; i < 16; i++) {
       var g = new T.Group(), a = rnd() * 6.28, d = rr(380, 620);
@@ -182,25 +192,34 @@
     var geo = new T.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI / 2);
     var pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
     var g1 = new T.Color('#8cc461'), g2 = new T.Color('#74b04f'), snowC = new T.Color('#f4f8fb'), tmp = new T.Color(), bc = {};
+    var sA = new Float32Array(pos.count * 4), sB = new Float32Array(pos.count * 2);
+    var LAYER = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 2, 7: 5 };
     Object.keys(BIOME).forEach(function (k) { bc[k] = new T.Color(BIOME[k]); });
     for (var i = 0; i < pos.count; i++) {
       var x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z), n = noise(x, z);
       var h = sstep(P.radius + 6, P.radius + 70, r) * (6 + (n + 1) * 10) + sstep(220, 360, r) * 40;
       pos.setY(i, h);
       tmp.copy(g1).lerp(g2, (n + 1) / 2);
+      var wl = [0, 0, 0, 0, 0, 0];
       Object.keys(P.zones).forEach(function (k) {
         var q = P.zones[k], d = Math.hypot(x - q.x, z - q.z);
         var w = 1 - sstep(q.r * 0.9, q.r * 1.55, d + n * 3);
-        if (w > 0) tmp.lerp(bc[k], w);
+        if (w > 0) { tmp.lerp(bc[k], w); if (+k !== 1) wl[LAYER[k]] = Math.max(wl[LAYER[k]], w); }
       });
-      if (n > 0.55 && r < P.radius) tmp.lerp(snowC, 0.45);           /* nieve navideña */
-      if (r > P.radius + 20) tmp.lerp(snowC, sstep(200, 300, r) * 0.8);
+      if (n > 0.55 && r < P.radius) { tmp.lerp(snowC, 0.45); wl[5] = Math.max(wl[5], (n - 0.55) * 1.6); }          /* nieve navideña */
+      if (r > P.radius + 20) { var sw = sstep(200, 300, r) * 0.8; tmp.lerp(snowC, sw); wl[5] = Math.max(wl[5], sw); wl[3] = Math.max(wl[3], sstep(P.radius + 10, P.radius + 60, r) * 0.6); }
+      var tot = wl[1] + wl[2] + wl[3] + wl[4] + wl[5];
+      if (tot > 1) { for (var q2 = 1; q2 < 6; q2++) wl[q2] /= tot; tot = 1; }
+      wl[0] = 1 - tot;
+      sA[i * 4] = wl[0]; sA[i * 4 + 1] = wl[1]; sA[i * 4 + 2] = wl[2]; sA[i * 4 + 3] = wl[3]; sB[i * 2] = wl[4]; sB[i * 2 + 1] = wl[5];
       col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
     }
     geo.setAttribute('color', new T.BufferAttribute(col, 3));
+    geo.setAttribute('splatA', new T.BufferAttribute(sA, 4));
+    geo.setAttribute('splatB', new T.BufferAttribute(sB, 2));
     geo.computeVertexNormals();
     var m = new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
-    m.receiveShadow = true; scene.add(m);
+    m.receiveShadow = true; scene.add(m); terrainM = m;
   }
 
   /* ---------------- Caminos ---------------- */
@@ -222,9 +241,11 @@
     var tex = canvasTex(256, 256, cobble('#bfae8a', '#ddd0b2', 'rgba(120,96,64,0.55)'), [1, 12]);
     var am = new T.MeshStandardMaterial({ map: tex, roughness: 0.95 });
     var ave = new T.Mesh(new T.PlaneGeometry(9, 104), am); ave.rotation.x = -Math.PI / 2; ave.position.set(0, 0.04, 64); ave.receiveShadow = true; scene.add(ave);
+    pathsM.push({ m: ave, rx: 1.2, ry: 104 / 7.5 });
     var rtex = canvasTex(256, 256, cobble('#bfae8a', '#ddd0b2'), [18, 18]);
     var ring = new T.Mesh(new T.RingGeometry(RING - 3.2, RING + 3.2, 160, 1), new T.MeshStandardMaterial({ map: rtex, roughness: 0.95 }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.035; ring.receiveShadow = true; scene.add(ring);
+    pathsM.push({ m: ring, rx: 12, ry: 12 });
     [RING - 3.2, RING + 3.2].forEach(function (rr0) { var e = new T.Mesh(new T.RingGeometry(rr0 - 0.25, rr0 + 0.25, 160, 1), std('#9c8a6a')); e.rotation.x = -Math.PI / 2; e.position.y = 0.045; scene.add(e); });
     Object.keys(DC.PARK.zones).forEach(function (k) {
       var q = DC.PARK.zones[k], L = Math.hypot(q.x, q.z), len = L - SPOKE_IN;
@@ -232,6 +253,7 @@
       var p = new T.Mesh(new T.PlaneGeometry(6, len), new T.MeshStandardMaterial({ map: t2, roughness: 0.95 }));
       p.rotation.x = -Math.PI / 2; p.rotation.z = Math.atan2(q.x, q.z) + Math.PI;
       var mid = (SPOKE_IN + L) / 2 / L; p.position.set(q.x * mid, 0.03, q.z * mid); p.receiveShadow = true; scene.add(p);
+      pathsM.push({ m: p, rx: 0.8, ry: len / 7.5 });
     });
     /* Plaza central con mosaico radial */
     var pt = canvasTex(512, 512, function (g, w) {
@@ -241,6 +263,7 @@
     });
     var plaza = new T.Mesh(new T.CircleGeometry(16, 64), new T.MeshStandardMaterial({ map: pt, roughness: 0.9 }));
     plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.05; plaza.receiveShadow = true; scene.add(plaza);
+    pathsM.push({ m: plaza, rx: 5, ry: 5, plaza: true });
     var curb = new T.Mesh(new T.TorusGeometry(16, 0.35, 6, 80), std('#bfae8c')); curb.rotation.x = Math.PI / 2; curb.position.y = 0.08; scene.add(curb);
   }
 
@@ -353,8 +376,9 @@
     var pts = ringPts(q, lite ? 500 : 1400, 0, q.r * 1.3, 0.6);
     inst(G.grass, vmat('grass', 0.18), pts.map(function (p) { p.s = rr(0.8, 1.5); return p; }), false);
     var fl = ringPts(q, lite ? 150 : 400, 0, q.r * 1.25, 0.6);
-    inst(new T.IcosahedronGeometry(0.16, 0), windy(new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.6, flatShading: true }), 0.0),
-      fl.map(function (p) { p.y = 0.38; p.c = ['#ff7aa8', '#ffd84d', '#ffffff', '#b18cff', '#ff8a4d'][Math.floor(rnd() * 5)]; return p; }), false);
+    fl = fl.map(function (p) { p.s = rr(0.8, 1.4); p.ry = rnd() * 6; p.c = ['#ff7aa8', '#ffd84d', '#ffffff', '#b18cff', '#ff8a4d'][Math.floor(rnd() * 5)]; return p; });
+    inst(G.stem, vmat('stem', 0.3, { flat: false }), fl, false);
+    inst(G.petals, vmat('petals', 0, { flat: false }), fl.map(function (p) { return { x: p.x, z: p.z, y: 0.36 * p.s, s: p.s, ry: p.ry, rx: 0.2, c: p.c }; }), false);
     inst(G.round, vmat('round', 0.02), ringPts(q, 7, q.r * 0.85, q.r * 1.35, 3).map(function (p) { p.s = rr(0.9, 1.3); return p; }));
     inst(G.rock, vmat('rock'), ringPts(q, 10, q.r * 0.4, q.r * 1.2, 2).map(function (p) { p.s = rr(0.5, 1.3); return p; }));
     var posts = [];
@@ -400,7 +424,7 @@
       if (!clearAt(x, z, 5)) continue;
       var g = grp(x, z, rnd() * 6), rad = rr(2.5, 4.5), h = 0;
       var layers = 3 + Math.floor(rnd() * 3);
-      for (var l = 0; l < layers; l++) { var lh = rr(1.4, 2.4); add(cyl(rad * (1 - l * 0.08), rad * (1.04 - l * 0.08), lh, strata[l % 4], 7, { flat: true }), 0, h + lh / 2, 0, g); h += lh; }
+      for (var l = 0; l < layers; l++) { var lh = rr(1.4, 2.4); var cm = add(cyl(rad * (1 - l * 0.08), rad * (1.04 - l * 0.08), lh, strata[l % 4], 7, { flat: true }), 0, h + lh / 2, 0, g); mesas.push(cm); h += lh; }
       add(cyl(rad * 0.78, rad * 0.82, 0.3, '#8fbf5c', 7, { flat: true }), 0, h + 0.15, 0, g);
     }
     inst(G.rock, vmat('rock'), ringPts(q, 16, q.r * 0.3, q.r * 1.2, 2).map(function (p) { p.s = rr(0.6, 1.8); return p; }));
@@ -416,7 +440,7 @@
   }
   function habGuarida(q) {
     var vx = q.x + q.r * 1.55, vz = q.z - 4, H = 26, R0 = q.r * 1.15, Rt = 6;
-    add(new T.Mesh(new T.CylinderGeometry(Rt, R0, H, 22, 5), std('#3d302c', { flat: true })), vx, H / 2, vz);
+    volcanoM = add(new T.Mesh(new T.CylinderGeometry(Rt, R0, H, 22, 5), std('#3d302c', { flat: true })), vx, H / 2, vz);
     var crater = new T.Mesh(new T.CircleGeometry(Rt - 0.4, 24), lavaMat()); crater.rotation.x = -Math.PI / 2; crater.position.set(vx, H - 0.1, vz); scene.add(crater);
     /* ríos de lava pegados a la ladera (cuñas de un cono apenas más grande) */
     for (var i = 0; i < 5; i++) {
@@ -658,5 +682,253 @@
     if (anim.ember && anim.ember.p) { var ep = anim.ember.p.geometry.attributes.position; for (var e = 0; e < ep.count; e++) { ep.array[e * 3 + 1] += dt * (2 + (e % 5)); if (ep.array[e * 3 + 1] > anim.ember.y0 + 14) { ep.array[e * 3 + 1] = anim.ember.y0; ep.array[e * 3] = anim.ember.x + (Math.random() - 0.5) * 8; ep.array[e * 3 + 2] = anim.ember.z + (Math.random() - 0.5) * 8; } } ep.needsUpdate = true; }
   };
   W.lakes = function () { return anim.lakes; };
+
+  /* ---------------- Mejora realista: texturas PBR y modelos de Poly Haven ---------------- */
+  function rep(name, kind, rx, ry) { return DC.Assets.texture(name, kind, rx, ry); }
+  function pbrRep(name, rx, ry, color) {
+    var m = new T.MeshStandardMaterial({ map: rep(name, 'diff', rx, ry), normalMap: rep(name, 'nor', rx, ry), roughnessMap: rep(name, 'rough', rx, ry), roughness: 1, metalness: 0 });
+    if (color) m.color.set(color).convertSRGBToLinear();
+    m.userData.lin = true; return m;
+  }
+  function splatMaterial() {
+    var A = DC.Assets;
+    var names = ['leafy_grass', 'forest_leaves_04', 'coast_sand_01', 'rocky_trail', 'burned_ground_01', 'snow_02'];
+    var tex = names.map(function (n) { var t = A.texture(n, 'diff'); return t; });
+    var nor = rep('leafy_grass', 'nor', 110, 110);
+    var m = new T.MeshStandardMaterial({ roughness: 0.96, metalness: 0, normalMap: nor, vertexColors: true });
+    m.normalScale.set(0.9, 0.9);
+    m.userData.lin = true;
+    m.onBeforeCompile = function (sh) {
+      ['tG', 'tF', 'tS', 'tR', 'tV', 'tW'].forEach(function (k, i) { sh.uniforms[k] = { value: tex[i] }; });
+      sh.vertexShader = 'attribute vec4 splatA; attribute vec2 splatB; varying vec4 vSA; varying vec2 vSB; varying vec2 vWXZ;\n' +
+        sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vSA = splatA; vSB = splatB; vWXZ = (modelMatrix * vec4(transformed, 1.0)).xz;');
+      sh.fragmentShader = 'uniform sampler2D tG; uniform sampler2D tF; uniform sampler2D tS; uniform sampler2D tR; uniform sampler2D tV; uniform sampler2D tW; varying vec4 vSA; varying vec2 vSB; varying vec2 vWXZ;\n' +
+        'vec3 smp(sampler2D t, vec2 a, vec2 b){ return texture2D(t, a).rgb * 0.62 + texture2D(t, b).rgb * 0.38; }\n' +
+        sh.fragmentShader.replace('#include <map_fragment>',
+          'vec2 u1 = vWXZ * 0.14; vec2 u2 = vWXZ * 0.041 + vec2(0.37, 0.11);\n' +
+          'vec3 col = smp(tG, u1, u2) * vSA.x + smp(tF, u1, u2) * vSA.y + smp(tS, u1, u2) * vSA.z + smp(tR, u1, u2) * vSA.w + smp(tV, u1, u2) * vSB.x + smp(tW, u1, u2) * vSB.y;\n' +
+          'col = pow(max(col, vec3(0.0)), vec3(2.2));\n' +
+          'float mac = texture2D(tG, vWXZ * 0.0071).g; col *= (0.82 + mac * 0.36) * 2.0; col = mix(vec3(dot(col, vec3(0.3, 0.55, 0.15))), col, 0.82);\n' +
+          'diffuseColor.rgb *= col;');
+    };
+    return m;
+  }
+  function normGeo(g, target) {
+    g.computeBoundingBox(); var b = g.boundingBox, sz = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3());
+    g.translate(-c.x, -b.min.y, -c.z);
+    var k = target / Math.max(sz.x, sz.z, sz.y * 0.7); g.scale(k, k, k); return g;
+  }
+  function swapSet(set, parts, target, tint, sink) {
+    if (!parts) return;
+    /* ¿piezas = variantes puestas lado a lado (paquetes de Poly Haven) o un solo modelo? */
+    var ub = new T.Box3(), maxW = 0;
+    parts.forEach(function (pt) { pt.geometry.computeBoundingBox(); ub.union(pt.geometry.boundingBox); var z = pt.geometry.boundingBox.getSize(new T.Vector3()); maxW = Math.max(maxW, z.x, z.z); });
+    var usz = ub.getSize(new T.Vector3()), variants = parts.length > 1 && Math.max(usz.x, usz.z) > maxW * 1.8;
+    var uc = ub.getCenter(new T.Vector3()), uk = target / Math.max(usz.x, usz.z, usz.y * 0.7, 1e-3);
+    parts.forEach(function (pt, pi) {
+      var items = variants ? set.items.filter(function (_, i) { return i % parts.length === pi; }) : set.items;
+      if (!items.length) return;
+      var g = pt.geometry.clone();
+      if (variants) normGeo(g, target); else { g.translate(-uc.x, -ub.min.y, -uc.z); g.scale(uk, uk, uk); }
+      var mat = pt.material.clone(); mat.userData.lin = true;
+      if (tint) { mat.color.set(tint).convertSRGBToLinear(); }
+      var im = new T.InstancedMesh(g, mat, items.length);
+      items.forEach(function (it, i) { im.setMatrixAt(i, mtx(it.x, it.y || 0, it.z, it.rx || 0, it.ry || 0, it.rz || 0, it.s || 1, it.sy, it.sz)); });
+      im.instanceMatrix.needsUpdate = true; im.castShadow = set.kind !== 'fern' && target > 1; im.receiveShadow = true; im.frustumCulled = false;
+      scene.add(im);
+    });
+    if (set.im) scene.remove(set.im);
+  }
+  /* ---------------- Vegetación realista: tarjetas con transparencia (atlas Poly Haven) ---------------- */
+  function cardsGeo(cards) {
+    /* cards: {c: centro, u: eje ancho, v: eje alto, n: normal, w, h, uv:[u0,v0,u1,v1]} → geometría única */
+    var P = [], N = [], UV = [], I = [], k = 0;
+    cards.forEach(function (cd) {
+      var u0 = cd.uv ? cd.uv[0] : 0, v0 = cd.uv ? cd.uv[1] : 0, u1 = cd.uv ? cd.uv[2] : 1, v1 = cd.uv ? cd.uv[3] : 1;
+      var base = cd.base || 0.5;
+      [[-0.5, -base, u0, v0], [0.5, -base, u1, v0], [0.5, 1 - base, u1, v1], [-0.5, 1 - base, u0, v1]].forEach(function (q) {
+        P.push(cd.c.x + cd.u.x * q[0] * cd.w + cd.v.x * q[1] * cd.h, cd.c.y + cd.u.y * q[0] * cd.w + cd.v.y * q[1] * cd.h, cd.c.z + cd.u.z * q[0] * cd.w + cd.v.z * q[1] * cd.h);
+        N.push(cd.n.x, cd.n.y, cd.n.z); UV.push(q[2], q[3]);
+      });
+      I.push(k, k + 1, k + 2, k, k + 2, k + 3); k += 4;
+    });
+    var g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(UV, 2));
+    g.setIndex(I); return g;
+  }
+  var V3 = function (x, y, z) { return new T.Vector3(x, y, z); };
+  function basis(n, roll) {
+    var up = Math.abs(n.y) > 0.95 ? V3(1, 0, 0) : V3(0, 1, 0);
+    var u = new T.Vector3().crossVectors(up, n).normalize(), v = new T.Vector3().crossVectors(n, u).normalize();
+    var cu = Math.cos(roll), su = Math.sin(roll);
+    return { u: u.clone().multiplyScalar(cu).addScaledVector(v, su), v: v.clone().multiplyScalar(cu).addScaledVector(u, -su) };
+  }
+  function trunkGeo(rt, rb, h, bends) {
+    var g = new T.CylinderGeometry(rt, rb, h, 9, 6, true); g.translate(0, h / 2, 0);
+    var p = g.attributes.position;
+    for (var i = 0; i < p.count; i++) { var y = p.getY(i) / h; p.setX(i, p.getX(i) + Math.sin(y * 2.4 + bends) * 0.12 * y); p.setZ(i, p.getZ(i) + Math.cos(y * 1.7 + bends) * 0.09 * y); }
+    var uv = g.attributes.uv; for (var j = 0; j < uv.count; j++) uv.setY(j, uv.getY(j) * h * 0.6);
+    g.computeVertexNormals(); return g;
+  }
+  function branchGeo(from, to, r0, r1) {
+    var d = new T.Vector3().subVectors(to, from), L = d.length();
+    var g = new T.CylinderGeometry(r1, r0, L, 6, 1, true); g.translate(0, L / 2, 0);
+    var q = new T.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.normalize());
+    g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(q)); g.translate(from.x, from.y, from.z); return g;
+  }
+  function mergeGeos(list) {
+    var P = [], N = [], UV = [], I = [], off = 0;
+    list.forEach(function (g) {
+      g = g.index ? g : g; var p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
+      for (var i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); UV.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); }
+      var idx = g.index ? g.index.array : null;
+      if (idx) for (var k = 0; k < idx.length; k++) I.push(idx[k] + off); else for (var m = 0; m < p.count; m++) I.push(m + off);
+      off += p.count;
+    });
+    var out = new T.BufferGeometry();
+    out.setAttribute('position', new T.Float32BufferAttribute(P, 3)); out.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); out.setAttribute('uv', new T.Float32BufferAttribute(UV, 2)); out.setIndex(I);
+    return out;
+  }
+  /* Árbol frondoso: tronco + ramas + ~34 racimos de hojas en un elipsoide (altura total ≈ h) */
+  function broadleaf(h, seedN, wide) {
+    var s0 = seed; seed = seedN;
+    var th = h * 0.55, crownC = V3(0, h * 0.66, 0), R = V3(h * 0.3 * wide, h * 0.24, h * 0.3 * wide);
+    var wood = [trunkGeo(h * 0.025, h * 0.05, th + h * 0.1, rnd() * 6)];
+    for (var b = 0; b < 5; b++) {
+      var a = b / 5 * 6.28 + rnd(), from = V3(0, th * rr(0.7, 1.0), 0), to = V3(Math.cos(a) * R.x * 0.7, crownC.y + rr(-0.2, 0.5) * R.y, Math.sin(a) * R.z * 0.7);
+      wood.push(branchGeo(from, to, h * 0.018, h * 0.006));
+    }
+    var cards = [];
+    for (var i = 0; i < 34; i++) {
+      var dir = V3(rnd() * 2 - 1, rnd() * 1.6 - 0.5, rnd() * 2 - 1).normalize();
+      var c = V3(crownC.x + dir.x * R.x * rr(0.55, 1), crownC.y + dir.y * R.y * rr(0.55, 1), crownC.z + dir.z * R.z * rr(0.55, 1));
+      var n = new T.Vector3().subVectors(c, crownC).normalize(), bs = basis(n, rnd() * 6.28);
+      var sz = h * rr(0.28, 0.38);
+      cards.push({ c: c, u: bs.u, v: bs.v, n: n.clone().lerp(V3(0, 1, 0), 0.25).normalize(), w: sz, h: sz });
+    }
+    seed = s0;
+    return { wood: mergeGeos(wood), leaves: cardsGeo(cards) };
+  }
+  /* Abeto: tronco + pisos de ramas inclinadas (altura total ≈ h) */
+  function conifer(h, seedN) {
+    var s0 = seed; seed = seedN;
+    var wood = [trunkGeo(h * 0.015, h * 0.045, h * 0.9, rnd() * 6)], cards = [];
+    var tiers = 13;
+    for (var t = 0; t < tiers; t++) {
+      var y = h * (0.12 + t / tiers * 0.8), k = 1 - t / tiers, len = h * (0.1 + 0.34 * k), n0 = 6 + Math.round(k * 4);
+      for (var i = 0; i < n0; i++) {
+        var a = i / n0 * 6.28 + t * 0.9 + rnd() * 0.4, out = V3(Math.cos(a), -0.42 - rnd() * 0.2, Math.sin(a)).normalize();
+        var roll = rr(-0.9, 0.9), side = V3(-Math.sin(a), 0, Math.cos(a)).applyAxisAngle(out, roll);
+        var nrm = new T.Vector3().crossVectors(side, out).normalize(); if (nrm.y < 0) nrm.negate();
+        cards.push({ c: V3(0, y, 0), u: side, v: out, n: nrm.lerp(V3(Math.cos(a), 0.4, Math.sin(a)), 0.35).normalize(), w: len * 0.95, h: len, base: 0 });
+      }
+    }
+    for (var j = 0; j < 3; j++) { var a2 = j / 3 * 3.14; cards.push({ c: V3(0, h * 0.86, 0), u: V3(Math.cos(a2), 0, Math.sin(a2)), v: V3(0, 1, 0), n: V3(Math.cos(a2 + 1.57), 0.5, Math.sin(a2 + 1.57)).normalize(), w: h * 0.12, h: h * 0.18, base: 0 }); }
+    seed = s0;
+    return { wood: mergeGeos(wood), leaves: cardsGeo(cards) };
+  }
+  /* Mata de pasto: 3 tarjetas cruzadas, una de las 4 matas del atlas */
+  function grassClump(idx) {
+    var cards = [], u0 = idx / 4 + 0.004, u1 = (idx + 1) / 4 - 0.004;
+    for (var i = 0; i < 3; i++) { var a = i / 3 * 3.14; cards.push({ c: V3(0, 0, 0), u: V3(Math.cos(a), 0, Math.sin(a)), v: V3(0, 1, 0), n: V3(0, 1, 0), w: 1.1, h: 0.55, base: 0, uv: [u0, 0, u1, 1] }); }
+    return cardsGeo(cards);
+  }
+  function foliageMat(tex, color, wind, opts) {
+    opts = opts || {};
+    var m = new T.MeshStandardMaterial({ map: tex, alphaTest: opts.alphaTest || 0.45, side: T.DoubleSide, roughness: 0.92, metalness: 0, color: color || '#ffffff' });
+    m.color.convertSRGBToLinear(); m.userData.lin = true;
+    if (wind) windy(m, wind);
+    /* a distancia el mipmap diluye la transparencia: se refuerza para que el follaje no desaparezca */
+    var prev = m.onBeforeCompile, boost = (opts.boost || 1.7).toFixed(2);
+    m.onBeforeCompile = function (sh) { if (prev) prev(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', 'diffuseColor.a = min(1.0, diffuseColor.a * ' + boost + ');\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifndef FLAT_SHADED\n normal = normalize(vNormal);\n#endif'); };
+    return m;
+  }
+  function instAs(set, geo, mat, shadow) {
+    var im = new T.InstancedMesh(geo, mat, set.items.length);
+    set.items.forEach(function (it, i) { im.setMatrixAt(i, mtx(it.x, it.y || 0, it.z, it.rx || 0, it.ry || 0, it.rz || 0, it.s || 1, it.sy, it.sz)); });
+    im.instanceMatrix.needsUpdate = true; im.castShadow = !!shadow; im.receiveShadow = true; im.frustumCulled = false;
+    scene.add(im); return im;
+  }
+  function atlas(name) {
+    var t = new T.TextureLoader().load((DC.ASSET_DATA && DC.ASSET_DATA['assets/atlas/' + name + '.png']) || 'assets/atlas/' + name + '.png');
+    t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+  }
+  function realFoliage() {
+    var A = DC.Assets, leavesT = atlas('leaves'), firT = atlas('fir'), grassT = atlas('grass');
+    var bark = pbrRep('bark_brown_02', 1, 1), pineBark = pbrRep('pine_bark', 1, 1);
+    var leafM = foliageMat(leavesT, '#b8d49a', 0.012), firM = foliageMat(firT, '#c9dcc0', 0.006), grassM = foliageMat(grassT, '#d6ecb0', 0.35, { alphaTest: 0.4, boost: 2.6 });
+    grassM.color.multiplyScalar(1.9); leafM.color.multiplyScalar(1.15);
+    var BL = [broadleaf(4.6, 11, 1), broadleaf(4.6, 23, 1.15)], JG = [broadleaf(7, 37, 1.25)], FR = [conifer(5.4, 41), conifer(5.4, 53)];
+    var GR = [0, 1, 2, 3].map(grassClump);
+    function split(set, n) { var out = []; for (var i = 0; i < n; i++) out.push({ items: set.items.filter(function (_, k) { return k % n === i; }) }); return out; }
+    swaps.forEach(function (set) {
+      if (set.kind === 'round' || set.kind === 'jungle' || set.kind === 'pine') {
+        var lib = set.kind === 'round' ? BL : set.kind === 'jungle' ? JG : FR;
+        split(set, lib.length).forEach(function (sub, i) {
+          if (!sub.items.length) return;
+          instAs(sub, lib[i].wood, set.kind === 'pine' ? pineBark : bark, true);
+          instAs(sub, lib[i].leaves, set.kind === 'pine' ? firM : leafM, true);
+        });
+        scene.remove(set.im);
+      } else if (set.kind === 'grass') {
+        split(set, 4).forEach(function (sub, i) { if (sub.items.length) instAs(sub, GR[i], grassM, false); });
+        scene.remove(set.im);
+      }
+    });
+    /* plantas y rocas escaneadas extra por hábitat: [modelo, zona, cantidad, tamaño, matiz, radio min, radio max] */
+    var EXTRA = [['shrub_03', 1, 16, 1.3, null, 0.8, 1.4], ['shrub_sorrel_01', 1, 14, 0.45, null, 0, 1.25],
+      ['tree_stump_01', 2, 8, 1.1, null, 0.3, 1.2], ['rock_moss_set_01', 2, 10, 1.8, null, 0.4, 1.3], ['shrub_04', 2, 10, 1.5, null, 0.3, 1.3], ['tree_stump_02', 2, 6, 1.2, null, 0.3, 1.2],
+      ['weed_plant_02', 3, 10, 0.9, null, 0.8, 1.35], ['namaqualand_boulder_05', 3, 4, 2.6, null, 1.0, 1.4],
+      ['namaqualand_boulder_05', 4, 10, 3.2, null, 0.4, 1.3], ['namaqualand_boulder_05', 5, 6, 3.0, '#5a4a44', 0.5, 1.3],
+      ['quiver_tree_02', 6, 8, 4.2, null, 0.5, 1.4], ['crystalline_iceplant', 6, 10, 0.7, null, 0.2, 1.3]];
+    var names = ['dead_tree_trunk'].concat(EXTRA.map(function (e) { return e[0]; }).filter(function (n, i, a) { return a.indexOf(n) === i; }));
+    return Promise.all(names.map(function (n) { return A.meshOf(n); })).then(function (res) {
+      var M = {}; names.forEach(function (n, i) { M[n] = res[i]; });
+      swaps.forEach(function (set) { if (set.kind === 'deadtree') swapSet(set, M.dead_tree_trunk, 4.2, '#8a7c70', 0.1); });
+      var s0 = seed; seed = 977;
+      EXTRA.forEach(function (e) {
+        var q = DC.PARK.zones[e[1]]; if (!q || !M[e[0]]) return;
+        var items = ringPts(q, e[2], q.r * e[5], q.r * e[6], 1.2).map(function (p) { p.s = rr(0.75, 1.3); return p; });
+        if (items.length) swapSet({ items: items, im: null, kind: e[3] > 2.5 ? 'extra' : 'fern' }, M[e[0]], e[3], e[4], 0.05);
+      });
+      seed = s0;
+    });
+  }
+  /* Cielo fotográfico (Poly Haven, CC0) con nubes reales */
+  function photoSky() {
+    if (!skyM) return;
+    var url = 'assets/hdri/kloofendal_48d_partly_cloudy_puresky.jpg';
+    new T.TextureLoader().load((DC.ASSET_DATA && DC.ASSET_DATA[url]) || url, function (t) {
+      t.encoding = T.sRGBEncoding;
+      var m = new T.MeshBasicMaterial({ map: t, side: T.BackSide, depthWrite: false, fog: false, toneMapped: false, color: '#f2f6ff' });
+      m.color.convertSRGBToLinear(); m.userData.lin = true;
+      skyM.material = m; skyM.scale.x = -1;
+      clouds.forEach(function (c) { c.g.visible = false; });
+    });
+  }
+  W._fol = { grassClump: grassClump, foliageMat: foliageMat, atlas: atlas, conifer: conifer, broadleaf: broadleaf };
+  W.upgrade = function () {
+    if (!DC.Assets || W.upgraded) return Promise.resolve(false);
+    return DC.Assets.available().then(function (ok) {
+      if (!ok) return false;
+      W.upgraded = true;
+      if (terrainM && !lite) terrainM.material = splatMaterial();
+      pathsM.forEach(function (p) { p.m.material = p.plaza ? pbrRep('patterned_cobblestone_02', p.rx, p.ry) : pbrRep('cobblestone_floor_08', p.rx, p.ry, '#efe6d6'); });
+      var mesaMat = pbrRep('rock_06', 2, 1);
+      mesas.forEach(function (m, i) { m.material = mesaMat.clone(); m.material.color.set(['#e6c9a3', '#d4b08a', '#f0d8b5', '#c89f78'][i % 4]).convertSRGBToLinear(); m.material.flatShading = true; m.material.userData.lin = true; });
+      if (volcanoM) volcanoM.material = pbrRep('dark_rock', 6, 4);
+      var A = DC.Assets;
+      return Promise.all([A.meshOf('rock_07'), A.meshOf('rock_09'), A.meshOf('moon_rock_02'), A.meshOf('fern_02')]).then(function (r) {
+        swaps.forEach(function (set) {
+          if (set.kind === 'rock') swapSet(set, r[set.items.length % 2 ? 0 : 1], 2.2, null, 0.15);
+          else if (set.kind === 'dark') swapSet(set, r[2], 2.2, '#4a403c', 0.1);
+          else if (set.kind === 'sandrock') swapSet(set, r[1], 2.2, '#e3b98a', 0.15);
+          else if (set.kind === 'fern') { var fset = { items: set.items.filter(function (_, i) { return i % 2 === 0; }).map(function (it) { var o = Object.assign({}, it); o.s = (it.s || 1) * 1.3; return o; }), im: set.im, kind: 'fern' }; swapSet(fset, r[3], 1.5); }
+        });
+        if (!lite) photoSky();
+        return lite ? true : realFoliage().then(function () { return true; });
+      });
+    });
+  };
   DC.World = W;
 })();

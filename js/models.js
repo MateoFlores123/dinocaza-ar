@@ -697,7 +697,7 @@
     obj.updateMatrixWorld(true);
     var box = new T.Box3(), v = new T.Vector3();
     obj.traverse(function (m) {
-      if (!m.isMesh) return;
+      if (!m.isMesh || !m.visible) return;
       var pos = m.geometry.attributes.position;
       if (m.isSkinnedMesh && m.boneTransform) {
         m.skeleton.update();
@@ -711,10 +711,8 @@
   /* ---------------- Ropa navideña (accesorios en la cabeza) ---------------- */
   function findHead(a) {
     if (!a.isGLB) return a.head || null;
-    var h = null;
-    a.body.traverse(function (o) { if (!h && o.isBone && /^head$/i.test(o.name)) h = o; });
-    if (!h) a.body.traverse(function (o) { if (!h && o.isBone && /head/i.test(o.name)) h = o; });
-    return h;
+    var B = a.glbBones ? a.glbBones() : null;
+    return B && B.head || null;
   }
   function headBox(a, anchor) {
     var box = new T.Box3(), v = new T.Vector3(), n = 0;
@@ -778,7 +776,9 @@
     var w = Math.max(Math.max(sz.x, Math.min(sz.y, sz.z)) * 0.95, (a.height || 1) * (kind === 'reno' ? 0.2 : 0.17));
     var acc = buildOutfit(kind);
     acc.scale.setScalar(w);
-    acc.position.set(c.x, box.max.y - sz.y * 0.12, c.z - sz.z * (a.kind === 'ptero' ? 0.05 : 0.12));
+    var hc = a.glbCfg || {};
+    acc.position.set(c.x, box.max.y - sz.y * 0.12 + sz.y * (hc.hatUp || 0), c.z - sz.z * (a.kind === 'ptero' ? 0.05 : 0.12) + sz.z * (hc.hatBack || 0));
+    if (hc.hatScale) acc.scale.multiplyScalar(hc.hatScale);
     acc.updateMatrix(); acc.updateMatrixWorld(true);
     anchor.attach(acc);
     a.outfitObj = acc;
@@ -854,6 +854,16 @@
     this.lookYaw = 0;
   }
 
+  /* En el mapa: recorte por cámara con esfera ampliada (los clips mueven la piel fuera de la pose base) */
+  Actor.prototype.enableCulling = function () {
+    if (!this.isGLB) return;
+    this.root.traverse(function (m) {
+      if (!m.isMesh) return;
+      var g = m.geometry;
+      if (!g.userData.cullR) { g.computeBoundingSphere(); g.boundingSphere.radius *= 1.7; g.userData.cullR = true; }
+      m.frustumCulled = true;
+    });
+  };
   Actor.prototype.setOpacity = function (o) {
     this.opacity = o;
     var all = [];
@@ -1106,12 +1116,18 @@
     if (GLB.waiting[id]) return GLB.waiting[id];
     GLB.waiting[id] = new Promise(function (res) {
       var loader = new T.GLTFLoader();
-      loader.load(cfg.file, function (gltf) {
-        var entry = { gltf: gltf, cfg: cfg };
+      var src = function (f) { return (DC.ASSET_DATA && DC.ASSET_DATA[f]) || f; };
+      var done = function (c) { return function (gltf) {
+        var entry = { gltf: gltf, cfg: c };
         GLB.loaded[id] = entry;
         if (DC.onModelLoaded) DC.onModelLoaded(id);
         res(entry);
-      }, undefined, function () { GLB.failed[id] = true; res(null); });
+      }; };
+      var fb = DC.MODEL_FALLBACK && DC.MODEL_FALLBACK[id];
+      loader.load(src(cfg.file), done(cfg), undefined, function () {
+        if (!fb) { GLB.failed[id] = true; return res(null); }
+        loader.load(src(fb), done({ file: fb }), undefined, function () { GLB.failed[id] = true; res(null); });
+      });
     });
     return GLB.waiting[id];
   };
@@ -1127,7 +1143,7 @@
 
   var CLIP_WORDS = {
     idle: /idle/i, walk: /walk/i, run: /run|gallop/i, attack: /attack|bite|headbutt/i,
-    death: /death|die|dead/i, jump: /jump/i, hit: /hit|hurt|damage|recieve|receive/i, roar: /roar|scream|howl/i
+    death: /death|die|dead/i, jump: /jump/i, hit: /hit|hurt|damage|recieve|receive/i, roar: /roar|scream|howl/i, eat: /eat|graze/i, look: /look/i
   };
   function mapClips(clips, cfg) {
     var out = {}, named = cfg.clips || {};
@@ -1144,12 +1160,15 @@
     var src = entry.gltf.scene;
     var model = T.SkeletonUtils ? T.SkeletonUtils.clone(src) : src.clone(true);
     model.rotation.y = entry.cfg.rotY || 0;
+    a.glbCfg = entry.cfg;
+    var cfgTint = entry.cfg.tint ? new T.Color(entry.cfg.tint) : null;
     var wrap = grp(0, 0, 0, a.body);
     wrap.add(model);
     var mats = [];
     var gold = new T.Color('#f2c14e');
     model.traverse(function (o) {
       if (!o.isMesh) return;
+      if (entry.cfg.hide && entry.cfg.hide.indexOf(o.name) >= 0) { o.visible = false; return; }
       o.castShadow = true;
       o.frustumCulled = false;
       var list = Array.isArray(o.material) ? o.material : [o.material];
@@ -1165,6 +1184,11 @@
           c.needsUpdate = true;
         }
         if (o.isSkinnedMesh) c.skinning = true;
+        if (c.emissiveMap) c.emissiveMap = null;
+        if (entry.cfg.noNormal) c.normalMap = null;
+        c.emissive.setRGB(0, 0, 0);
+        if (c.transparent && !c.alphaMap) { c.transparent = false; c.depthWrite = true; }
+        if (cfgTint && c.color) c.color.multiply(cfgTint);
         if (a.look) tint(c, a.look);
         mats.push(c);
         return c;
@@ -1186,10 +1210,13 @@
 
   Actor.prototype.setClip = function (name, o) {
     o = o || {};
-    var clip = this.clips[name] || this.clips.idle;
+    var clip = this.clips[name], slow = 1;
+    if (!clip && name === 'walk' && this.clips.run) { clip = this.clips.run; slow = 0.55; }
+    clip = clip || this.clips.idle;
     if (!clip) return;
+    this.clipSlow = slow;
     var act = this.acts[clip.name] || (this.acts[clip.name] = this.mixer.clipAction(clip));
-    act.timeScale = o.speed || 1;
+    act.timeScale = (o.speed || 1) * slow;
     if (o.once) { act.setLoop(T.LoopOnce, 1); act.clampWhenFinished = true; }
     else act.setLoop(T.LoopRepeat, Infinity);
     if (this.curAct === act && !o.restart) return;
@@ -1239,7 +1266,7 @@
     this.inner.rotation.set(P.rotX, P.rotY, this.hold || (A && (A.name === 'faint' || A.name === 'kneel')) ? 0 : P.rotZ * 0.5 + flyFaint);
     this.inner.scale.setScalar(P.scale);
     /* caminar: la animación se ajusta a la velocidad real (sin patinar) */
-    if (this.curName === 'walk' && this.curAct && !A) this.curAct.timeScale = Math.max(0.5, Math.min(2.2, this.walkRate || 1));
+    if (this.curName === 'walk' && this.curAct && !A) this.curAct.timeScale = Math.max(0.5, Math.min(2.2, this.walkRate || 1)) * (this.clipSlow || 1);
     this.mixer.update(dt);
     this.glbAlive(dt);
   };
@@ -1254,11 +1281,46 @@
     bone.quaternion.copy(_q1.invert().multiply(_q2));
     bone.updateMatrixWorld(true);
   }
-  Actor.prototype.glbAlive = function (dt) {
-    if (!this.bones) {
-      var b = {}; this.body.traverse(function (o) { if (o.isBone) b[o.name] = o; });
-      this.bones = { neck: b.Neck, head: b.Head, torso: b.Torso || b.Body, tail: ['Tail1', 'Tail2', 'Tail3', 'Tail4', 'Tail5'].map(function (k) { return b[k]; }).filter(Boolean) };
+  /* Huesos útiles de cualquier esqueleto (nombres distintos según el autor) */
+  function depthOf(o) { var d = 0; while (o.parent) { d++; o = o.parent; } return d; }
+  Actor.prototype.glbBones = function () {
+    if (this._bones) return this._bones;
+    var all = []; this.body.traverse(function (o) { if (o.isBone) all.push(o); });
+    var bad = /jaw|nub|end|eye|tongue|tounq|brow|lid|ear|horn|crest/i;
+    var named = function (re) { return all.filter(function (b) { return re.test(b.name) && !bad.test(b.name); }).sort(function (x, y) { return depthOf(x) - depthOf(y); }); };
+    var cfg = this.glbCfg || {};
+    var byName = function (n) { return all.find(function (b) { return b.name === n; }); };
+    var head = cfg.head ? byName(cfg.head) : (named(/head/i)[0] || null);
+    if (!head) {
+      /* sin nombres: entre los huesos del frente, el que mueve más piel hace de cabeza */
+      this.body.updateMatrixWorld(true);
+      var inv = new T.Matrix4().copy(this.body.matrixWorld).invert(), v = new T.Vector3(), acc = new Map();
+      this.body.traverse(function (o) {
+        if (!o.isSkinnedMesh) return;
+        o.skeleton.update();
+        var pos = o.geometry.attributes.position, si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+        for (var i = 0; i < si.count; i += 2) {
+          if (sw.getX(i) < 0.5) continue;
+          var bn = o.skeleton.bones[si.getX(i)];
+          v.fromBufferAttribute(pos, i); o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+          var q = acc.get(bn) || [0, 0]; q[0] += v.z; q[1]++; acc.set(bn, q);
+        }
+      });
+      var zs = [], zmax = -1e9, zmin = 1e9;
+      acc.forEach(function (q, bn) { if (q[1] < 15) return; var z = q[0] / q[1]; zs.push([bn, z, q[1]]); zmax = Math.max(zmax, z); zmin = Math.min(zmin, z); });
+      var cut = zmax - (zmax - zmin) * 0.2, most = 0;
+      zs.forEach(function (q) { if (q[1] >= cut && q[2] > most) { most = q[2]; head = q[0]; } });
     }
+    var neck = null;
+    if (head) { var p = head.parent; while (p && p.isBone) { if (/neck/i.test(p.name)) neck = p; p = p.parent; } }
+    var tails = named(/tail/i), tail = [];
+    for (var i = 0; i < Math.min(5, tails.length); i++) tail.push(tails[Math.floor(i * tails.length / Math.min(5, tails.length))]);
+    var torso = named(/spine|torso|body|back/i)[0] || null;
+    this._bones = { head: head, neck: neck, tail: tail, torso: torso };
+    return this._bones;
+  };
+  Actor.prototype.glbAlive = function (dt) {
+    if (!this.bones) this.bones = this.glbBones();
     var B = this.bones, t = this.t, A = this.action;
     var busy = A && /attack|strike|special|roar|faint|kneel|shrink|spawn/.test(A.name);
     var down = this.hold === 'faint' || this.hold === 'kneel';
