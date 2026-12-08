@@ -18,7 +18,7 @@ jobs:
         with: { node-version: '20' }
       - name: Descargar y optimizar
         run: |
-          pip install -q objaverse
+          pip install -q objaverse pillow
           npx --yes @gltf-transform/cli@4.1.1 --version
           python tools/fetch_assets.py
           du -sh assets models/ov || true

@@ -239,5 +239,15 @@
   "grass_medium_01",
   "pine_sapling_small",
   "tree_small_02"
+ ],
+ "hdris": [
+  "wildflower_field",
+  "forest_slope",
+  "lakeside",
+  "drakensberg_solitary_mountain",
+  "valley_of_desolation",
+  "dry_cracked_lake",
+  "snowy_field",
+  "kloofendal_48d_partly_cloudy_puresky"
  ]
 }

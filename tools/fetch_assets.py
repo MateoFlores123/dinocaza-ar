@@ -108,4 +108,22 @@ for m in REQ.get('model_textures', []):
         report['atlas'][m] = out; print('atlas', m, out)
     except Exception as e: print('atlas error', m, e)
 
+# Fondos de 360° (HDRI ya tonemapeado a JPG, 2048x1024) para el modo 3D sin cámara y el cielo
+os.makedirs('assets/hdri', exist_ok=True)
+report.setdefault('hdri', {})
+for h in REQ.get('hdris', []):
+    if not FORCE and os.path.exists(f'assets/hdri/{h}.jpg'): continue
+    try:
+        f = ph_files(h); print('hdri keys', h, list(f.keys()))
+        t = f.get('tonemapped')
+        url = t['url'] if t and 'url' in t else None
+        if not url: print('sin tonemapped', h, json.dumps(f.get('tonemapped'))[:300]); continue
+        tmp = f'/tmp/{h}.jpg'; get(url, tmp)
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        im = Image.open(tmp).convert('RGB').resize((2048, 1024), Image.LANCZOS)
+        im.save(f'assets/hdri/{h}.jpg', quality=84, optimize=True, progressive=True)
+        report['hdri'][h] = os.path.getsize(f'assets/hdri/{h}.jpg') // 1024; print('hdri', h, report['hdri'][h])
+    except Exception as e: print('hdri error', h, e)
+
 json.dump(report, open('assets/report.json', 'w'), indent=1, ensure_ascii=False)
