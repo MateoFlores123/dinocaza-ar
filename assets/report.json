@@ -1485,5 +1485,15 @@
     691
    ]
   ]
+ },
+ "hdri": {
+  "wildflower_field": 329,
+  "forest_slope": 690,
+  "lakeside": 324,
+  "drakensberg_solitary_mountain": 393,
+  "valley_of_desolation": 278,
+  "dry_cracked_lake": 466,
+  "snowy_field": 234,
+  "kloofendal_48d_partly_cloudy_puresky": 128
  }
 }
