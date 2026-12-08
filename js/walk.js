@@ -78,6 +78,7 @@
     renderer = new T.WebGLRenderer({ antialias: !lite, powerPreference: 'high-performance' }); W.renderer = renderer;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.75));
     renderer.shadowMap.enabled = !lite;
+    W.perf = DC.Perf.attach(renderer, { max: lite ? 1 : 2, min: 0.85, start: lite ? 1 : 1.5, onLow: function () { DC.World.lowDetail(); } });
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.domElement.className = 'walk-canvas';
     DC.Look.setup(renderer, 0.82);
@@ -136,8 +137,10 @@
       m.castShadow = true;
     });
   }
-  function placeReplicaActors() {
+  function placeReplicaActors(filter) {
     replicas3d.forEach(function (o) {
+      if (filter && !filter(o)) return;
+      if (o.actor && o.actor.isGLB) return;
       if (o.actor) { o.g.remove(o.actor.root); o.actor.dispose(); }
       var sp = DC.SP[o.r.sp];
       var a = new DC.Models.Actor(sp);
@@ -145,11 +148,17 @@
       a.root.position.y = 1.0;
       a.root.rotation.y = Math.atan2(-o.r.x, -o.r.z);
       for (var i = 0; i < 6; i++) a.update(0.12);
-      statue(a); a.enableCulling();
+      statue(a); a.enableCulling(); DC.Look.linearize(a.root);
       o.g.add(a.root); o.actor = a;
     });
   }
-  W.modelsChanged = function () { if (built) { placeReplicaActors(); dinos.forEach(function (d) { if (!d.xmas) d.dead = true; }); } };
+  W.modelsChanged = function (ids) {
+    if (!built) return;
+    /* solo se reemplaza lo que usa los modelos recién llegados (antes se reconstruía todo y había tirones) */
+    var has = function (id) { return !ids || ids.indexOf(id) >= 0; };
+    placeReplicaActors(function (o) { return has(o.r.sp); });
+    dinos.forEach(function (d) { if (!d.xmas && has(d.roll.sp.id) && !d.actor.isGLB) d.dead = true; });
+  };
 
   /* ---------------- Dinosaurios salvajes con comportamiento ---------------- */
   function zoneAt(x, z) {
@@ -178,14 +187,18 @@
       ok = Math.hypot(x - av.x, z - av.z) > 6 && freeSpot(x, z);
     }
     if (!ok) return;
-    var roll = DC.Store.rollEncounter(zn.id);
+    /* el modelo realista se descarga en segundo plano: el dinosaurio aparece cuando ya está listo */
+    var roll = (W._pending && W._pending.zone === zn.id) ? W._pending.roll : DC.Store.rollEncounter(zn.id);
+    var gid = roll.sp.id;
+    if (DC.MODEL_FILES[gid] && !DC.GLB.loaded[gid] && !DC.GLB.failed[gid]) { W._pending = { zone: zn.id, roll: roll }; DC.GLB.load(gid); spawnT = 0.7; return; }
+    W._pending = null;
     var actor = new DC.Models.Actor(roll.sp, { variant: roll.variant });
     var sc = roll.sp.id === 'brachiosaurus' ? 1.25 : roll.sp.rarity === 'legendaria' ? 1.7 : 1.4;
     actor.root.scale.setScalar(sc);
     actor.root.position.set(x, 0, z);
     actor.root.rotation.y = rnd() * 6.28;
     actor.root.traverse(function (m) { if (m.isMesh) m.castShadow = true; });
-    actor.enableCulling();
+    actor.enableCulling(); DC.Look.linearize(actor.root);
     scene.add(actor.root);
     var lk = DC.look(roll.variant), xm = roll.xmas || null;
     var mark = new T.Mesh(new T.RingGeometry(1.7, 2.05, 40), new T.MeshBasicMaterial({ color: xm ? '#d62839' : lk ? lk.chip : DC.RARITY[roll.sp.rarity].color, transparent: true, opacity: 0.8, side: T.DoubleSide, depthWrite: false }));
@@ -247,7 +260,12 @@
     dn.mark.rotation.z += dt * 0.8;
     dn.mark.material.opacity = 0.55 + Math.sin(t * 3 + dn.born) * 0.25;
     if ((dn.look || dn.xmas) && Math.random() < dt * 4) DC.FX.burst(new T.Vector3(p.x + (Math.random() - 0.5) * 2, 0.5 + Math.random() * 2, p.z + (Math.random() - 0.5) * 2), { tex: 'star', color: dn.xmas ? '#ffffff' : dn.look.aura, count: 1, speed: 0.3, size: 0.25, gravity: 0.5, life: 0.8 });
-    A.update(dt);
+    /* lejos: animación a menor frecuencia y sin sombra (ahorra GPU y CPU en celulares) */
+    dn.acc = (dn.acc || 0) + dt;
+    var lodStep = far > 34 ? 0.1 : far > 22 ? 0.05 : 0;
+    if (dn.acc >= lodStep) { A.update(dn.acc); dn.acc = 0; }
+    var wantSh = far < 26;
+    if (dn.shOn !== wantSh) { dn.shOn = wantSh; A.root.traverse(function (m) { if (m.isMesh) m.castShadow = wantSh; }); }
   }
 
   /* ---------------- Entrada: arrastrar para girar, rueda/pellizco para zoom, tocar para caminar ---------------- */
@@ -285,10 +303,13 @@
     var r = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
     var hits = ray.intersectObjects(dinos.map(function (d) { return d.hit; }), false);
-    if (hits.length) { var dn = hits[0].object.userData.dino; DC.Audio.play('tap'); if (Math.hypot(dn.actor.root.position.x - av.x, dn.actor.root.position.z - av.z) < 16) { engageDino(dn); return; } av.tx = dn.actor.root.position.x; av.tz = dn.actor.root.position.z; return; }
+    if (hits.length) { var dn = hits[0].object.userData.dino; DC.Audio.play('tap'); if (Math.hypot(dn.actor.root.position.x - av.x, dn.actor.root.position.z - av.z) < 16) { engageDino(dn); return; } chase(dn); return; }
     var pt = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), new T.Vector3());
     if (pt && !gps.on && Math.hypot(pt.x, pt.z) < DC.PARK.radius) { av.tx = pt.x; av.tz = pt.z; DC.FX.ring(new T.Vector3(pt.x, 0.1, pt.z), { color: '#ffc93c', from: 0.3, to: 1.6, life: 0.5 }); }
   }
+  /* caminar hasta un dinosaurio y atraparlo al llegar */
+  function chase(dn) { if (!dn) return; av.chase = dn; av.tx = dn.actor.root.position.x; av.tz = dn.actor.root.position.z; DC.FX.ring(new T.Vector3(av.tx, 0.1, av.tz), { color: '#ffc93c', from: 0.5, to: 2.4, life: 0.6 }); }
+  W.chaseNearest = function () { if (W._nearest) { DC.Audio.play('tap'); chase(W._nearest); } };
   function bindJoystick(el) {
     var knob = el.querySelector('.joy-knob'), base = null;
     function set(e) {
@@ -334,7 +355,7 @@
     el.innerHTML = '<div class="walk-host"></div><div class="walk-labels"></div>' +
       '<div class="w-top"><button class="w-prof" data-w="menu" data-tab="team" id="wprof" aria-label="Mi perfil"></button>' +
       '<div class="w-stats" id="walkres"></div></div>' +
-      '<div class="where" id="where"></div>' +
+      '<div class="where" id="where" data-w="gonear"></div>' +
       '<div class="zbanner" id="zbanner" aria-live="polite"></div>' +
       '<div class="near-card" id="nearcard" hidden></div>' +
       '<div class="joy" id="joy"><div class="joy-knob"></div></div>' +
@@ -386,7 +407,14 @@
       }
     } else if (!inside && zn.d > Z.r + 4) lastZone = null;
     var nt = nextTarget();
-    if (inside) wh.innerHTML = '<b>' + DC.UI.esc(DC.ZONES[zn.id - 1].short) + '</b><span>Busca dinosaurios aquí</span>';
+    var nd = null, ndd = 1e9;
+    dinos.forEach(function (d) { if (d.dead || d.zone !== zn.id) return; var x = Math.hypot(d.actor.root.position.x - av.x, d.actor.root.position.z - av.z); if (x < ndd) { ndd = x; nd = d; } });
+    W._nearest = inside ? nd : null;
+    wh.classList.toggle('tappable', !!(inside && nd));
+    if (inside && nd) {
+      var nn = nd.xmas ? nd.xmas.name : nd.roll.unique ? nd.roll.unique.name : nd.roll.sp.name;
+      wh.innerHTML = '<b>' + DC.UI.esc(DC.ZONES[zn.id - 1].short) + '</b><span>' + DC.UI.esc(nn) + ' a ' + Math.round(ndd * DC.PARK.unit) + ' m · toca para ir</span>';
+    } else if (inside) wh.innerHTML = '<b>' + DC.UI.esc(DC.ZONES[zn.id - 1].short) + '</b><span>Busca dinosaurios aquí</span>';
     else if (nt) wh.innerHTML = '<span>Siguiente hábitat</span><b>' + DC.UI.esc(DC.ZONES[nt.id - 1].short) + ' · ' + Math.round(nt.d * DC.PARK.unit) + ' m</b>';
     else wh.innerHTML = '<b>Ruta completa</b><span>Sigue explorando los hábitats</span>';
     W._guide = inside ? null : nt;
@@ -444,7 +472,7 @@
     W.engaging = true;
     var roll = dn.roll, zone = dn.zone, p = dn.actor.root.position;
     /* el explorador lo señala, aparece un "!" y la pantalla se cierra en círculo */
-    av.tx = null; av.dir = Math.atan2(p.x - av.x, p.z - av.z);
+    av.tx = null; av.chase = null; av.dir = Math.atan2(p.x - av.x, p.z - av.z);
     DC.Avatar.gesture(avatar.userData.body, 'point', 0.9);
     dn.actor.play('roar');
     DC.Audio.play('warn'); DC.Audio.vibe(40);
@@ -467,6 +495,7 @@
     else if (w === 'gps') { if (gps.on || gps.watch !== null) stopGPS(); else startGPS(); }
     else if (w === 'north') { camYaw = 0; }
     else if (w === 'engage' && near && near.t === 'dino') engageDino(near.o);
+    else if (w === 'gonear') W.chaseNearest();
     else if (w === 'scanrep' && near && near.t === 'rep') {
       var R = near.o.r;
       W.pause();
@@ -518,6 +547,7 @@
     mapCam.lookAt(mapS.cx, 0, mapS.cz);
     W.sun.position.set(mapS.cx + 60, 120, mapS.cz + 45); W.sun.target.position.set(mapS.cx, 0, mapS.cz);
     var sc = W.sun.shadow.camera; if (sc.right !== 160) { sc.left = -160; sc.right = 160; sc.top = 160; sc.bottom = -160; sc.far = 400; sc.updateProjectionMatrix(); }
+    DC.World.cull(mapCam);
     draw(mapCam);
     var el = mapS.el, w0 = el.clientWidth, h0 = el.clientHeight, v3 = new T.Vector3();
     (mapS.pinEls || []).forEach(function (p) {
@@ -530,6 +560,7 @@
     });
   }
   function draw(camera) {
+    if (W.perf) W.perf.tick(W._dt || 0.016);
     if (composer) { renderPass.camera = camera; composer.render(); }
     else renderer.render(scene, camera);
   }
@@ -538,11 +569,12 @@
   var tmp = new T.Vector3();
   function loop() {
     raf = requestAnimationFrame(loop);
-    var dt = Math.min(0.05, clock.getDelta());
+    var rawDt = clock.getDelta(); W._dt = rawDt;
+    var dt = Math.min(0.05, rawDt);
     var t = clock.elapsedTime;
-    if (mapS.on) { W.linT = (W.linT || 0) - dt; if (W.linT <= 0) { W.linT = 0.4; DC.Look.linearize(scene); } DC.World.update(dt, t); avatar.position.set(av.x, 0, av.z); renderMap(dt); return; }
+    if (mapS.on) { W.linT = (W.linT || 0) - dt; if (W.linT <= 0) { W.linT = 3; DC.Look.linearize(scene); } DC.World.update(dt, t); avatar.position.set(av.x, 0, av.z); renderMap(dt); return; }
     if (!W.open || W.paused) return;
-    W.linT = (W.linT || 0) - dt; if (W.linT <= 0) { W.linT = 0.4; DC.Look.linearize(scene); }
+    W.linT = (W.linT || 0) - dt; if (W.linT <= 0) { W.linT = 3; DC.Look.linearize(scene); }
     /* movimiento */
     var mx = 0, mz = 0, running = false;
     if (!gps.on) {
@@ -550,12 +582,18 @@
       var kz = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0);
       var ix = joy.on ? joy.x : kx, iz = joy.on ? joy.y : kz;
       if (ix || iz) {
-        av.tx = null; var cs = Math.cos(camYaw), sn = Math.sin(camYaw); mx = ix * cs + iz * sn; mz = -ix * sn + iz * cs;
+        av.tx = null; av.chase = null; var cs = Math.cos(camYaw), sn = Math.sin(camYaw); mx = ix * cs + iz * sn; mz = -ix * sn + iz * cs;
         var l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
         running = keys.shift || (joy.on && Math.hypot(joy.x, joy.y) > 0.92);
       }
     }
-    if (av.tx !== null) {
+    if (av.chase) {
+      var cd = av.chase, cp = cd.actor.root.position;
+      if (cd.dead || dinos.indexOf(cd) < 0) { av.chase = null; av.tx = null; }
+      else if (Math.hypot(cp.x - av.x, cp.z - av.z) < 5.5 && !W.engaging) { av.chase = null; av.tx = null; engageDino(cd); }
+      else { av.tx = cp.x; av.tz = cp.z; }
+    }
+    if (av.tx !== null && av.tx !== undefined) {
       var dx = av.tx - av.x, dz = av.tz - av.z, dd = Math.hypot(dx, dz);
       if (dd > 0.3) { mx = dx / dd * Math.min(1, dd / 2); mz = dz / dd * Math.min(1, dd / 2); running = dd > 25; } else { av.tx = null; }
     }
@@ -597,6 +635,7 @@
       if (gt) { var ang = Math.atan2(gt.x - av.x, gt.z - av.z); guide.position.set(av.x + Math.sin(ang) * 2.6, 0.12, av.z + Math.cos(ang) * 2.6); guide.rotation.set(-Math.PI / 2, ang + Math.PI, 0); guide.material.opacity = 0.6 + Math.sin(t * 5) * 0.3; }
     }
     DC.FX.update(dt);
+    DC.World.cull(cam);
     draw(cam);
     /* interfaz */
     W.whereT = (W.whereT || 0) - dt;

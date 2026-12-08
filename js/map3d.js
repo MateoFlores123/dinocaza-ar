@@ -10,6 +10,6 @@
     unmount: function () { if (DC.Walk && DC.Walk.mapUnmount) DC.Walk.mapUnmount(); },
     focus: function (z) { if (DC.Walk && DC.Walk.mapFocus) DC.Walk.mapFocus(z); },
     refresh: function () {},
-    modelsChanged: function () { if (DC.Walk && DC.Walk.modelsChanged) DC.Walk.modelsChanged(); }
+    modelsChanged: function (ids) { if (DC.Walk && DC.Walk.modelsChanged) DC.Walk.modelsChanged(ids); }
   };
 })();

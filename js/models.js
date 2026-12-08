@@ -913,7 +913,9 @@
     /* Mirar a un objetivo (cámara, avatar o rival) con suavizado */
     if (this.lookTarget) {
       var lp = this.root.worldToLocal(_lv.copy(this.lookTarget));
-      var want = Math.max(-1.0, Math.min(1.0, Math.atan2(lp.x, lp.z)));
+      var ang = Math.atan2(lp.x, lp.z);
+      /* si el objetivo queda detrás, no gira la cabeza (antes saltaba de un lado a otro) */
+      var want = Math.abs(ang) > 2.0 ? 0 : Math.max(-0.9, Math.min(0.9, ang));
       var wantP = Math.max(-0.45, Math.min(0.35, Math.atan2(lp.y - this.height * 0.8, Math.hypot(lp.x, lp.z))));
       if (this.hold || (this.action && /faint|kneel|shrink|spawn/.test(this.action.name))) { want = 0; wantP = 0; }
       this.lookYaw += (want - this.lookYaw) * Math.min(1, dt * 3.5);
@@ -1136,9 +1138,11 @@
     if (!GLB.has(id) || GLB.loaded[id] || GLB.failed[id]) return Promise.resolve();
     return Promise.race([GLB.load(id), new Promise(function (r) { setTimeout(r, ms || 2500); })]);
   };
-  GLB.preloadAll = function () {
-    var ids = Object.keys(DC.MODEL_FILES || {});
-    return ids.reduce(function (pr, id) { return pr.then(function () { return GLB.load(id); }); }, Promise.resolve());
+  GLB.preloadAll = function (first) {
+    var ids = (first || []).concat(Object.keys(DC.MODEL_FILES || {})).filter(function (id, i, a) { return DC.MODEL_FILES[id] && a.indexOf(id) === i; });
+    /* pausa entre modelos: el JPEG y la piel se procesan sin congelar el paseo */
+    var idle = function () { return new Promise(function (r) { setTimeout(function () { if (window.requestIdleCallback) window.requestIdleCallback(function () { r(); }, { timeout: 800 }); else r(); }, 250); }); };
+    return ids.reduce(function (pr, id) { return pr.then(function () { return GLB.load(id); }).then(idle); }, Promise.resolve());
   };
 
   var CLIP_WORDS = {
@@ -1150,6 +1154,13 @@
     Object.keys(CLIP_WORDS).forEach(function (k) {
       var c = named[k] ? clips.find(function (x) { return x.name === named[k]; }) : null;
       if (!c) c = clips.find(function (x) { return CLIP_WORDS[k].test(x.name); });
+      if (c && cfg.trim && cfg.trim[k]) {
+        /* recorte: clips de vitrina largos → solo el tramo útil (cacheado por modelo) */
+        cfg._trim = cfg._trim || {};
+        var key = k + '|' + c.uuid;
+        if (!cfg._trim[key]) { var tr = cfg.trim[k]; cfg._trim[key] = T.AnimationUtils.subclip(c, k + '_cut', Math.round(tr[0] * 30), Math.round(tr[1] * 30), 30); }
+        c = cfg._trim[key];
+      }
       if (c) out[k] = c;
     });
     if (!out.idle && clips.length) out.idle = clips[0];
@@ -1267,6 +1278,16 @@
     this.inner.scale.setScalar(P.scale);
     /* caminar: la animación se ajusta a la velocidad real (sin patinar) */
     if (this.curName === 'walk' && this.curAct && !A) this.curAct.timeScale = Math.max(0.5, Math.min(2.2, this.walkRate || 1)) * (this.clipSlow || 1);
+    /* modelos con un solo clip de caminata: quietos (pose) salvo cuando caminan */
+    var role = (this.glbCfg || {}).role;
+    if (role && this.curAct) {
+      var moving = this.curName === 'walk' || (A && /dodge|flee/.test(A.name));
+      if (role === 'walk' || role === 'static') {
+        if (!moving || role === 'static') { if (!this.curAct.paused) { this.curAct.time = (this.glbCfg.pose || 0); this.curAct.paused = true; } }
+        else if (this.curAct.paused) this.curAct.paused = false;
+      }
+    }
+    this.restoreRest();
     this.mixer.update(dt);
     this.glbAlive(dt);
   };
@@ -1283,45 +1304,88 @@
   }
   /* Huesos útiles de cualquier esqueleto (nombres distintos según el autor) */
   function depthOf(o) { var d = 0; while (o.parent) { d++; o = o.parent; } return d; }
+  /* centro de la piel que mueve cada hueso (espacio del cuerpo) */
+  Actor.prototype.boneStats = function () {
+    if (this._bstats) return this._bstats;
+    this.body.updateMatrixWorld(true);
+    var inv = new T.Matrix4().copy(this.body.matrixWorld).invert(), v = new T.Vector3(), acc = new Map();
+    this.body.traverse(function (o) {
+      if (!o.isSkinnedMesh || !o.visible) return;
+      o.skeleton.update();
+      var pos = o.geometry.attributes.position, si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+      var step = Math.max(1, Math.floor(si.count / 6000));
+      for (var i = 0; i < si.count; i += step) {
+        if (sw.getX(i) < 0.5) continue;
+        var bn = o.skeleton.bones[si.getX(i)];
+        v.fromBufferAttribute(pos, i); o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+        var q = acc.get(bn) || [0, 0, 0, 0]; q[0] += v.x; q[1] += v.y; q[2] += v.z; q[3]++; acc.set(bn, q);
+      }
+    });
+    var out = [];
+    acc.forEach(function (q, bn) { out.push({ b: bn, x: q[0] / q[3], y: q[1] / q[3], z: q[2] / q[3], n: q[3] }); });
+    this._bstats = out; return out;
+  };
   Actor.prototype.glbBones = function () {
     if (this._bones) return this._bones;
     var all = []; this.body.traverse(function (o) { if (o.isBone) all.push(o); });
-    var bad = /jaw|nub|end|eye|tongue|tounq|brow|lid|ear|horn|crest/i;
+    var bad = /jaw|nub|end|eye|tongue|tounq|brow|lid|ear|horn|crest|twist/i;
     var named = function (re) { return all.filter(function (b) { return re.test(b.name) && !bad.test(b.name); }).sort(function (x, y) { return depthOf(x) - depthOf(y); }); };
     var cfg = this.glbCfg || {};
     var byName = function (n) { return all.find(function (b) { return b.name === n; }); };
     var head = cfg.head ? byName(cfg.head) : (named(/head/i)[0] || null);
+    var st = null;
     if (!head) {
       /* sin nombres: entre los huesos del frente, el que mueve más piel hace de cabeza */
-      this.body.updateMatrixWorld(true);
-      var inv = new T.Matrix4().copy(this.body.matrixWorld).invert(), v = new T.Vector3(), acc = new Map();
-      this.body.traverse(function (o) {
-        if (!o.isSkinnedMesh) return;
-        o.skeleton.update();
-        var pos = o.geometry.attributes.position, si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
-        for (var i = 0; i < si.count; i += 2) {
-          if (sw.getX(i) < 0.5) continue;
-          var bn = o.skeleton.bones[si.getX(i)];
-          v.fromBufferAttribute(pos, i); o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld).applyMatrix4(inv);
-          var q = acc.get(bn) || [0, 0]; q[0] += v.z; q[1]++; acc.set(bn, q);
-        }
-      });
-      var zs = [], zmax = -1e9, zmin = 1e9;
-      acc.forEach(function (q, bn) { if (q[1] < 15) return; var z = q[0] / q[1]; zs.push([bn, z, q[1]]); zmax = Math.max(zmax, z); zmin = Math.min(zmin, z); });
+      st = this.boneStats().filter(function (q) { return q.n >= 15; });
+      var zmax = -1e9, zmin = 1e9;
+      st.forEach(function (q) { zmax = Math.max(zmax, q.z); zmin = Math.min(zmin, q.z); });
       var cut = zmax - (zmax - zmin) * 0.2, most = 0;
-      zs.forEach(function (q) { if (q[1] >= cut && q[2] > most) { most = q[2]; head = q[0]; } });
+      st.forEach(function (q) { if (q.z >= cut && q.n > most) { most = q.n; head = q.b; } });
     }
     var neck = null;
     if (head) { var p = head.parent; while (p && p.isBone) { if (/neck/i.test(p.name)) neck = p; p = p.parent; } }
     var tails = named(/tail/i), tail = [];
     for (var i = 0; i < Math.min(5, tails.length); i++) tail.push(tails[Math.floor(i * tails.length / Math.min(5, tails.length))]);
     var torso = named(/spine|torso|body|back/i)[0] || null;
-    this._bones = { head: head, neck: neck, tail: tail, torso: torso };
+    /* piernas (para caminar por código cuando el archivo no trae caminata) */
+    var legs = [];
+    if (cfg.role === 'static' || cfg.role === 'idle') {
+      var isL = function (n) { return /left|(^|[\s_.])l([\s_.]|$)|^l_/i.test(n); };
+      var thighs = named(/thigh|upleg|upperleg|(^|[\s_])leg([\s_]|\d|$)/i);
+      var Lt = thighs.find(function (b) { return isL(b.name); }), Rt = thighs.find(function (b) { return !isL(b.name); });
+      if (!Lt || !Rt) {
+        /* sin nombres: huesos bajos y a los costados con más piel */
+        var S = this.boneStats(), ymin = 1e9, ymax = -1e9, xw = 0;
+        S.forEach(function (q) { ymin = Math.min(ymin, q.y); ymax = Math.max(ymax, q.y); xw = Math.max(xw, Math.abs(q.x)); });
+        var low = S.filter(function (q) { return q.n >= 30 && q.y < ymin + (ymax - ymin) * 0.55 && Math.abs(q.x) > xw * 0.25; });
+        var pick = function (sgn) { var c = low.filter(function (q) { return q.x * sgn > 0; }).sort(function (a, b) { return b.y - a.y; }); return c.length ? c[0].b : null; };
+        Lt = pick(1); Rt = pick(-1);
+      }
+      [Lt, Rt].forEach(function (th) {
+        if (!th) return;
+        var kn = th.children.find(function (c) { return c.isBone; }) || null;
+        legs.push({ thigh: th, knee: kn });
+      });
+      if (legs.length < 2) legs = [];
+    }
+    this._bones = { head: head, neck: neck, tail: tail, torso: torso, legs: legs };
+    /* pose de descanso de todo lo que movemos por código */
+    var touched = [head, neck, torso].concat(tail);
+    legs.forEach(function (l) { touched.push(l.thigh, l.knee); });
+    this._rest = touched.filter(function (b, i, arr) { return b && arr.indexOf(b) === i; }).map(function (b) { return [b, b.quaternion.clone()]; });
     return this._bones;
+  };
+  /* Antes de cada cuadro: los huesos vuelven a su pose base. Si el clip no los anima,
+     así la capa procedural no se acumula (evita cabezas que giran sin control). */
+  Actor.prototype.restoreRest = function () {
+    if (!this.isGLB) return;
+    if (!this._bones) this.bones = this.glbBones();
+    for (var i = 0; i < this._rest.length; i++) this._rest[i][0].quaternion.copy(this._rest[i][1]);
   };
   Actor.prototype.glbAlive = function (dt) {
     if (!this.bones) this.bones = this.glbBones();
     var B = this.bones, t = this.t, A = this.action;
+    if (!B.legs) B.legs = [];
     var busy = A && /attack|strike|special|roar|faint|kneel|shrink|spawn/.test(A.name);
     var down = this.hold === 'faint' || this.hold === 'kneel';
     this.root.updateMatrixWorld(true);
@@ -1333,6 +1397,28 @@
     addWorldRot(B.neck, right, -pitch * 0.4); addWorldRot(B.head, right, -pitch * 0.5);
     /* respiración */
     if (!down) addWorldRot(B.torso, right, Math.sin(t * 2.2) * 0.025);
+    /* acciones sin clip propio: la cabeza ruge (arriba) o muerde (abajo) por código */
+    var role = (this.glbCfg || {}).role;
+    if (A && role && !down) {
+      var k = Math.max(0, Math.min(1, A.t / Math.max(0.01, A.dur))), env = Math.sin(k * Math.PI);
+      if (A.name === 'roar') { addWorldRot(B.neck || B.head, right, -0.35 * env); addWorldRot(B.head, right, -0.25 * env + Math.sin(t * 30) * 0.02 * env); }
+      else if (/attack|strike|special/.test(A.name)) { addWorldRot(B.neck || B.head, right, 0.35 * env); addWorldRot(B.head, right, 0.2 * env); }
+    }
+    /* caminar por código (modelos sin caminata animada) */
+    if (B.legs.length && !down) {
+      var mv = this.curName === 'walk' || (A && /dodge|flee/.test(A.name));
+      this.gaitW = (this.gaitW || 0) + ((mv ? 1 : 0) - (this.gaitW || 0)) * Math.min(1, dt * 6);
+      if (this.gaitW > 0.01) {
+        this.gaitPh = (this.gaitPh || 0) + dt * 6.5 * Math.max(0.6, Math.min(2.2, this.walkRate || 1));
+        var gw = this.gaitW;
+        B.legs.forEach(function (L, i) {
+          var ph = this.gaitPh + i * Math.PI, sw = Math.sin(ph);
+          addWorldRot(L.thigh, right, sw * 0.42 * gw);
+          if (L.knee) addWorldRot(L.knee, right, Math.max(0, Math.cos(ph)) * 0.55 * gw);
+        }, this);
+        if (B.torso) addWorldRot(B.torso, up, Math.sin(this.gaitPh) * 0.04 * gw);
+      }
+    }
     /* cola: vaivén suave + inercia al girar */
     var tv = Math.max(-3, Math.min(3, this.turnVel || 0));
     B.tail.forEach(function (bn, i) {

@@ -134,10 +134,12 @@
     var s = S();
     var sp = roll.sp;
     var actor = new DC.Models.Actor(sp, { variant: roll.variant });
-    var spread = DC.AR.gyro.on ? 0.32 : 0.45; /* aparece casi al frente: más fácil de encontrar */
+    /* aparece dentro de la vista actual de la cámara (no fuera de pantalla) */
+    var spread = DC.AR.gyro.on ? 0.3 : 0.2;
+    var fw = DC.AR.camera.getWorldDirection(new T.Vector3()), base = Math.atan2(fw.x, -fw.z);
     var th = (Math.random() * 2 - 1) * spread;
     var d = sp.id === 'brachiosaurus' ? 7.2 : sp.model.kind === 'ptero' ? 4.4 : 4.9;
-    var x = Math.sin(th) * d, z = -Math.cos(th) * d;
+    var x = Math.sin(base + th) * d, z = -Math.cos(base + th) * d;
     actor.root.position.set(x, 0, z);
     actor.faceTo(0, 0);
     actor.root.rotation.y += (th > 0 ? 1 : -1) * 0.55; /* de tres cuartos: se ve mejor la silueta */

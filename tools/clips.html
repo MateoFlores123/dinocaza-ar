@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#dfe6e2;font:11px sans-serif}canvas{display:block}</style></head><body>
+<script src="../vendor/three.min.js"></script><script src="../vendor/GLTFLoader.js"></script>
+<script>
+/* Hoja de cuadros: cada clip de cada modelo en 8 instantes, vista lateral. Uso: clips.html#models/hd/trex.glb,... */
+var Q = new URLSearchParams(location.search), names = location.hash.slice(1).split(','), FW = 110, FH = 90, NF = +(Q.get('nf') || 8), ONLY = Q.get('only');
+var r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(FW, FH);
+r.outputEncoding = THREE.sRGBEncoding;
+var out = document.createElement('canvas'); document.body.appendChild(out);
+var rows = []; window.done = false; window.info = {};
+function skinBox(root) {
+  var b = new THREE.Box3(), v = new THREE.Vector3(); root.updateMatrixWorld(true);
+  root.traverse(function (o) { if (!o.isMesh) return; var p = o.geometry.attributes.position, st = Math.max(1, Math.floor(p.count / 1500));
+    for (var i = 0; i < p.count; i += st) { v.fromBufferAttribute(p, i); if (o.isSkinnedMesh) o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld); b.expandByPoint(v); } });
+  return b;
+}
+(async function () {
+  for (const n of names) {
+    const g = await new Promise(res => new THREE.GLTFLoader().load('../' + n, res, undefined, () => res(null)));
+    if (!g) continue;
+    const sc = new THREE.Scene(); sc.background = new THREE.Color('#b9c9d6');
+    sc.add(new THREE.HemisphereLight('#fff', '#665', 0.8)); const d = new THREE.DirectionalLight('#fff', 1.6); d.position.set(3, 5, 4); sc.add(d);
+    sc.add(g.scene);
+    const mx = new THREE.AnimationMixer(g.scene);
+    const base = skinBox(g.scene), s = base.getSize(new THREE.Vector3()), c = base.getCenter(new THREE.Vector3());
+    const cam = new THREE.PerspectiveCamera(30, FW / FH, 0.01, 1e5), dd = Math.max(s.x, s.y, s.z) * 2.3;
+    const side = s.x > s.z ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+    cam.position.copy(c).addScaledVector(side, dd); cam.position.y += dd * 0.15; cam.lookAt(c);
+    window.info[n] = {};
+    for (const clip of g.animations) {
+      if (ONLY && ONLY.split(',').indexOf(clip.name) < 0) continue;
+      mx.stopAllAction(); const a = mx.clipAction(clip); a.reset().play();
+      const frames = [];
+      for (let f = 0; f < NF; f++) {
+        a.time = clip.duration * f / NF; mx.update(0);
+        r.render(sc, cam); const im = document.createElement('canvas'); im.width = FW; im.height = FH; im.getContext('2d').drawImage(r.domElement, 0, 0); frames.push(im);
+      }
+      window.info[n][clip.name] = clip.duration.toFixed(2);
+      for (let k = 0; k < frames.length; k += 12) rows.push({ label: n.split('/').pop() + ' · ' + clip.name + ' ' + clip.duration.toFixed(1) + 's  t=' + (clip.duration * k / NF).toFixed(1) + '..', frames: frames.slice(k, k + 12) });
+    }
+  }
+  out.width = FW * Math.min(NF, 12) + 200; out.height = rows.length * FH; const x = out.getContext('2d');
+  rows.forEach((rw, i) => { x.fillStyle = '#000'; x.fillText(rw.label, 4, i * FH + 14); rw.frames.forEach((f, j) => x.drawImage(f, 200 + j * FW, i * FH)); x.fillStyle = '#999'; x.fillRect(0, i * FH + FH - 1, out.width, 1); });
+  window.done = true;
+})();
+</script></body></html>

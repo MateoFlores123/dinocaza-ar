@@ -74,7 +74,7 @@
   }
 
   /* ---------------- Formas reutilizables ---------------- */
-  var skyM = null, G = {}, swaps = [], mesas = [], pathsM = [], volcanoM = null, terrainM = null;
+  var skyM = null, detail = [], G = {}, swaps = [], mesas = [], pathsM = [], volcanoM = null, terrainM = null;
   function shapes() {
     G.pine = merge([part(new T.CylinderGeometry(0.22, 0.32, 1.6, 6), '#6b4a32', mtx(0, 0.8, 0)),
       part(new T.ConeGeometry(1.9, 2.2, 7), '#2f7a3f', mtx(0, 2.3, 0)), part(new T.ConeGeometry(1.45, 1.9, 7), '#3a8a48', mtx(0, 3.4, 0)),
@@ -718,6 +718,35 @@
     g.translate(-c.x, -b.min.y, -c.z);
     var k = target / Math.max(sz.x, sz.z, sz.y * 0.7); g.scale(k, k, k); return g;
   }
+  /* Instancias por zonas de 36 m: cada trozo se oculta si queda fuera de cámara o muy lejos */
+  var chunks = [];
+  function chunkedIM(items, geo, mat, o) {
+    var cells = {}, out = [];
+    items.forEach(function (it) { var k = Math.floor(it.x / 36) + ',' + Math.floor(it.z / 36); (cells[k] = cells[k] || []).push(it); });
+    Object.keys(cells).forEach(function (k) {
+      var list = cells[k], im = new T.InstancedMesh(geo, mat, list.length), cx = 0, cz = 0;
+      list.forEach(function (it, i) { im.setMatrixAt(i, mtx(it.x, it.y || 0, it.z, it.rx || 0, it.ry || 0, it.rz || 0, it.s || 1, it.sy, it.sz)); cx += it.x; cz += it.z; });
+      cx /= list.length; cz /= list.length;
+      var r = 0; list.forEach(function (it) { r = Math.max(r, Math.hypot(it.x - cx, it.z - cz)); });
+      im.instanceMatrix.needsUpdate = true; im.castShadow = !!o.shadow; im.receiveShadow = true; im.frustumCulled = false;
+      scene.add(im); out.push(im);
+      chunks.push({ im: im, c: new T.Vector3(cx, (o.size || 4) * 0.5, cz), r: r + (o.size || 4) + (o.shadow ? 12 : 0), far: o.far || 1e9 });
+    });
+    return out;
+  }
+  var _fr = new T.Frustum(), _pm = new T.Matrix4(), _sp = new T.Sphere();
+  W.cull = function (camera) {
+    if (!chunks.length) return;
+    camera.updateMatrixWorld(); _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
+    var cp = camera.position;
+    for (var i = 0; i < chunks.length; i++) {
+      var ch = chunks[i];
+      if (ch.im.userData.off) { ch.im.visible = false; continue; }
+      var d = Math.hypot(ch.c.x - cp.x, ch.c.z - cp.z) - ch.r;
+      _sp.center.copy(ch.c); _sp.radius = ch.r;
+      ch.im.visible = d < ch.far && _fr.intersectsSphere(_sp);
+    }
+  };
   function swapSet(set, parts, target, tint, sink) {
     if (!parts) return;
     /* ¿piezas = variantes puestas lado a lado (paquetes de Poly Haven) o un solo modelo? */
@@ -732,10 +761,8 @@
       if (variants) normGeo(g, target); else { g.translate(-uc.x, -ub.min.y, -uc.z); g.scale(uk, uk, uk); }
       var mat = pt.material.clone(); mat.userData.lin = true;
       if (tint) { mat.color.set(tint).convertSRGBToLinear(); }
-      var im = new T.InstancedMesh(g, mat, items.length);
-      items.forEach(function (it, i) { im.setMatrixAt(i, mtx(it.x, it.y || 0, it.z, it.rx || 0, it.ry || 0, it.rz || 0, it.s || 1, it.sy, it.sz)); });
-      im.instanceMatrix.needsUpdate = true; im.castShadow = set.kind !== 'fern' && target > 1; im.receiveShadow = true; im.frustumCulled = false;
-      scene.add(im);
+      var small = set.kind === 'fern';
+      chunkedIM(items, g, mat, { shadow: !small && target > 1, size: target * 1.5, far: small ? 75 : target < 2 ? 110 : 1e9 }).forEach(function (im) { if (small) detail.push(im); });
     });
     if (set.im) scene.remove(set.im);
   }
@@ -843,11 +870,8 @@
     m.onBeforeCompile = function (sh) { if (prev) prev(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', 'diffuseColor.a = min(1.0, diffuseColor.a * ' + boost + ');\n#include <alphatest_fragment>').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifndef FLAT_SHADED\n normal = normalize(vNormal);\n#endif'); };
     return m;
   }
-  function instAs(set, geo, mat, shadow) {
-    var im = new T.InstancedMesh(geo, mat, set.items.length);
-    set.items.forEach(function (it, i) { im.setMatrixAt(i, mtx(it.x, it.y || 0, it.z, it.rx || 0, it.ry || 0, it.rz || 0, it.s || 1, it.sy, it.sz)); });
-    im.instanceMatrix.needsUpdate = true; im.castShadow = !!shadow; im.receiveShadow = true; im.frustumCulled = false;
-    scene.add(im); return im;
+  function instAs(set, geo, mat, shadow, size, far) {
+    return chunkedIM(set.items, geo, mat, { shadow: shadow, size: size || 10, far: far });
   }
   function atlas(name) {
     var t = new T.TextureLoader().load((DC.ASSET_DATA && DC.ASSET_DATA['assets/atlas/' + name + '.png']) || 'assets/atlas/' + name + '.png');
@@ -871,7 +895,7 @@
         });
         scene.remove(set.im);
       } else if (set.kind === 'grass') {
-        split(set, 4).forEach(function (sub, i) { if (sub.items.length) instAs(sub, GR[i], grassM, false); });
+        split(set, 4).forEach(function (sub, i) { if (sub.items.length) instAs(sub, GR[i], grassM, false, 1.2, 55).forEach(function (im) { detail.push(im); }); });
         scene.remove(set.im);
       }
     });
@@ -906,6 +930,8 @@
       clouds.forEach(function (c) { c.g.visible = false; });
     });
   }
+  /* modo ahorro (lo activa la calidad adaptable): sin pasto ni plantas pequeñas */
+  W.lowDetail = function () { detail.forEach(function (m) { m.visible = false; m.userData.off = true; }); };
   W._fol = { grassClump: grassClump, foliageMat: foliageMat, atlas: atlas, conifer: conifer, broadleaf: broadleaf };
   W.upgrade = function () {
     if (!DC.Assets || W.upgraded) return Promise.resolve(false);

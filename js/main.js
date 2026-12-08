@@ -57,13 +57,18 @@
       zoneFromHash();
     }
     /* Modelos 3D externos: se cargan en segundo plano; al llegar, se refrescan los retratos */
-    var refreshT = null;
+    var refreshT = null, newIds = [];
     DC.onModelLoaded = function (id) {
       document.querySelectorAll('img[data-sp="' + id + '"]').forEach(function (im) { im.removeAttribute('src'); });
+      newIds.push(id);
       clearTimeout(refreshT);
-      refreshT = setTimeout(function () { DC.UI.fillPortraits(document); if (DC.Map3D) DC.Map3D.modelsChanged(); }, 150);
+      refreshT = setTimeout(function () { var ids = newIds; newIds = []; DC.UI.fillPortraits(document); if (DC.Map3D) DC.Map3D.modelsChanged(ids); }, 400);
     };
-    setTimeout(function () { DC.GLB.preloadAll(); }, 400);
+    /* primero las réplicas del parque, luego el resto, uno a uno y sin apuro */
+    setTimeout(function () {
+      var first = (DC.REPLICAS || []).map(function (r) { return r.sp; });
+      DC.GLB.preloadAll(first);
+    }, 1200);
     if (!s.onboarded) DC.UI.onboarding(enter);
     else enter();
     window.addEventListener('hashchange', zoneFromHash);

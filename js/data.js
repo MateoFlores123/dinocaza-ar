@@ -421,19 +421,21 @@ DC.MEDALS = [
    --------------------------------------------------------------------- */
 DC.MODEL_CREDIT = 'Dinosaurios 3D animados de artistas de Sketchfab (CC BY 4.0) · entorno Poly Haven (CC0)';
 /* Modelos 3D realistas (CC-BY, ver créditos en DC.MODEL_CREDITS). Optimizados con tools/optimize_models.mjs.
-   rotY: giro para que miren hacia +z · tint: matiz multiplicado al color · hide: mallas sobrantes */
+   rotY: giro para que miren hacia +z · tint: matiz multiplicado al color · hide: mallas sobrantes
+   role: 'walk' (su único clip es caminar: quieto al reposar) · 'idle' (clip de reposo + piernas por código) · 'static' (sin clip útil: todo por código)
+   trim: tramos útiles [inicio, fin] en segundos de clips largos */
 DC.MODEL_FILES = {
-  trex:            { file: 'models/hd/trex.glb' },
+  trex:            { file: 'models/hd/trex.glb', trim: { attack: [1.0, 2.9], roar: [1.8, 5.2] } },
   velociraptor:    { file: 'models/hd/velociraptor.glb' },
-  triceratops:     { file: 'models/hd/triceratops.glb', head: 'Bone032_Armature', hatUp: 1.1, hatBack: -0.4, hatScale: 2.3 },
-  stegosaurus:     { file: 'models/hd/stegosaurus.glb' },
-  parasaurolophus: { file: 'models/hd/parasaurolophus.glb', tint: '#e6d2b4' },
+  triceratops:     { file: 'models/hd/triceratops.glb', head: 'Bone032_Armature', hatUp: 1.1, hatBack: -0.4, hatScale: 2.3, role: 'walk' },
+  stegosaurus:     { file: 'models/hd/stegosaurus.glb', role: 'walk' },
+  parasaurolophus: { file: 'models/hd/parasaurolophus.glb', tint: '#e6d2b4', role: 'static' },
   ankylosaurus:    { file: 'models/hd/ankylosaurus.glb', rotY: Math.PI },
-  brachiosaurus:   { file: 'models/hd/brachiosaurus.glb', rotY: Math.PI / 2 },
-  dilophosaurus:   { file: 'models/hd/dilophosaurus.glb' },
+  brachiosaurus:   { file: 'models/hd/brachiosaurus.glb', rotY: Math.PI / 2, role: 'static' },
+  dilophosaurus:   { file: 'models/hd/dilophosaurus.glb', role: 'static' },
   plesiosaurus:    { file: 'models/hd/plesiosaurus.glb' },
-  spinosaurus:     { file: 'models/hd/spinosaurus.glb', noNormal: true },
-  baryonyx:        { file: 'models/hd/baryonyx.glb', tint: '#c9d6b0' },
+  spinosaurus:     { file: 'models/hd/spinosaurus.glb', noNormal: true, role: 'walk' },
+  baryonyx:        { file: 'models/hd/baryonyx.glb', tint: '#c9d6b0', role: 'static' },
   carnotaurus:     { file: 'models/hd/carnotaurus.glb', tint: '#e8a48a' },
   pteranodon:      { file: 'models/hd/pteranodon.glb' },
   dimorphodon:     { file: 'models/hd/dimorphodon.glb' },

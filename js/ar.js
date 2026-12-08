@@ -43,6 +43,7 @@
     r.setClearColor(0x000000, 0);
     r.shadowMap.enabled = !lite;
     r.shadowMap.type = T.PCFSoftShadowMap;
+    R.perf = DC.Perf.attach(r, { max: lite ? 1 : 2, min: 0.9, start: lite ? 1 : 1.6 });
     DC.Look.setup(r, 0.85);
     stage.insertBefore(r.domElement, stage.querySelector('#hud'));
     r.domElement.className = 'gl';
@@ -332,7 +333,7 @@
     requestAnimationFrame(loop);
     var dt = Math.min(0.1, clock.getDelta());
     if (!R.active) return;
-    R.linT = (R.linT || 0) - dt; if (R.linT <= 0) { R.linT = 0.4; DC.Look.linearize(R.scene); if (!R.scene.environment) R.scene.environment = DC.Look.skyEnvironment(R.renderer, { top: '#6aa6e0', hor: '#f1e2c4', ground: '#8a7a5a' }); }
+    R.linT = (R.linT || 0) - dt; if (R.linT <= 0) { R.linT = 2; DC.Look.linearize(R.scene); if (!R.scene.environment) R.scene.environment = DC.Look.skyEnvironment(R.renderer, { top: '#6aa6e0', hor: '#f1e2c4', ground: '#8a7a5a' }); }
     animateSnowAR(dt);
     if (R.backdrop) R.backdrop.position.copy(R.camera.position);
     /* hit-stop y cámara lenta: el tiempo del juego (gdt) se frena en los impactos */
@@ -371,6 +372,7 @@
     DC.FX.update(gdt);
     if (env && env.visible) animateEnv(dt);
     R.frameCbs.forEach(function (cb) { cb(gdt); });
+    if (R.perf) R.perf.tick(dt);
     R.renderer.render(R.scene, cam);
   }
 
@@ -555,7 +557,7 @@
      Retratos 3D para el álbum (renderer pequeño aparte)
      ===================================================================== */
   var pr = null, prScene = null, prCam = null, cache = {};
-  var PKEY = 'dinocaza_portrait_v8_';
+  var PKEY = 'dinocaza_portrait_v9_';
   DC.portrait = function (spId, variant) {
     variant = variant && variant !== 'normal' ? variant : '';
     var key = spId + (DC.GLB.get(spId) ? '_glb' : '') + (variant ? '_' + variant : '');
